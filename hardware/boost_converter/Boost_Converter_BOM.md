@@ -1,6 +1,6 @@
 # 10 kW 2-Phase FB-LLC Boost Module — Bill of Materials (DigiKey Preferred)
 
-Status: Rev 0.2 Verified-MPN & Priced Draft BOM (2026-11-22) — **Provisional engineering BOM; verify real-time DigiKey stock, exact quantity breaks, and tariffs/shipping in cart before purchasing.** Matches the `45.0 kHz` 100% SOT-227 + M4 Copper Busbar + `TDK U93/76/30` baseline ([`Boost_Converter_Architecture.md`](./Boost_Converter_Architecture.md)).
+Status: Rev 0.3 Verified-MPN & Priced Draft BOM (2026-11-22; pre-charge contactor removed and local bleeder added 2026-12-09) — **Provisional engineering BOM; verify real-time DigiKey stock, exact quantity breaks, and tariffs/shipping in cart before purchasing.** Matches the `45.0 kHz` 100% SOT-227 + M4 Copper Busbar + `TDK U93/76/30` baseline ([`Boost_Converter_Architecture.md`](./Boost_Converter_Architecture.md)).
 
 *Repository BOM Standard:* Every BOM prioritizes **DigiKey** (`digikey.com`) active, stocked manufacturer part numbers (MPNs), explicit DigiKey SKUs/links, dated availability notes, and **both Qty 1 and Qty 10 USD pricing** (`Ext. @ Qty 1` = `Qty × Qty 1 Price`; `Ext. @ Qty 10` = `Qty × Qty 10 Price`, showing per-module cost at volume tier breaks). Where a specific Qty 10 break was not exposed in live search, `Check cart` is explicitly marked rather than estimated.
 
@@ -14,11 +14,10 @@ Status: Rev 0.2 Verified-MPN & Priced Draft BOM (2026-11-22) — **Provisional e
 | *Primary MOSFET Alt (High Stock / Lower Cost)* | IXYS / Littelfuse | `IXFN230N20T` | `238-IXFN230N20T-ND` ([DigiKey](https://www.digikey.com/en/products/result?keywords=IXFN230N20T)) | SOT-227B | *(Alt 8)* | *$45.39* | *$33.99* | *$363.12* | *$271.92* | **In stock (~1,786)**. `200 V`, `220 A`, `7.5 mΩ`. Again, 10 pcs ($339.90) is cheaper than 8 pcs ($363.12). |
 | **Secondary Dual SiC Diodes (`D1–D8`)** | SemiQ | `GHXS100B065S-D3` | [DigiKey](https://www.digikey.com/en/products/result?keywords=GHXS100B065S-D3) | SOT-227-4 | 4 | $40.08 | $29.77 | $160.32 | $119.08 | Active (`650 V`, dual `100 A` SiC Schottky). *Silicon FRED fallback:* Microchip `APT2X101D60J` ($28.99 @ Qty 1). |
 | **Main `96 V` DC Contactor (`Q_ISOL`)** | TE / Kilovac | `EV200AAANA` | `A101161-ND` ([DigiKey](https://www.digikey.com/en/products/result?keywords=EV200AAANA)) | Chassis | 1 | $176.03 | $156.74 | $176.03 | $156.74 | **In stock**. `500 A`, `9–36 VDC` economizer coil. *(Check `EV200HAANA` if integral `1 Form A` mirror aux contact is desired.)* |
-| **Pre-Charge Contactor (`Q_PRE`)** | TE / Kilovac | `LEV100A5ANG` | `A101164-ND` ([DigiKey](https://www.digikey.com/en/products/result?keywords=LEV100A5ANG)) | Chassis | 1 | $141.14 | $125.68 | $141.14 | $125.68 | **In stock**. `100 A`, `900 VDC`, `24 VDC` coil. *(A compact `30 A` DC relay can save `~$100` here since pre-charge peak is only `~4.4 A`.)* |
 | **Forced-Air Cooling Fans (`120 mm`, `24 VDC`)** | Delta Electronics | `AFB1224VH` | `603-1351-ND` ([DigiKey](https://www.digikey.com/en/products/result?keywords=AFB1224VH)) | `120×25 mm` | 2 | $20.62 | $16.62 | $41.24 | $33.24 | **In stock**. `24 VDC`, high static pressure (`~82 CFM` ea) for extruded heatsink. |
 | **`96 V` Input Class-T Fuse (`200 A`)** | Bussmann / Littelfuse | `JJN-200` / `JLLN200` | [DigiKey](https://www.digikey.com/en/products/result?keywords=JJN-200) | Class-T | 1 | *$204.34 (DK)* | *Check alt* | *(Buy ext.)* | *(Buy ext.)* | **COST CATCH:** Non-stock & overpriced on DigiKey ($204). Source `Blue Sea 5117` / `Littelfuse JLLN200` + holder at solar/marine distributors (`~$35–$45`). |
 | **`±200 V` Output Semiconductor Fuses (`HV+`, `HV-`)** | Eaton / Bussmann | `FWP-50A14FA` | [DigiKey](https://www.digikey.com/en/products/result?keywords=FWP-50A14FA) | `14×51 mm` | 2 | Check cart | Check cart | Check cart | Check cart | Active, stocked on DigiKey (`50 A`, `700 VAC / 800 VDC` aR) + `14×51` fuse holders. *(Avoid Mersen `A70P50-4` — non-DigiKey & `~$150` ea.)* **Never fuse `HV_MID`.** |
-| **Section 1 Verified Subtotal (excl. 3 fuses)** | | | | | | | | **$958.57** | **$767.86** | *(Or **$935.12** @ Qty 1 by ordering `10×` `IXFN300N20X3`!)* |
+| **Section 1 Verified Subtotal (excl. 3 fuses)** | | | | | | | | **$817.43** | **$642.18** | *(Or **$793.98** @ Qty 1 by ordering `10×` `IXFN300N20X3`!)* `LEV100A5ANG` pre-charge contactor removed 2026-12-09 (no pre-charge; see Architecture §8.1). |
 
 ---
 
@@ -31,6 +30,7 @@ Status: Rev 0.2 Verified-MPN & Priced Draft BOM (2026-11-22) — **Provisional e
 | **Local `96 V` Input Electrolytics** | Nichicon | `LNT2C103MSE` | [DigiKey](https://www.digikey.com/en/products/result?keywords=LNT2C103MSE) | Screw Can | 2 | $40.70 | Check cart | $81.40 | $81.40* | `10,000 µF`, `160 VDC`, screw terminals (replaces non-stock `CDE 500X103M160CD2B`). Bolts onto `96 V+ / 96 V-` bars. |
 | **Pass-Through Tank CT Cores (`1:200`, `150 A` pk)** | TDK / Epcos | `B64290L0048X087` | [DigiKey (`3910123`)](https://www.digikey.com/en/products/detail/tdk-corporation/B64290L0048X087/3910123) | Toroid `35.5 mm` OD | 2 | $6.52 | $4.43 | $13.04 | $8.86 | **In stock**. Large ID slips over `15 mm²` `26 AWG` primary bundle; hand-wind `200 T` of `32 AWG`. |
 | **Resonant Film Caps (`C_r1`, `C_r2`, `6.0 µF`/ph)** | Vishay | `MKP386M515200YT4` | `BC2794-ND` ([DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/MKP386M515200YT4/11624128)) | Screw-Mount Box | 8 | Check cart | Check cart | Check cart | Check cart | Active (`1.5 µF ±5%`, `2000 VDC / 700 VAC`, heavy screw lugs, `4×`/phase). Verify live cart price (`~$10–$15` ea est.). |
+| **Local `96 V` Bank Bleeder (`20 mF`)** | TE / CGS | `HSA104K7J` | [DigiKey](https://www.digikey.com/en/products/result?keywords=HSA104K7J) | `10 W` Al-housed | 1 | Check cart | Check cart | Check cart | Check cart | Added 2026-12-09. `4.7 kΩ`, `10 W` chassis-mount (`~2.0 W` running, `96 V → < 5 V` in `< 5 min`); required so `Q_ISOL` can meet the `≤ 5 V` close interlock. Any `4.7 kΩ ≥ 10 W` housed resistor works. |
 | **Per-Leg DC-Link Snubbers (`Q1–Q8`)** | Vishay | `MKP386M522100JT3` | [DigiKey](https://www.digikey.com/en/products/result?keywords=MKP386M522100JT3) | Screw-Mount Box | 4 | Check cart | Check cart | Check cart | Check cart | `2.2 µF`, `1000 VDC` screw MKP. *(Check live stock; `1.25 kV` variant `MKP386M522125JT3` is `~$20.92` @ Qty 1.)* |
 | **Section 2 Verified Subtotal (excl. 12× MKP386)** | | | | | | | | **$229.92** | **$218.80*** | *\*Uses Qty 1 where Qty 10 break requires live cart check.* |
 
@@ -50,10 +50,10 @@ Status: Rev 0.2 Verified-MPN & Priced Draft BOM (2026-11-22) — **Provisional e
 | **Hardware Fault SR Latch (`< 300 ns`)** | Texas Instruments | `SN74LVC1G74DCUR` | [DigiKey](https://www.digikey.com/en/products/result?keywords=SN74LVC1G74DCUR) | 8-VSSOP | 1 | $0.63 | $0.45 | $0.63 | $0.45 | **In stock**. Drives `HRTIM1_FLT1` (`J2:19`) + `UCC21520 DIS` directly in hardware. |
 | **Busbar Hall Sensor (`I_96`, `150 A`)** | LEM USA | `HO 150-S` | [DigiKey](https://www.digikey.com/en/products/result?keywords=HO+150-S) | Panel Pass-Thru | 1 | $20.12 | $17.64 | $20.12 | $17.64 | **In stock** (`5 V` supply; add `10 kΩ / 15 kΩ` `0.1%` divider to `3.3 V` ADC). Avoids special-order `/SP33` lead time! |
 | **Busbar Hall Sensor (`I_400`, `50 A`)** | LEM USA | `HO 50-S` | [DigiKey](https://www.digikey.com/en/products/result?keywords=HO+50-S) | Panel Pass-Thru | 1 | $19.99 | Check cart | $19.99 | $19.99* | **In stock** (`5 V` supply + `10 kΩ / 15 kΩ` divider). Standard stocked alternative to special-order `HO 50-S/SP33`. |
-| **Contactor Low-Side FETs (`Q_PRE`, `Q_ISOL`, `NC`)** | onsemi | `NVD5117PLT4G` | [DigiKey](https://www.digikey.com/en/products/result?keywords=NVD5117PLT4G) | DPAK | 3 | $4.15 | $2.72 | $12.45 | $8.16 | **In stock**. Matches project hardware standard (+ `3× MUR120` flyback diodes). |
+| **Contactor Low-Side FETs (`Q_ISOL`, `NC`)** | onsemi | `NVD5117PLT4G` | [DigiKey](https://www.digikey.com/en/products/result?keywords=NVD5117PLT4G) | DPAK | 2 | $4.15 | $2.72 | $8.30 | $5.44 | **In stock**. Matches project hardware standard (+ `2× MUR120` flyback diodes; `Q_PRE` removed 2026-12-09). |
 | **Control Card Mating Sockets (`J1`, `J2`)** | Sullins | `SFH11-PBPC-D20-ST-BK` | `S9200-ND` ([DigiKey](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SFH11-PBPC-D20-ST-BK/1990093)) | 2×20 Female | 2 | $1.73 | Check cart | $3.46 | $3.46* | **In stock**. Matches [`STM32_Control_Card_BOM.md`](../STM32_control_card/STM32_Control_Card_BOM.md). |
 | **E-Stop Optocoupler & Aux TVS** | Vishay / Littelfuse | `SFH615A-3` + `SMBJ28A` | [DigiKey](https://www.digikey.com/en/products/result?keywords=SFH615A-3) | DIP-4 / SMB | 1 + 1 | $0.83 + $0.35 | Check cart | $1.18 | $1.18* | **In stock** (`SMBJ28A` `~$0.20–$0.50` across vendors). |
-| **Section 3 Verified Subtotal (excl. jellybean R/C/D)** | | | | | | | | **$178.32** | **$157.64*** | *Add `~$25–$35` for 1206 HV divider resistors, Zeners, passives & 2-layer PCB fab.* |
+| **Section 3 Verified Subtotal (excl. jellybean R/C/D)** | | | | | | | | **$174.17** | **$154.92*** | *Add `~$25–$35` for 1206 HV divider resistors, Zeners, passives & 2-layer PCB fab.* |
 
 ---
 
@@ -61,11 +61,11 @@ Status: Rev 0.2 Verified-MPN & Priced Draft BOM (2026-11-22) — **Provisional e
 
 | Cost Category | Verified @ Qty 1 | Verified @ Qty 10 Tier | Notes |
 | :--- | ---: | ---: | :--- |
-| **Section 1** — Power Silicon, Contactors & Fans (excl. 3 fuses) | $958.57 | $767.86 | **Single-module hack:** Ordering `10×` `IXFN300N20X3` drops Sec. 1 to **$935.12** (with 2 free spares). `IXFN230N20T` alt saves another `$76`. |
+| **Section 1** — Power Silicon, Contactor & Fans (excl. 3 fuses) | $817.43 | $642.18 | **Single-module hack:** Ordering `10×` `IXFN300N20X3` drops Sec. 1 to **$793.98** (with 2 free spares). `IXFN230N20T` alt saves another `$76`. |
 | **Section 2** — Ferrite Cores, Local `96 V` Caps & CT Cores (excl. 12× MKP386) | $229.92 | $218.80* | Check live DigiKey cart for `8× MKP386M515200YT4` + `4× MKP386M522100JT3` (`~$160–$200` est.). |
-| **Section 3** — Signal & Gate-Drive PCB Active ICs & Sensors | $178.32 | $157.64* | Plus `~$30` passives/PCB fab + `1×` common STM32 Control Card (`~$35–$45` est.). |
-| **Total Verified DigiKey Active/Core Parts (Per 10 kW Module)** | **$1,366.81** | **$1,144.30*** | **Excludes:** `12×` MKP386 film caps (`~$180` est.), `3×` fuses (`~$80` est.), raw copper/heatsink/wire (`~$150–$200` est.). |
-| **Realistic All-In Estimated Build Cost (Per 10 kW Module)** | **~$1,750–$1,850** | **~$1,500–$1,600** | `~$0.15–$0.18 / W` for a 100% SOT-227 + busbar isolated `10 kW` (`15 kW` pk) converter. |
+| **Section 3** — Signal & Gate-Drive PCB Active ICs & Sensors | $174.17 | $154.92* | Plus `~$30` passives/PCB fab + `1×` common STM32 Control Card (`~$35–$45` est.). |
+| **Total Verified DigiKey Active/Core Parts (Per 10 kW Module)** | **$1,221.52** | **$1,015.90*** | **Excludes:** `12×` MKP386 film caps (`~$180` est.), `3×` fuses (`~$80` est.), raw copper/heatsink/wire (`~$150–$200` est.). |
+| **Realistic All-In Estimated Build Cost (Per 10 kW Module)** | **~$1,600–$1,700** | **~$1,370–$1,470** | `~$0.14–$0.17 / W` for a 100% SOT-227 + busbar isolated `10 kW` (`15 kW` pk) converter. |
 
 ---
 

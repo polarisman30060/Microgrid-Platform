@@ -31,7 +31,7 @@ All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded al
   +-------------------------------+-------------------+-------------------------+  |
   |  ZONE 4: 2-LAYER 1oz SIGNAL & GATE-DRIVE PCB (Mounted on 20mm Standoffs)    |  |
   |  [J1/J2 -> STM32 Control Card + Waveshare 1.3" LCD] | [4x UCC21520 + Bias]  |  |
-  |  [3x AMC1311] | [Fault Latch] | [Q_PRE / Q_ISOL Drivers] | [AUX 24V In]     |  v
+  |  [3x AMC1311] | [Fault Latch] | [Q_ISOL / Disch Drivers] | [AUX 24V In]     |  v
   +-----------------------------------------------------------------------------+
 ```
 

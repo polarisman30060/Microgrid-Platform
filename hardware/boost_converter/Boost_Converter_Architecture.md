@@ -35,7 +35,7 @@ This module is engineered specifically to be **hand-built and hand-wound** witho
 ```text
   96 VDC ENERGY BUS (330 mF Bank; LV_BUS- -> 1-5A DC GFDI -> PE)
      |
-  [200A Class-T Fuse] -> [Q_PRE (22R 50W)] || [Q_ISOL (EV200/GX14)] -> [I_IN_96V Busbar Hall]
+  [200A Class-T Fuse] -> [Q_ISOL (EV200/GX14), closes ONLY at ~0 V] -> [I_IN_96V Busbar Hall]   (no Q_PRE: see Sec. 8.1)
      |                                                                          |
      +===== LAMINATED 96V+ / 96V- COPPER BUSBAR (1/8"x1" + 0.5mm Nomex) =======+
      |      (2x 10,000uF/160V Screw-Term Caps + 2.2uF/400V Leg Snubbers)        |
@@ -141,7 +141,7 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
    - **`I_96`, `I_400`:** Panel/busbar-mount Hall sensors (e.g., `LEM HO 150-S` / `HO 50-S` or `ACS37002` busbar carrier) → `J1:12..13` (`AIN_04..05`).
 5. **Auxiliary Power & Contactor Drivers:**
    - `AUX_LOGIC_24V` enters through a `2 A` fast fuse/eFuse → feeds `J1:1..4` (STM32 Control Card) + local `12 V` / `5 V` gate-bias & op-amp regulators.
-   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of `Q_PRE`, `Q_ISOL`, and the `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD1..3` (`J1:32..34`) with `MUR120` flyback diodes and `CONT_FB1..3` (`J1:35..37`) mirror inputs.
+   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of the `Q_ISOL` and `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD2..3` (`J1:33..34`) with `MUR120` flyback diodes and `CONT_FB2..3` (`J1:36..37`) mirror inputs. `CONT_CMD1` / `CONT_FB1` (`J1:32`, `J1:35`) are spare (formerly `Q_PRE`, removed 2026-12-09).
 
 ---
 
@@ -157,7 +157,7 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
 | **Resonant Screw-Lug Film Caps (`C_r`)** | 8 | `Vishay MKP386M515200YT4` (`BC2794-ND`) | `1.5 µF ±5%`, `2000 VDC / 700 VAC`, screw-mount MKP | `4×` per phase = `6.0 µF` bolted directly to copper bars |
 | **Local `96 V` Input Caps + Snubbers** | 2 + 4 | `Nichicon LNT2C103MSE` + `Vishay MKP386M522100JT3` | `10,000 µF / 160 V` screw-term + `2.2 µF / 1000 V` screw MKP | Keeps primary DC-link loop `< 20 nH` |
 | **Copper Busbars & Insulation** | Lot | `1/8" × 1"` (`C110`) Copper Bar + `0.5 mm` Nomex/G10 sheet | `80 mm²` cross-section (`> 200 A` rated), M4/M6 hardware | Zero high power on PCB |
-| **Input/Output Fuses & Contactors** | Lot | `JJN-200` + `TE EV200AAANA` + `LEV100A5ANG` + `2× FWP-50A14FA` | Hermetically sealed DC contactors; `50 A / 700 V` aR fuses | **Never fuse `HV_MID`** |
+| **Input/Output Fuses & Contactors** | Lot | `JJN-200` + `TE EV200AAANA` + `2× FWP-50A14FA` (no pre-charge contactor) | Hermetically sealed DC contactors; `50 A / 700 V` aR fuses | **Never fuse `HV_MID`** |
 | **Isolated Sensors** | 3 + 2 + 2 | `3× AMC1311BDWVR`, `2× LEM HO 150-S / HO 50-S`, `2× TDK B64290L0048X087` | `5 kVrms` voltage + `5 V` stocked busbar Hall + `35.5 mm` `1:200` CT | `200 T` pass-through CT handles `> 200 A` effortlessly |
 | **Control Card Sockets** | 2 | `Sullins SFH11-PBPC-D20-ST-BK` (`S9200-ND`) | Mates with common `STM32G474QET6` control card `J1`/`J2` | Verified 100% compatible with zero card changes |
 
@@ -169,3 +169,18 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
 - **Outer Loop (`3–5 Hz` PI):** Damped by the centralized `60 mF/rail` split bank (`1.1 V pp` `120 Hz` ripple), completely immune to `120 Hz` oscillation.
 - **Active Balance, Shedding & Soft-Start:** `PSM` soft-start (`110 kHz`, `φ: 160° → 0°`); hybrid `PFM + PSM` trim (`0°–15°`) equalizes Phase 1 & Phase 2 currents while keeping exact `90°` interleaving; Phase 2 sheds `< 3.5 kW`; `HRTIM1` hardware Burst Mode below `~400 W`.
 - **Bring-Up Sequence:** (1) Simulate in [`Simulations/Boost_FBLLC_5kW_Phase.cir`](./Simulations/Boost_FBLLC_5kW_Phase.cir); (2) Bench-test `HRTIM1` `90°` interleaving + `< 300 ns` fault latch with `0 V` bus; (3) LCR-match `L_r1 == L_r2` (`2.08 µH ± 1.5%`) and `L_m1 == L_m2` (`12.5 µH ± 2%`); (4) `24 VDC` low-voltage ZVS & `±V_out` balance check; (5) Full-voltage `5 kW` → `10 kW` → `15 kW` thermal soak & `FLT1`/E-Stop trip verification.
+
+### 8.1 Bus Connection & Fault Policy (No Pre-Charge Hardware — Decided 2026-12-09)
+
+The module has **no `Q_PRE` pre-charge path**. Its `20 mF` local `96 V` input bank (`2× LNT2C103MSE`) can only be connected to the `96 VDC` bus by riding the bus up from `0 V`, and the FB-LLC cannot recharge its own input from the `400 VDC` side (the SiC output rectifiers block reverse power). Closing `Q_ISOL` across a large `ΔV` would dump up to `~92 J` (`½ · 20 mF · 96²`) through the contacts at kA-level inrush and risks welding the `EV200`. Two rules replace pre-charge:
+
+1. **Trip on gates, not on `Q_ISOL`.** Boost-internal faults (tank OC, HV OV, rail imbalance, overtemperature, gate-driver UVLO, CAN loss) shut down **only the gates** (`HRTIM1_FLT1` + `UCC21520` `DISABLE`, `< 300 ns`). Because `C_r` and the transformers block DC, gate inhibit alone stops all power transfer. `Q_ISOL` stays closed so the local bank remains at bus voltage and the module can restart in place once the fault clears. `Q_ISOL` opens only for: loss of `AUX_COIL_24V` (E-Stop / safety relay, de-energizes the coil in hardware), a fault on the module's own `96 V` input side (input OC via `I_IN_96V` / Class-T fuse event, input-side short), or an operator service command issued with the system in `SHUTDOWN`.
+2. **Rejoin only on a cold bus.** Once `Q_ISOL` has opened, the module may not reconnect to a live bus. Firmware closes `Q_ISOL` only when BOTH are true:
+   - the module's own `V_BUS96` sense (module side of `Q_ISOL`, across the local bank) reads **`≤ 5.0 V`**, and
+   - the Coordinator is in its cold-start sequence and reports the `96 VDC` bus at **`≤ 5.0 V`** (from the Battery Nodes' telemetry) before the Battery DAB soft-start begins.
+
+   The module then rides up with the Battery DAB soft-start (`~2–3 s`, see [`../../docs/Bus_Capacitance_Droop_and_Transient_Spec.md`](../../docs/Bus_Capacitance_Droop_and_Transient_Spec.md) §3). If either check fails, `Q_ISOL` stays open and the module reports `NOT_READY` until the next full-system cold restart.
+3. **Local bank bleeder (required by rule 2).** When `Q_ISOL` is open, nothing else discharges the local `20 mF` bank (the centralized `96 V` discharge relay sits on the bus side). A permanent **`4.7 kΩ / 10 W`** bleeder across the local bank (`~2.0 W` running loss, `τ = 94 s`, `96 V → < 5 V` in `< 5 min`) guarantees rule 2 can be met after a shutdown.
+
+*Open item:* rule 2's bus-side check depends on the Coordinator's reported bus voltage. Adding a second `AMC1311` on the bus side of `Q_ISOL` (`~$12`) would let the module verify `ΔV` locally without trusting CAN; decide before the signal PCB schematic is captured.
+
