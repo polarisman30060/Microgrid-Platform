@@ -1,6 +1,6 @@
 # Microgrid Platform — Engineering Punchlist ("Digital Punchcard")
 
-Last Updated: 2026-11-22  
+Last Updated: 2026-12-09  
 Status: Living tracking document for open architectural, electrical, hardware, protocol, and firmware gaps across the repository.
 
 Use this list to pick the next high-impact item, verify exit criteria, and check items off as decisions are finalized and verified.
@@ -91,6 +91,21 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
   - **Done when:** NVS/flash encryption for stored Wi-Fi credentials, operator authentication/audit trail for remote breaker resets, and SD-absent fallback behavior are defined ([Software_Design_Constraints.md](Software_Design_Constraints.md)).
 
 ---
+
+## Open Items Added 2026-12-09
+
+- [ ] **Update control-card docs for the new connector scheme** — the control card has been upgraded to a different host-connector scheme that is not yet in the repo. Every `J1:` / `J2:` pin reference in the card pinout, the module I/O requirement docs, the boost signal-PCB spec and `Hardware_Standards_and_Control_Power.md` describes the old scheme until then.
+- [ ] **Decide pre-charge for Battery, Generator, Utility-Tie and Solar** — Boost has no pre-charge (cold-bus close only). The other modules' docs still list `Q_PRE`; decide whether they keep it, match voltage instead (Battery DAB can), or follow the Boost cold-bus rule.
+- [ ] **Select the `NC` discharge relays and resistors** — `±200 V` rails (`25 Ω`, relay must make `8 A` at `200 VDC`), `96 V` bank (`8.2 Ω`, `12.2 A` at `100 VDC`), and each Boost's local input bank (`10 Ω`, `10 A` at `100 VDC`); all with mirror contacts. Confirm each resistor's short-time overload rating.
+- [ ] **Boost signal PCB open items** — push-pull `TLV3502` outputs cannot share a wired-OR fault line; `GATE_EN` / latch DIS gating needs an OR gate + inverter; comparator and op-amp counts in the BOM are short; the `R1SX-0505/H` AMC1311 bias module is only `3 kVDC` (below the reinforced barrier); the `24 V → 5 V` buck is not chosen. The PCB is about `260 × 150 mm` once the control card's footprint is included.
+- [ ] **Align the PC and Nucleo simulators with the 2026-12-09 protocol changes** — Boost action `0x01` must reject unless the bus is cold, `0x03` must keep `Q_ISOL` closed, and the balancing token is a `96 V` input-current target sent after each `50 ms` telemetry round.
+
+## Completed Items (2026-12-09)
+
+- [x] Removed the Boost pre-charge contactor (`Q_PRE`): Boosts close `Q_ISOL` only on a cold bus and ride up with the Battery DAB soft-start; Boost faults trip the gates, not `Q_ISOL`; a Boost that opens `Q_ISOL` rejoins only at the next cold start ([`Boost_Converter_Architecture.md`](../hardware/boost_converter/Boost_Converter_Architecture.md) §8.1, startup sequence in [`System_State_MAchine.md`](../architecture/System_State_MAchine.md)).
+- [x] Defined the parallel-Boost current-sharing token: absolute `96 V` input-current target for each Secondary, sent after each fresh `50 ms` `TELEM_BOOST_FAST` round; Primary regulates `V_400`; token timeout `150 ms` (provisional). Boost `0x01` is cold-bus close only; Boost `0x03` (Standby) keeps `Q_ISOL` closed ([`CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md)).
+- [x] Made bus discharge 4x faster with no running loss: `25 Ω` per `±200 V` rail and `8.2 Ω` on the `96 V` bank (`~2 s` to `< 48 VDC`), dual-gated `NC` relays that are never opened above `48 V`, mirror-contact stuck-closed detection; added a relay-switched `10 Ω` discharge for each Boost's local `20 mF` input bank on `CONT_CMD1` ([`Bus_Capacitance_Droop_and_Transient_Spec.md`](Bus_Capacitance_Droop_and_Transient_Spec.md), [`System_Safety_and_Protection_Architecture.md`](System_Safety_and_Protection_Architecture.md)).
+- [x] Reconciled the bulk-capacitor parts in the bus spec with the BOM (`56× 2,200 µF / 250 V` snap-ins for `±200 V`, `33× 10,000 µF / 160 V` for `96 V`) and the Boost current sensors (`LEM HO 150-S` / `HO 50-S`).
 
 ## Completed Items (2026-11-22)
 

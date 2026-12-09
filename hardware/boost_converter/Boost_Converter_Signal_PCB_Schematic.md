@@ -111,11 +111,12 @@ All three voltage channels use the identical **`TI AMC1311BDWV`** (`5 kVrms` rei
    - Passes through a `10 kΩ / 0.25 W` series resistor into a **`Vishay SFH615A` / `PC817`** optocoupler LED (`~2.2 mA` when `AUX_COIL_24V = 24 V`).
    - Optocoupler transistor pulls **`ESTOP_OK`** cleanly; wired in series with the normally-closed (`NC`) `95 °C` magnetics thermal snap-disc loop (`T1`, `T2`, `L_r1`, `L_r2`) into **`HRTIM1_FLT3` (`PB10`, `J2:20`)**!
    - *Cold-Start Rule:* Per [`../../architecture/System_State_MAchine.md`](../../architecture/System_State_MAchine.md), firmware distinguishes `ESTOP_OK = LOW` in `STARTUP`/`READY` (*Waiting for Re-Arm*) from a drop during `BUS_PRECHARGE`/`RUNNING` (immediate `< 1 µs` `HRTIM1_FLT3` kill + `LOCKOUT`).
-3. **Contactor & `NC` Discharge Relay Low-Side Drivers (`2×`; `Q_PRE` removed 2026-12-09):**
-   - `CONT_CMD2` (`PD7`, `J1:33` → `Q_ISOL`), `CONT_CMD3` (`PD14`, `J1:34` → Centralized `±200 V` `NC` Discharge Relays). `CONT_CMD1` (`PD2`, `J1:32`) is **spare** — leave a `10 kΩ` pull-down and a test pad; no driver FET populated.
+3. **Contactor & `NC` Discharge Relay Low-Side Drivers (`3×`):**
+   - `CONT_CMD1` (`PD2`, `J1:32` → local `20 mF` input-bank `NC` discharge relay, formerly `Q_PRE`), `CONT_CMD2` (`PD7`, `J1:33` → `Q_ISOL`), `CONT_CMD3` (`PD14`, `J1:34` → Centralized `±200 V` `NC` Discharge Relays).
    - *`Q_ISOL` close interlock:* firmware may assert `CONT_CMD2` only when the module-side `V_BUS96` reads `≤ 5.0 V` and the Coordinator reports a cold bus (see [`Boost_Converter_Architecture.md`](./Boost_Converter_Architecture.md) §8.1). Boost faults trip the gates, not `Q_ISOL`.
+   - *Local discharge interlock:* assert `CONT_CMD1` (relay open) only with the local bank at `≤ 5 V` and before closing `Q_ISOL`; release it only after `Q_ISOL`'s mirror reads open. `CONT_FB1` reading closed while `Q_ISOL` is closed means `~920 W` across the live bus: open `Q_ISOL` immediately (Architecture §8.1 rule 3).
    - Each drives a **`NVD5117PL` / `IRLR2905`** DPAK N-MOSFET (`100 Ω` gate resistor + `10 kΩ` pull-down to `GND_CTRL`) switching the low side of the `24 VDC` coil whose high side connects strictly to **`AUX_COIL_24V`**, protected by a **`MUR120`** flyback diode across each coil.
-   - Auxiliary mirror contacts (`Q_ISOL_AUX`, `DISCH_AUX`) connect to `CONT_FB2..3` (`PE4..PE5`, `J1:36..37`); `CONT_FB1` (`PE3`, `J1:35`) is spare via `10 kΩ` pull-ups to `+3.3 V_HOST` + `1 kΩ` / `100 nF` RC debounce filters.
+   - Auxiliary mirror contacts (`LOCAL_DISCH_AUX`, `Q_ISOL_AUX`, `DISCH_AUX`) connect to `CONT_FB1..3` (`PE3..PE5`, `J1:35..37`) via `10 kΩ` pull-ups to `+3.3 V_HOST` + `1 kΩ` / `100 nF` RC debounce filters.
 4. **Busbar Current (`LEM HO 150-S` / `HO 50-S`) & Heatsink/Magnetics NTCs:**
    - Standard stocked `5 V` `LEM HO 150-S` / `HO 50-S` sensors output `2.5 V ± 2.0 V` (`0.5–4.5 V`) — use a simple precision `10 kΩ / 15 kΩ` (`0.1%`) resistor divider (`× 0.60`, scaling to `1.50 V ± 1.20 V` = `0.30–2.70 V` safe inside `0–3.3 V`) + `10 nF` RC filter into `J1:12..13` (`AIN_04..05`). *(This avoids special-order lead times on the `3.3 V` `/SP33` derivatives; if `/SP33` is in stock, omit the divider and use `100 Ω + 10 nF` directly.)*
    - `10 kΩ` (`B = 3950`) NTC thermistors bolted to Primary Heatsink (`T_hs_pri`) and Secondary/Magnetics (`T_mag_sec`) form simple voltage dividers with `10 kΩ` (`0.1%`) pull-ups to `+3.3 V_HOST` + `100 nF` filter caps into `J1:16..17` (`AIN_08..09`).
@@ -132,8 +133,7 @@ All three voltage channels use the identical **`TI AMC1311BDWV`** (`5 kVrms` rei
 | `J1:14..15` | `AIN_06..07` | `I_RES_PH1`, `I_RES_PH2` (`2× 1:200 CT` + precision rectifier/LPF) |
 | `J1:16..17` | `AIN_08..09` | `T_HS_PRI`, `T_MAG_SEC` (`2× 10 kΩ` NTC dividers) |
 | `J1:30..31` | `FAN_PWM` / `FAN_TACH` | Open-drain `5 V` PWM buffer & tach pull-up to `2× 120 mm` `24 V` fans |
-| `J1:32`, `J1:35` | `CONT_CMD1` / `CONT_FB1` | **Spare** (formerly `Q_PRE`; `10 kΩ` pull-down + test pad) |
-| `J1:33..34`, `J1:36..37` | `CONT_CMD2..3` / `FB2..3` | `Q_ISOL`, `±200 V NC Discharge` low-side FETs & mirror feedbacks |
+| `J1:32..37` | `CONT_CMD1..3` / `FB1..3` | Local input-bank `NC` discharge relay, `Q_ISOL`, `±200 V NC Discharge` low-side FETs & mirror feedbacks |
 | `J2:1..2, 5..6` | `PWM_A1..B2` | Phase 1 `UCC21520DW` (`U_GD1`, `U_GD2`) w/ `10 kΩ` pull-downs |
 | `J2:7..8, 11..12` | `PWM_C1..D2` | Phase 2 `UCC21520DW` (`U_GD3`, `U_GD4`) w/ `10 kΩ` pull-downs |
 | `J2:19` | `FLT1_TRIP` | `HW_FAULT_LATCH_Q` (`SN74LVC1G74`, `< 300 ns` tank OC / HV OV / bus OC) |

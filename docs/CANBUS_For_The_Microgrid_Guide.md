@@ -4,7 +4,7 @@
 
 ---
 
-> **Implementation status:** This guide describes intended behavior, not complete firmware. The Coordinator currently sends the `100 ms` heartbeat and parses Battery 0 identity, heartbeat, and telemetry. It does not yet send node commands or decode Boost frames. The approved working registry removes main-bus ID collisions; Solar gateway payloads and physical gateway implementation remain open. No simulator controls power hardware. Use the [Coordinator CAN implementation guide](Coordinator_CAN_Implementation.md) and protocol definitions for current status.
+> **Implementation status:** This guide is a plain-language explainer. Where it quotes IDs or timings, [`CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md) is the authority. It describes intended behavior, not complete firmware. The Coordinator currently sends the `100 ms` heartbeat and parses Battery 0 identity, heartbeat, and telemetry. It does not yet send node commands or decode Boost frames. The approved working registry removes main-bus ID collisions; Solar gateway payloads and physical gateway implementation remain open. No simulator controls power hardware. Use the [Coordinator CAN implementation guide](Coordinator_CAN_Implementation.md) and protocol definitions for current status.
 
 ## 1. What Is CANbus (and Why Are We Using It)?
 
@@ -21,7 +21,7 @@ Think of **CANbus** (Controller Area Network) as a shared group text or walkie-t
 ## 2. Meet the Crew (Who Is on the Bus?)
 
 1. **The Coordinator (Waveshare ESP32-S3 Touchscreen):** The "Orchestra Conductor." It watches all the gauges, shows you what is happening on the 7-inch screen and web page, decides when to start the generator or charge batteries, and tells parallel modules how to share work. **Crucial Rule:** The Coordinator *never* does split-second electrical safety—it is too slow for that.
-2. **The Module Brains (STM32G474 Microcontrollers):** The "Bodyguards." Every power module has its own fast STM32 chip. These chips run the high-speed power switching (`65,000–75,000` times a second on the FB-LLC Boost and DAB Battery converters) and watch for danger. If a wire shorts out, the STM32 shuts the power off in **less than 1 microsecond** without asking the Coordinator for permission.
+2. **The Module Brains (STM32G474 Microcontrollers):** The "Bodyguards." Every power module has its own fast STM32 chip. These chips run the high-speed power switching (tens of thousands of times a second on the FB-LLC Boost and DAB Battery converters) and watch for danger. If a wire shorts out, the STM32 shuts the power off in **less than 1 microsecond** without asking the Coordinator for permission.
 3. **The Split `24 VDC` Auxiliary Lifeline (`AUX_LOGIC_24V` + `AUX_COIL_24V`):** Even when the main `96V` and `400V` power buses are completely turned off (or E-Stop is pressed!), the Battery modules' diode-OR'd isolated `24 VDC` supplies keep `AUX_LOGIC_24V` alive so every STM32 brain and the Coordinator screen stay awake to talk and log faults, while `AUX_COIL_24V` passes through the hardwired E-Stop Safety Relay to power contactors.
 
 ---
@@ -34,7 +34,7 @@ To keep the conversation organized, we divide all CAN messages into priority lan
 | :------------------ | :---------------- | :------------------------- | :------------------------------------------------------------------------ | :----------------------------------------------------- |
 | **`0x001`–`0x047`** | **1 (Highest)**   | **The Fire Alarm**         | Unique main-bus emergency ID equals the sending node's GlobalNodeID.      | Immediately when fault happens                         |
 | **`0x100`–`0x11F`** | **2 (Very High)** | **The Conductor's Pulse**  | Coordinator says "I'm alive, here is the overall system mode."            | Every **100 ms** (10x/sec)                             |
-| **`0x120`–`0x167`** | **3 (High)**      | **Marching Orders**        | Coordinator addresses a main-bus module using its registry ID.            | On change/request; parallel Boost/Inverter sharing uses **20 ms** |
+| **`0x120`–`0x167`** | **3 (High)**      | **Marching Orders**        | Coordinator addresses a main-bus module using its registry ID.            | On change/request; parallel Boost sharing every **50 ms** (after fresh telemetry), parallel Inverter sharing **20 ms** |
 | **`0x1A0`–`0x1BF`** | **3 (High)**      | **Solar Gateway Routing**  | Reserved child-command and reply IDs; payload is still being designed.    | Not implemented                                        |
 | **`0x200`–`0x5FF`** | **4 (Medium)**    | **The Gauges (Telemetry)** | Modules report volts, amps, watts, RPM, temperatures, and battery %.      | Type-specific; Solar child traffic stays local        |
 | **`0x600`–`0x6FF`** | **5 (Low)**       | **Roll Call (Heartbeats)** | Modules report presence and local state.                                  | **100 ms** to **1 s**, depending on node type          |
@@ -55,8 +55,8 @@ Imagine the grid is down, it's pitch black outside, and the whole house is off. 
    * *Are all "Required" modules present?* Yes.
    * *Did two modules accidentally get programmed with the same ID number?* The Coordinator checks the serial numbers. No duplicates!
 4. **Step-by-Step Energizing (`0x120+` & `0x740+`):** You tap **Start System** on the touchscreen. The Coordinator turns things on in strict upstream-to-downstream order:
-   * **Step A (96V Bus):** Coordinator sends Battery 0 `CMD_NODE_CONTROL` (`0x121`); Battery 0 replies to a state-changing command on ACK ID `0x760`.
-   * **Step B (400V ±200V Split Bus):** Next, the Coordinator tells Boost 0 on `0x126`; Boost 0 replies on ACK ID `0x765` and soft-starts the isolated `400V` (`±200V`) split bus.
+   * **Step A (96V Bus):** Every Boost first closes its contactor while the bus is still at `0 V` (`0x126`, ...), so it can ride up with the bus. Then the Coordinator sends Battery 0 `CMD_NODE_CONTROL` (`0x121`); Battery 0 replies to a state-changing command on ACK ID `0x760`.
+   * **Step B (400V ±200V Split Bus):** Next, the Coordinator tells Boost 0 to run (`0x126`); Boost 0 replies on ACK ID `0x765` and soft-starts the isolated `400V` (`±200V`) split bus.
    * **Step C (House AC Power):** Finally, the Coordinator tells the AC Inverter modules: *"Turn on 120V/240V output!"* One by one, the inverters close their output breakers, and your lights come on.
 
 ---
@@ -66,10 +66,9 @@ Suppose you have **two 10kW FB-LLC Boost converters** working together to feed t
 
 1. **Instant Local Reaction (Microseconds):** Before the Coordinator even knows the AC turned on, the split capacitor banks on the `400V` bus absorb the first split-second of shock, and both Boost converters' local STM32 chips instantly push more current to hold `400V` (`±200V`).
 2. **Telemetry Arrives (`0x300` & `0x301`):** Within **50 ms**, both Boost converters report their numbers on the main bus. The Coordinator notices Boost #1 is carrying `60 Amps` while Boost #2 is only carrying `40 Amps` (total `100 Amps`).
-3. **Current Balancing Tokens (`0x120+` only when needed):** If active parallel balancing requires it, the Coordinator sends updates at a provisional **20 ms** cadence:
-   * To Boost #1: *"Your target share is `50.0 Amps`."*
-   * To Boost #2: *"Your target share is `50.0 Amps`."*
-4. **Smooth Sharing:** Both converters nudge their current loops so they split the load `50/50`, preventing one converter from overheating while the other loafs.
+3. **Current Balancing Token (`0x120+`, right after each fresh telemetry round, about every 50 ms):** Boost #1 is the Designated Primary: it keeps regulating `400V` and needs no token. The Coordinator tells the Secondary:
+   * To Boost #2: *"Your input-current target is `50.0 Amps`."*
+4. **Smooth Sharing:** Boost #2 moves to `50 A`, and the Primary's voltage loop automatically drops back to the remaining `50 A`, so the load splits `50/50` and neither converter overheats while the other loafs.
 
 ---
 
@@ -91,7 +90,7 @@ What happens if you accidentally yank the CAN cable out of the Waveshare touchsc
 2. **No Blackout! Safe Autopilot:** Instead of shutting off your house, every module switches into **`DEGRADED_AUTONOMOUS`** mode using pre-agreed rules:
    * **Battery Modules:** Keep holding the `96V` bus steady using their last known safe limits.
    * **Solar MPPTs:** Keep harvesting sunshine, automatically tapering back if the `96V` bus approaches `100.8V`.
-   * **Boost Converters (Primary vs. Secondary):** Without the Coordinator's `20 ms` balancing tokens, two parallel Boost converters might fight over who controls the `400V` bus. So **Boost #0 (Designated Primary)** keeps regulating `400V` (`±200V`) on its own, while **Boost #1 (Secondary)** politely steps into Standby. Your house stays powered!
+   * **Boost Converters (Primary vs. Secondary):** Without the Coordinator's balancing tokens, two parallel Boost converters might fight over who controls the `400V` bus. So **Boost #0 (Designated Primary)** keeps regulating `400V` (`±200V`) on its own, while **Boost #1 (Secondary)** politely steps into Standby. Your house stays powered!
    * **Generator & Grid Charger:** Since nobody is supervising them, they safely ramp down and disconnect so they don't overcharge the batteries.
 3. **Seamless Recovery:** As soon as you plug the CAN cable back in and `COORD_HEARTBEAT` (`0x100`) reappears, the Coordinator brings Secondary Boost #1 back online and resumes normal balanced operation.
 
@@ -109,6 +108,6 @@ Per-panel Solar MPPT boxes are intended to connect to a local segment behind a S
 ## 5. Golden Rules to Remember
 
 * **Type-Specific Heartbeats:** Boost/Solar child `100 ms`, Battery/Inverter `250 ms`, Generator/Grid/Display `1 s`; missing-node deadlines are `500 ms` for Boost/Solar gateway, `1 s` for Battery/Inverter, and `3 s` for Generator/Grid/Display.
-* **Conditional Balancing:** Active parallel Boost and Inverter modules require `20 ms` current-sharing updates. Non-paralleled Inverters do not need that routine cadence; Inverter sharing details and bus capacity remain to be validated.
+* **Conditional Balancing:** Active parallel Secondary Boosts get a current-sharing token after each fresh telemetry round (about `50 ms`); active parallel Inverters require `20 ms` current-sharing updates. Non-paralleled Inverters do not need that routine cadence; Inverter sharing details and bus capacity remain to be validated.
 * **Gateway-Local Solar:** Solar children report locally; gateways aggregate and limit upstream traffic.
 * **Safety Never Waits for CAN:** Hardware comparators and local STM32 chips handle microsecond emergencies; CANbus handles coordination, balancing, and visibility.

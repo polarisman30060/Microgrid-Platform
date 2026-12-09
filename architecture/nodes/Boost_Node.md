@@ -7,7 +7,7 @@ The Boost Node is a **10 kW 2-phase interleaved Full-Bridge LLC (FB-LLC) resonan
 ## Responsibilities
 
 - Galvanically isolate and step up energy from the `96VDC Energy Bus` to the `400VDC` (`±200VDC` split-rail) Inverter Bus across two `90°`-interleaved FB-LLC phases
-- Regulate the `400VDC` (`±200VDC`) Inverter Bus within safe operating limits (`380.0 V – 415.0 V` normal) using Pulse-Frequency Modulation (`PFM`) above the capacitive-mode floor
+- Regulate the `400VDC` (`±200VDC`) Inverter Bus inside its normal window using Pulse-Frequency Modulation (`PFM`) above the capacitive-mode floor
 - Execute soft-start into uncharged `400VDC` split capacitor banks via Phase-Shift Modulation (`PSM`)
 - Monitor `96VDC` input voltage/current, `+200VDC` and `-200VDC` split output rails (total voltage and midpoint balance), per-phase resonant tank currents, switching frequency, and thermal limits
 - Maintain equal Phase 1 / Phase 2 current sharing via hybrid `PFM + PSM` trim, shed Phase 2 at light loads (with lead-phase rotation), and enter hardware burst mode at no-load/standby
@@ -51,7 +51,7 @@ The Boost Node is a **10 kW 2-phase interleaved Full-Bridge LLC (FB-LLC) resonan
 
 ## Safety Responsibilities
 
-- Maintain reinforced galvanic isolation (`≥ 4 kVrms`) between the `96VDC` primary bus, the `±200VDC` secondary bus, and control logic
+- Maintain reinforced galvanic isolation between the `96VDC` primary bus, the `±200VDC` secondary bus, and control logic
 - Protect internal power stages from resonant tank overcurrent, bus overvoltage/undervoltage, split-rail voltage imbalance, capacitive-mode frequency excursion, and overtemperature conditions
 - Terminate primary MOSFET gating immediately (`< 1 µs` hardware fault path), leveraging series resonant capacitors and transformers to block DC fault feed-through from `96VDC` to `400VDC`
 - Autonomously enter a protective state without Coordinator approval when safety limits are exceeded
@@ -59,21 +59,23 @@ The Boost Node is a **10 kW 2-phase interleaved Full-Bridge LLC (FB-LLC) resonan
 
 ## Coordinator Interaction
 
-- Transmits periodic heartbeats (`100 ms`), fast bus telemetry (`TELEM_BOOST_FAST`, `50 ms`, including active LLC phase mask, LLC operating mode, and split-rail balance status), and slow LLC diagnostic telemetry (`TELEM_BOOST_SLOW`, `1 s`, including switching frequency, split-rail voltage imbalance, Phase 1/2 tank RMS currents, magnetics temperature, and LLC diagnostic flags)
-- Receives startup, standby, and parallel current-sharing setpoints (`20 ms` when paralleled) from the Coordinator
-- Transitions to deterministic Primary/Secondary fallback behavior if Coordinator communications are lost (`> 500 ms`)
+- Transmits its heartbeat, `TELEM_BOOST_FAST` and `TELEM_BOOST_SLOW` ([`CAN_Messages_Definitions.md`](../../protocol/CAN_Messages_Definitions.md) §3.6 and §4).
+- Receives startup, standby and current-sharing commands from the Coordinator. As a paralleled Secondary it follows an input-current token; as the Primary it regulates `V_400` and carries the remainder (token definition: same doc, §3.3).
+- On Coordinator loss, the Primary keeps regulating on its droop curve and Secondaries go to standby with `Q_ISOL` closed ([`System_State_MAchine.md`](../System_State_MAchine.md) §2).
 
 ## Fault Conditions
 
-- `96VDC` Bus Undervoltage (`< 84.0 V`) / Overvoltage (`> 108.0 V`)
-- `400VDC` Bus Overvoltage (`> 435.0 V`) / Undervoltage (`< 360.0 V`) / Short-Circuit
-- Split-Bus Rail Imbalance (`|V_HV+ − |V_HV-|| > 20.0 V`)
-- Primary Resonant Tank Overcurrent / Hardware Overcurrent Trip (`HRTIM1_FLT1`)
-- Capacitive-Mode Minimum Switching Frequency Trip
-- Phase 1 / Phase 2 Current Imbalance Fault
-- Heatsink, Transformer, or Resonant Inductor Overtemperature (Snap-Disc Trip)
-- Pre-Charge Timeout or Contactor Mirror Feedback Fault
-- Coordinator Communication Timeout
+Trip thresholds are in [`Boost_Converter_Architecture.md`](../../hardware/boost_converter/Boost_Converter_Architecture.md) §2 and fault codes in [`Fault_Codes.md`](../../protocol/Fault_Codes.md).
+
+- `96VDC` bus undervoltage / overvoltage
+- `400VDC` bus overvoltage / undervoltage / short-circuit
+- Split-bus rail imbalance
+- Primary resonant tank overcurrent / hardware overcurrent trip (`HRTIM1_FLT1`)
+- Capacitive-mode minimum switching-frequency trip
+- Phase 1 / Phase 2 current imbalance
+- Heatsink, transformer or resonant-inductor overtemperature (snap-disc trip)
+- Contactor or discharge-relay mirror feedback mismatch (no pre-charge circuit: [`Boost_Converter_Architecture.md`](../../hardware/boost_converter/Boost_Converter_Architecture.md) §8.1)
+- Coordinator communication timeout
 
 ## Open Questions
 

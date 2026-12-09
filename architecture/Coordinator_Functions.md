@@ -13,19 +13,14 @@ The CAN timings and frame references below follow the working registry and provi
 
 ### 2.1 Node Discovery, Registry & Health Monitoring
 * Maintains a live registry of all active CAN nodes, tracking permanent serial numbers, firmware versions, node types, current states, and last-seen timestamps.
-* Transmits the master `COORD_HEARTBEAT` (`0x100`) frame every `100 ms`.
-* Flags a node as `OFFLINE` according to its type-specific deadline: Boost/Solar gateway `500 ms`, Battery/Inverter `1 s`, Generator/Grid/Display `3 s`; Solar children are monitored by their gateway at `500 ms`.
+* Transmits the master `COORD_HEARTBEAT` (`0x100`) and flags nodes `OFFLINE` on their type-specific missing-node deadlines ([`CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md) §4); Solar children are monitored by their gateway.
 
 ### 2.2 Startup Sequencing & Contactor Orchestration
-* Enforces strict power-up ordering (see [`System_State_MAchine.md`](./System_State_MAchine.md) Section 3) so downstream stages never draw load before upstream buses are stabilized:
-  1. Verify `AUX_LOGIC_24V` health, manual Safety Re-Arm (`AUX_COIL_24V` / `ESTOP_OK`), and absence of system faults.
-  2. Losslessly soft-start primary `96VDC` Energy Bus (`330 mF`) via Battery DAB node(s).
-  3. Soft-start (`PSM`) and stabilize the isolated `400VDC` (`±200VDC` split-rail, `60 mF`/rail) HV DC inverter link via Boost FB-LLC node(s).
-  4. Enable Time-Master and staggered AC Output Inverter module(s) sequentially to prevent simultaneous inrush surges.
+* Enforces strict upstream-to-downstream power-up ordering (`AUX` → `96 VDC` → `400 VDC` → AC outputs) exactly as defined in [`System_State_MAchine.md`](./System_State_MAchine.md) §3.
 
 ### 2.3 Power Dispatch, Current Balancing & Bus Trim
 * Aggregates real-time power generation, battery state-of-charge (SoC), and load demand across all modules.
-* Plans current-balancing updates (`CMD_NODE_CONTROL`, `0x120+`) at `20 ms` for active parallel Boost and Inverter modules. Non-paralleled Inverter commands remain on change, or at most every `250 ms` when justified. The Inverter sharing profile, data freshness, and bus capacity still require validation.
+* Sends current-sharing commands (`CMD_NODE_CONTROL`, `0x120+`) to paralleled Boost and Inverter modules; token meaning and rates are in [`CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md) §3.3 and §4.
 * Manages source priority rules (Solar MPPT -> Battery Storage -> Backup Generator / Grid Input) based on SoC thresholds and user configuration, while enforcing fleet-wide Battery mode exclusivity (`CHARGING`, `DISCHARGING`, `IDLE`).
 
 ### 2.4 Software Circuit Breaker & Fault Management

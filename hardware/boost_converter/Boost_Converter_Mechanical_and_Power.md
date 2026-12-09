@@ -74,7 +74,7 @@ All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded al
   2. **Insulator Layer:** **`0.5 mm` (`20 mil`) Nomex 410 or `G10/FR4` sheet**, cut **`6 mm` wider on all edges (`37 mm` wide)** than the copper bars to guarantee generous edge creepage!
   3. **Bottom Layer:** `96 V-` (`LV_BUS-`) copper bar (`3.2 mm` thick) — lands on Power Source (`S`) M4 studs of Low-Side FETs (`Q2`, `Q4`, `Q6`, `Q8`) and `-` terminals of the local electrolytics.
 - **Clearance Holes & Insulating Shoulder Washers:** Wherever an M4 bolt drops through the top bar to reach the bottom bar (or vice-versa), drill an oversized **`10 mm` clearance hole** in the bypassed bar + insert a **`G10`/nylon insulating shoulder bushing** so the bolt shank can never short the two bars!
-- **Per-Leg Snubber Film Caps (`4×`):** Bolt one **`2.2 µF / 400 V` screw-lug MKP film capacitor** directly across the `96 V+` and `96 V-` M4 studs at each of the four half-bridge legs (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`, `Q7/Q8`). Combined laminated loop inductance `< 15–20 nH` keeps `41 A` turn-off overshoot `< 20 V` on `200 V` MOSFETs!
+- **Per-Leg Snubber Film Caps (`4×`):** Bolt one **`2.2 µF`, `≥ 400 V` screw-lug MKP film capacitor** (BOM: `1000 V` `MKP386M522100JT3`) directly across the `96 V+` and `96 V-` M4 studs at each of the four half-bridge legs (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`, `Q7/Q8`). Combined laminated loop inductance `< 15–20 nH` keeps `41 A` turn-off overshoot `< 20 V` on `200 V` MOSFETs!
 
 ### 3.2 Forgiving AC Resonant Bars & Screw-Lug `C_r` Carrier
 - **Switch-Node Straps (`SW_A`, `SW_B`, `SW_C`, `SW_D`):** Short `1/8" × 3/4"` (`3.2 × 19 mm`) copper straps connect `Q1_S → Q2_D` (`SW_A`), `Q3_S → Q4_D` (`SW_B`), etc.

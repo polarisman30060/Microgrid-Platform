@@ -62,12 +62,12 @@ This module is engineered specifically to be **hand-built and hand-wound** witho
                        CENTRALIZED 400 VDC SPLIT BULK CAP BANK (60 mF C_top + 60 mF C_bot)
                        * Single-Point HV_MID -> PE (AC Neutral Bond)
                        * Dual-Gated NC 24V Discharge Relays (AUX_COIL_24V + CONT_CMD3)
-                         + 100 Ohm / 200 W Resistors (< 9 s to < 48 VDC, 0 W running loss)
+                         + 25 Ohm Resistors per rail (~2 s to < 48 VDC, 0 W running loss)
                        ===================================================================
 ```
 
 ### Critical Busbar Rules (Only ONE Loop Must Be Tight!)
-1. **Tight Loop — Laminated `96 V+ / 96 V-` DC-Link Busbars:** Stack two `1/8" × 1"` (`3.2 × 25 mm`, `80 mm²`) copper bars flat face-to-face separated by a **`0.5 mm` (`20 mil`) Nomex or G10 FR4 insulator sheet** (`> 10 kV` dielectric, clearance holes around opposite-polarity M4 bolts). This cuts commutation loop inductance below **`< 15–20 nH`**. Bolt one **`2.2 µF / 400 V` screw-lug MKP snubber capacitor** directly across the `96 V+ / 96 V-` M4 studs at each half-bridge leg (`4×` total) so `41 A` turn-off spikes stay `< 20 V` on `200 V` MOSFETs.
+1. **Tight Loop — Laminated `96 V+ / 96 V-` DC-Link Busbars:** Stack two `1/8" × 1"` (`3.2 × 25 mm`, `80 mm²`) copper bars flat face-to-face separated by a **`0.5 mm` (`20 mil`) Nomex or G10 FR4 insulator sheet** (`> 10 kV` dielectric, clearance holes around opposite-polarity M4 bolts). This cuts commutation loop inductance below **`< 15–20 nH`**. Bolt one **`2.2 µF`, `≥ 400 V` screw-lug MKP snubber capacitor** (BOM: `1000 V` `MKP386M522100JT3`) directly across the `96 V+ / 96 V-` M4 studs at each half-bridge leg (`4×` total) so `41 A` turn-off spikes stay `< 20 V` on `200 V` MOSFETs.
 2. **Forgiving Loop — AC Resonant Path (`SW_A → C_r → L_r → T1 → SW_B`):** Any stray inductance in the copper bars, screw-lug `C_r` bank, or hand-wound transformer leads **simply adds to `L_r`!** You do not need to obsess over minimizing inductance here—just tune it out with the external `L_r` core using an LCR meter!
 
 ---
@@ -125,11 +125,11 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
    - Each `UCC21520DW` drives one half-bridge leg (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`, `Q7/Q8`) with built-in hardware shoot-through interlock and `10 kΩ` pull-downs on all 8 PWM inputs (`J2:1..12`).
    - Use **`R_g,on = 4.7 Ω`**, **`R_g,off = 2.2 Ω`** (parallel antiparallel Schottky `BAT54`/`1N5819`), `18 V` bidirectional TVS across `G–KS`, and a `10 kΩ` `G–KS` bleed resistor.
    - Route each gate output to its SOT-227 via a **short (`< 10 cm`) `20 AWG` tightly twisted pair** landed on the **`G` and `KS` (Kelvin Source)** M4 studs!
-   - Bipolar **`+12 V / -2 V`** (or `+15 V / -3 V`, e.g., `Recom R2S-2415` / `Mornsun QA01C` or `15 V` brick + `2.7 V` Zener negative-bias offset) completely prevents parasitic Miller false turn-on on SOT-227 MOSFETs.
+   - Bipolar **`+12.3 V / -2.7 V`** (one `15 V` isolated brick per switch, `Murata NXJ2S2415MC`, split by a `2.7 V` Zener about the Kelvin source) completely prevents parasitic Miller false turn-on on SOT-227 MOSFETs.
 2. **Dual-Path `< 300 ns` Hardware Fault Latch:**
-   - Wired-OR fast comparators (`TLV3501` / `LM393` with `200 ns` RC noise blanking):
+   - Fast comparators (`TLV3501` / `LM393` with `200 ns` RC noise blanking) combined into one fault line. Note: `TLV350x` outputs are push-pull, so they need diode-OR or a gate rather than a direct wired-OR (open item):
      - Phase 1 & Phase 2 primary tank CTs (`> 130 A` peak bidirectional window comparator)
-     - `96 V` bus `ACS37002` `FAULT` pin (`> 175 A`)
+     - `96 V` bus `LEM HO 150-S` overcurrent output or comparator (`> 175 A`)
      - `V_HV+ > 218 V` or `|V_HV-| > 218 V` hardware OV comparators (off `AMC1311` outputs)
      - Gate-driver `UVLO` faults
    - Drives a hardware **`SN74LVC1G74` D-flip-flop latch** whose output simultaneously asserts **`HRTIM1_FLT1` (`PA12`, `J2:19`)** AND pulls all four **`UCC21520` `DISABLE` pins HIGH directly in hardware** (`< 200 ns` shutdown even if the STM32 is frozen or unplugged!). Resettable ONLY by MCU pulse on **`GPIO_PF4` (`J2:32`)**.
@@ -141,7 +141,7 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
    - **`I_96`, `I_400`:** Panel/busbar-mount Hall sensors (e.g., `LEM HO 150-S` / `HO 50-S` or `ACS37002` busbar carrier) → `J1:12..13` (`AIN_04..05`).
 5. **Auxiliary Power & Contactor Drivers:**
    - `AUX_LOGIC_24V` enters through a `2 A` fast fuse/eFuse → feeds `J1:1..4` (STM32 Control Card) + local `12 V` / `5 V` gate-bias & op-amp regulators.
-   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of the `Q_ISOL` and `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD2..3` (`J1:33..34`) with `MUR120` flyback diodes and `CONT_FB2..3` (`J1:36..37`) mirror inputs. `CONT_CMD1` / `CONT_FB1` (`J1:32`, `J1:35`) are spare (formerly `Q_PRE`, removed 2026-12-09).
+   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of the `Q_ISOL`, local input-bank discharge relay and `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD1..3` (`J1:32..34`) with `MUR120` flyback diodes and `CONT_FB1..3` (`J1:35..37`) mirror inputs. `CONT_CMD1` / `CONT_FB1` (`J1:32`, `J1:35`, formerly `Q_PRE`) now drive and read back the local input-bank discharge relay (§8.1 rule 3).
 
 ---
 
@@ -180,7 +180,7 @@ The module has **no `Q_PRE` pre-charge path**. Its `20 mF` local `96 V` input ba
    - the Coordinator is in its cold-start sequence and reports the `96 VDC` bus at **`≤ 5.0 V`** (from the Battery Nodes' telemetry) before the Battery DAB soft-start begins.
 
    The module then rides up with the Battery DAB soft-start (`~2–3 s`, see [`../../docs/Bus_Capacitance_Droop_and_Transient_Spec.md`](../../docs/Bus_Capacitance_Droop_and_Transient_Spec.md) §3). If either check fails, `Q_ISOL` stays open and the module reports `NOT_READY` until the next full-system cold restart.
-3. **Local bank bleeder (required by rule 2).** When `Q_ISOL` is open, nothing else discharges the local `20 mF` bank (the centralized `96 V` discharge relay sits on the bus side). A permanent **`4.7 kΩ / 10 W`** bleeder across the local bank (`~2.0 W` running loss, `τ = 94 s`, `96 V → < 5 V` in `< 5 min`) guarantees rule 2 can be met after a shutdown.
+3. **Local bank fast discharge (required by rule 2; decided 2026-12-09).** When `Q_ISOL` is open, nothing else discharges the local `20 mF` bank (the centralized `96 V` discharge relay sits on the bus side). A dual-gated, spring-closed **`NC` `24 V` relay** (coil `+24 V` from `AUX_COIL_24V`, low side switched by **`CONT_CMD1`**, mirror contact on **`CONT_FB1`**) puts a **`10 Ω`** housed resistor across the bank whenever the coil is released: `9.6 A` / `0.92 kW` initial peak, `92 J`, `τ = 0.2 s`, `96 V → < 5 V` in `~0.6 s`, `0 W` running loss. Firmware energizes it open (it may only do so with the bank at `≤ 5 V`) before closing `Q_ISOL`, and releases it only after `Q_ISOL`'s mirror confirms open. If `CONT_FB1` ever reads closed while `Q_ISOL` is closed, the relay is putting `~920 W` across the live bus: open `Q_ISOL` at once and report the fault. Contact DC-rated to make `10 A` at `100 VDC`.
 
 *Open item:* rule 2's bus-side check depends on the Coordinator's reported bus voltage. Adding a second `AMC1311` on the bus side of `Q_ISOL` (`~$12`) would let the module verify `ΔV` locally without trusting CAN; decide before the signal PCB schematic is captured.
 

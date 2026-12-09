@@ -1,3 +1,5 @@
+> **Superseded (2026-12-09):** this is a historical session note. Routing has moved on since (see `easyeda-ai-designer/HANDOFF.md`, 2026-12-05), and the control card has since been upgraded to a new host-connector scheme not yet documented here.
+
 # STM32 Control Card — PCB Layout & Routing Session Handoff (2026-11-26)
 
 ## 1. Role of This Board in the Microgrid Platform

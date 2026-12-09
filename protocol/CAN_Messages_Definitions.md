@@ -95,19 +95,20 @@ Master keep-alive and global supervisory state broadcast.
 ### 3.3 Main-bus `0x120 + GlobalNodeID` — `CMD_NODE_CONTROL` (DLC: 8)
 Supervisory dispatch setpoints sent by the Coordinator to one main-bus node. `0x120` is reserved for broadcast control; addressed node IDs are `0x121`–`0x167`. Solar children use `0x120 + LocalAddress` only on their isolated gateway segment. Solar child-control routing through gateway IDs `0x1A0`–`0x1AF` is reserved; its compact payload and paired reply behavior are not defined yet.
 
-The provisional command schedule is event/on-change based for ordinary nodes. Active parallel Boost and Inverter modules require current-sharing updates at `20 ms`. Non-paralleled Inverter commands are sent on change, or at most every `250 ms` when justified; they do not require routine `20 ms` updates. The Inverter sharing profile, telemetry freshness, and total bus capacity remain to be defined and validated.
+The provisional command schedule is event/on-change based for ordinary nodes. Active parallel Boost modules receive a current-sharing token after each fresh round of `TELEM_BOOST_FAST` telemetry (nominal `50 ms`; decided 2026-12-09, since the Boost outer voltage loop runs at only `3–5 Hz` and a faster token would reuse stale current data). Active parallel Inverter modules require current-sharing updates at `20 ms`. Non-paralleled Inverter commands are sent on change, or at most every `250 ms` when justified; they do not require routine `20 ms` updates. The Inverter sharing profile, telemetry freshness, and total bus capacity remain to be defined and validated.
 
 * **Byte 0:** `Command_Action`
   * `0x00` = No-op / Hold Current Mode
-  * `0x01` = Precharge & Close Contactor (`Q_PRE` -> `Q_ISOL` once `ΔV <= 1.5V`)
+  * `0x01` = Close Contactor. Battery / Generator / Grid: pre-charge or match the port, then close `Q_ISOL` once `ΔV <= 1.5V`. **Boost: cold-bus close only (no pre-charge hardware, decided 2026-12-09)** — closes `Q_ISOL` only if its own module-side `V_BUS96 <= 5.0 V` and the Coordinator is in `BUS_PRECHARGE` before the Battery DAB soft-start; otherwise replies `Rejected_Invalid_State`. See `hardware/boost_converter/Boost_Converter_Architecture.md` §8.1.
   * `0x02` = Enable Power Stage / Normal Run
-  * `0x03` = Disable Power Stage / Standby (Open `Q_ISOL`)
+  * `0x03` = Disable Power Stage / Standby (Open `Q_ISOL`). **Boost: gates off only, `Q_ISOL` stays closed** (decided 2026-12-09), so the module stays on the bus and can resume when commanded; a Boost opens `Q_ISOL` only on loss of `AUX_COIL_24V`, an input-side fault, or a service shutdown with the system in `SHUTDOWN`, and then rejoins only at the next cold start.
   * `0x04` = Remote Software Breaker Trip (Inverter / DC Out)
   * `0x05` = Reset Software Breaker / Latched Fault
   * `0x06` = Generator Crank / Start Sequence
   * `0x07` = Generator Cooldown & Stop Sequence
 * **Bytes 1–2 (`uint16`):** `Target_Voltage_Setpoint` (`0.05 V/bit`; e.g., `1920` = `96.00 V`, `8000` = `400.00 V`)
-* **Bytes 3–4 (`int16`):** `Current_Limit_Or_Balance_Token` (`0.1 A/bit`; proposed for parallel Boost/Inverter current-sharing targets at `20 ms`; for Battery/Grid/Solar, carries max charge/import/curtailment current). Inverter target meaning and payload semantics remain to be validated.
+* **Bytes 3–4 (`int16`):** `Current_Limit_Or_Balance_Token` (`0.1 A/bit`). For Battery/Grid/Solar, carries max charge/import/curtailment current. For Inverters, a proposed `20 ms` current-sharing target; meaning and payload semantics remain to be validated.
+  * **Boost (defined 2026-12-09):** an **absolute target for this module's `96 V` input current** (`Total_Input_Current` in `TELEM_BOOST_FAST`), sent only to **Secondary** Boosts while paralleled. The Coordinator computes it as the sum of `Total_Input_Current` over all `RUNNING` Boosts divided by the number of them, then caps any module reporting `Thermal Derating` (heartbeat warning bit 0) at its derated limit and spreads the remainder over the others. The **Primary** Boost regulates `V_400` and carries whatever the Secondaries do not; it ignores this field. Input current is used because it is already in the fast telemetry and its sensor (`LEM HO 150-S`) has the better resolution; with near-identical module efficiency, equal input current means equal output power.
 * **Bytes 5–6 (`int16`):** `Max_Discharge_Or_Secondary_Limit` (`0.1 A/bit`; max discharge current for Battery, or reactive/secondary trim)
 * **Byte 7:** `CRC8` (SAE J1850 polynomial `0x1D` over Bytes `0–6`)
 
@@ -185,7 +186,7 @@ Boost instance 0 has registry-assigned `GlobalNodeID = 0x06` and uses ordinary m
 | Frame | CAN ID | Direction | Period / handling |
 | --- | --- | --- | --- |
 | `COORD_HEARTBEAT` | `0x100` | Coordinator -> bus | Every `100 ms` |
-| `CMD_NODE_CONTROL` | `0x126` | Coordinator -> Boost 0 | `20 ms` only during active parallel balancing |
+| `CMD_NODE_CONTROL` | `0x126` | Coordinator -> Boost 0 | After each fresh round of `TELEM_BOOST_FAST` (nominal `50 ms`) when Boost 0 is a paralleled Secondary; otherwise on change |
 | `TELEM_BOOST_FAST` | `0x300` | Boost 0 -> bus | Every `50 ms` |
 | `TELEM_BOOST_SLOW` | `0x310` | Boost 0 -> bus | Every `1 s` |
 | `NODE_HEARTBEAT` | `0x606` | Boost 0 -> bus | Every `100 ms` |
@@ -334,7 +335,7 @@ The identifier remains reserved for Coordinator provisioning. The intended Solar
 | Node/message | Cadence |
 | --- | --- |
 | Coordinator heartbeat | `100 ms` |
-| Boost heartbeat / fast + slow telemetry | `100 ms` / `50 ms` + `1 s`; `20 ms` commands only when active parallel balancing requires them |
+| Boost heartbeat / fast + slow telemetry | `100 ms` / `50 ms` + `1 s`; balancing tokens to paralleled Secondaries after each fresh telemetry round (nominal `50 ms`) |
 | Battery heartbeat / fast + slow telemetry | `250 ms` / `100 ms` + `1 s` |
 | Inverter heartbeat / telemetry | `250 ms` / `200 ms`; `20 ms` current-sharing updates during active parallel operation; otherwise commands on change or at most every `250 ms` when justified |
 | Generator and Grid heartbeat / telemetry | `1 s` / `500 ms`; important state/fault events immediate |
@@ -347,7 +348,7 @@ The identifier remains reserved for Coordinator provisioning. The intended Solar
 
 1. **Coordinator watchdog (`500 ms`):** Missing `COORD_HEARTBEAT` (`0x100`) for more than `500 ms` triggers the node's locally defined degraded behavior.
 2. **Missing-node deadlines:** Boost and Solar gateways `500 ms` (Solar children are monitored by their gateway at `500 ms`); Battery and Inverter `1 s`; Generator, Grid Interface, and Display `3 s`.
-3. **Balancing-token timeout (`100 ms`, provisional for Boost):** If an active Boost misses a required balancing update while the Coordinator heartbeat remains active, it holds its last valid local setpoint and raises the applicable warning. This timeout still needs validation. The Inverter balancing-update timeout and safe behavior on stale or missing updates remain undefined.
+3. **Balancing-token timeout (`150 ms` = three missed `50 ms` tokens, provisional for Boost):** If an active Secondary Boost misses a required balancing update while the Coordinator heartbeat remains active, it holds its last valid local setpoint and raises the applicable warning. This timeout still needs validation. The Inverter balancing-update timeout and safe behavior on stale or missing updates remain undefined.
 4. **Command integrity (`CRC8`):** Invalid commands are not applied. ACK behavior for malformed/CRC-invalid commands remains profile-specific and must not contradict a module's safety behavior.
 5. **CAN Bus-Off Recovery:** Nodes should use a bounded recovery strategy; the current Nucleo simulators use a `100 ms` retry backoff.
 6. **Bus utilization target:** Aim for approximately `40%` sustained main-bus utilization and allow short peaks around `60%`. Validate with actual payloads, gateway summary rates, and worst-case events before treating this as a verified capacity.
