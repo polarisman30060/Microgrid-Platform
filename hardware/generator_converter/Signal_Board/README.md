@@ -1,12 +1,12 @@
 # Generator Converter Signal Board
 
-Status: Rev 0.1 circuit design (2026-12-24). Schematic drawn; no PCB yet, nothing built or measured. Belongs to the [5 kW generator converter](../Generator_Converter_Architecture.md).
+Status: Rev 0.1 (2026-12-24). Schematic drawn and PCB laid out; neither reviewed by an engineer, nothing built or measured. Belongs to the [5 kW generator converter](../Generator_Converter_Architecture.md).
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips and coil drivers. No power current flows through it.
 
 **The circuit itself is [`signal_board_netlist.py`](./signal_board_netlist.py):** every part, value and connection, plus the checks. [`signal_board_netlist.json`](./signal_board_netlist.json) is made from it (`--write`) for drawing the schematic. Change the Python file first, then rerun it. This page explains the choices.
 
-**Schematic:** open [`Generator_Signal_Board.eprj3`](../Schematic/Generator_Signal_Board/Generator_Signal_Board.eprj3) in EasyEDA Pro (14 pages). It was drawn from the netlist and compared with it pin by pin.
+**Schematic:** open [`Generator_Signal_Board.eprj3`](../Schematic/Generator_Signal_Board/Generator_Signal_Board.eprj3) in EasyEDA Pro (14 pages). It was drawn from the netlist and compared with it pin by pin. The PCB is in the same project.
 
 **Mounting (owner, 2026-12-24):** in a box where the wires leave the generator. Board size is free. Expect engine heat and vibration: terminals along the edges, and screw support beyond the control card's standoffs.
 
@@ -21,6 +21,23 @@ There are 10. The script checks that only the isolators join them.
 | Generator DC voltage | `HVN` | `AMC3311` |
 | 96 V voltages, module and bus side | `LV_BUS-` | 2 × `AMC3311` |
 | Coil sensors A, B, C | One each, because a sensor may touch its winding | 3 × `AMC3311` |
+
+## PCB
+
+160 × 176 mm, 4 layers, all parts on top.
+
+| Layer | Use |
+| :--- | :--- |
+| Top | Parts and tracks |
+| Inner 1 | One separate ground plane per isolated circuit |
+| Inner 2 | Tracks |
+| Bottom | Tracks, with control ground around them |
+
+- **Bottom edge:** the four gate drives and the generator voltage input. **Left edge:** 96 V and coil sensors. **Top and right edges:** 24 V control wiring.
+- **Isolation spacing:** 8 mm between control tracks and isolated circuits, and at least 6 mm between isolated circuits. The parts that bridge the gap set less: 7.1 mm between pads at the gate drivers, and 6.1 mm at the gate supply bricks, which have a 1.5 mm slot cut under them.
+- **Control card:** sits over the middle on four standoffs. The one nearest its CAN plug must be nylon. No copper or parts lie under that corner.
+- **Height:** parts under the card must stay below about 8 mm.
+- **Holes:** 3.2 mm, four at the board corners and four for the card.
 
 ## What differs from the Boost signal board
 
@@ -92,7 +109,7 @@ There are 10. The script checks that only the isolators join them.
 3. Confirm from the `IXFN150N65X2` datasheet: gate charge between −5 and +15 V, and on-resistance when hot. Both are estimates here.
 4. Set the final shorted-switch trip and gate resistors with a double-pulse test.
 5. An electrician chooses the insulation monitor. Its contact goes to `J_IMD`; fit a link until then.
-6. Have a power-electronics engineer review isolation spacing and the trip circuits. This board carries up to 342 V.
+6. Have a power-electronics engineer review the trip circuits and the isolation spacing, especially the 7.1 mm at the gate drivers and 6.1 mm at the slotted bricks. This board carries up to 342 V.
 
 ## Datasheets used
 

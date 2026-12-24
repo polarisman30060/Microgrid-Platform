@@ -61,4 +61,4 @@ Heatsink, copper bar, wire and insulation follow the Boost's list, for about 250
 
 1. Measure the test coil (affects transformer turns, not the cores).
 2. Read the ratings marked "confirm" from the makers' datasheets.
-3. Review the drawn signal-board [schematic](./Signal_Board/README.md), then lay out its PCB.
+3. Review the signal board's [schematic and PCB](./Signal_Board/README.md).
