@@ -1,0 +1,163 @@
+# 5 kW Generator Converter: Full-Bridge LLC (110–275 VDC → 96 VDC Bus)
+
+Status: Rev 0.1 draft (2026-12-24). Calculated and simulated only. Nothing has been built, and the generator's voltage has not been measured. Checked with [`gen_fbllc_verify.py`](./Simulations/gen_fbllc_verify.py).
+
+This is for the 5 kW permanent-magnet axial-flux generator. It replaces the `24 V` truck-alternator concept in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
+
+---
+
+## 1. Why an LLC and not a buck
+
+| | Interleaved buck | Phase-shifted full bridge | **Full-bridge LLC (selected)** |
+| :--- | :--- | :--- | :--- |
+| Handles 110–275 V in | Easily | Yes | Yes, because safe power falls with speed (§4) |
+| Isolation | None | Yes | Yes |
+| **One shorted main switch** | **Generator tied straight to the bus: ~300 A, 96 V → 108 V in ~13 ms** | Transformer blocks DC | Transformer and `C_r` block DC |
+| Primary turn-off / rectifier stress | Hard switched | Ringing on the rectifier | Soft turn-on, rectifier clamped to the output |
+| Shared with the Boost module | Little | Some | Cores, rectifiers, drivers, sensors, fault latch, control method |
+| Cost and simplicity | **Best** | Middle | Middle |
+
+The shorted switch decides it. This generator has permanent magnets, so its voltage cannot be turned off while the shaft turns. A contactor needs 10–25 ms to open, which is no faster than the bus reaches its trip level. A buck would need a second, independent disconnect to be acceptable.
+
+The `~300 A` comes from the generator's calculated winding resistance and reactance, against a `330 mF` bus with nothing else absorbing the current.
+
+---
+
+## 2. Electrical specification
+
+| Parameter | Value | Notes |
+| :--- | :--- | :--- |
+| Input, loaded | 114 V (1800 rpm) to 231 V (3600 rpm, 5 kW) | Three-phase bridge output, calculated |
+| Input, no load | up to ~261 V, 274 V peak, with a cold generator at 3600 rpm | ~342 V peak at 4500 rpm |
+| Gate inhibit on input overvoltage | 320 V | Hardware comparator |
+| Output | 91.2–100.8 V normal | Gates off above 108 V |
+| Rated input power | 5 kW at 3600 rpm, 3.5 kW at 2800, 1.8 kW at 1800 | The generator's limits, not the engine's |
+| Output current | ~50 A at 5 kW | |
+| Efficiency | ~95% estimated | ~250 W of loss at 5 kW, before the input bridge's ~45 W |
+| Isolation | same `≥ 4 kVrms` barrier rules as the Boost | |
+
+---
+
+## 3. Power stage
+
+```text
+ GENERATOR (star point floating)                                            96 VDC BUS
+  A,B,C -> [32 A gG fuses] -> [3-ph bridge 800 V/60 A] -> [lockable DC isolator]
+      -> [32 A DC fuse] -> C_IN 1.36 mF/450 V + film
+      -> FULL BRIDGE Q1-Q4 -> C_r 0.75 uF -> L_r 14.3 uH total -> T1 12T
+                                                                  || 4 kV barrier
+      T1 6T+6T centre tap -> D1/D2 dual SiC -> C_OUT -> [I_96] -> [Q_ISOL] -> [100 A Class-T] -> LV_BUS+
+                                                                   centre tap -> LV_BUS-
+```
+
+| Part | Baseline | Basis |
+| :--- | :--- | :--- |
+| `Q1–Q4` | 4× `IXFN150N65X2`, 650 V, 17 mΩ, SOT-227 | ~23 A RMS each at 5 kW, ~18 W each hot |
+| `D1/D2` | 1× `GHXS100B065S-D3` (already in the Boost BOM) | Sees ~2× bus voltage; ~80 W total |
+| `T1` core | 1× TDK `U93/76/30` N87 pair (Boost part) | 83 mT at 5 kW, 171 mT worst case |
+| `T1` gap | ~1.5 mm shim across both faces, as in the Boost | `L_m` = 50 µH with 12 turns |
+| `T1` windings | 12 T of ~7.5 mm²; 6 T + 6 T bifilar of ~10 mm² | 26 AWG bundles; ~14% window fill |
+| `L_r` external | ~10 µH: 8 T on an `E55/28/21` N87 pair, ~2.8 mm total gap | Trim so leakage + external = 14.3 µH; ~180 mT at 51 A |
+| `C_r` | 0.75 µF polypropylene, e.g. 3× 0.25 µF in parallel | 33 A RMS total, ~230 V peak. **Do not use two of the Boost's 1.5 µF parts in series:** they are listed at 24 A RMS each. MPN to choose |
+| `C_IN` | 2× 680 µF 450 V + ≥ 20 µF film, with a permanent 10 kΩ bleeder | ~50 J at 274 V; ~24 s to 48 V |
+
+`f_r` = 48.6 kHz, `L_m/L_r` = 3.5. The Boost uses 6; the lower ratio is what gives enough gain at low engine speed.
+
+---
+
+## 4. Simulated operating points (96 V bus unless noted)
+
+| Speed and power | Input | Frequency | Tank RMS / peak | `C_r` peak | Most the tank can pass |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 3600 rpm, 5.0 kW | 231 V | 58.5 kHz | 33 / 46 A | 165 V | > 80 kW |
+| 3600 rpm, 2.0 kW | 238 V | 67.4 kHz | 17 / 26 A | 71 V | > 90 kW |
+| 2800 rpm, 3.5 kW | 179 V | 43.5 kHz | 25 / 37 A | 176 V | 10.8 kW |
+| 1800 rpm, 1.8 kW | 114 V | 31.4 kHz | 21 / 30 A | 211 V | 4.0 kW |
+| 1800 rpm, 1.8 kW, 104 V bus | 114 V | 30.5 kHz | 22 / 30 A | 227 V | 3.9 kW |
+
+- **Winding errors:** `L_r ±15%`, `L_m ∓15%`, `C_r ±5%` still deliver full power at all three speeds.
+- **Light load:** below ~300 W at full speed the frequency runs past 100 kHz, so firmware switches to burst mode.
+- **Two hazards to design for:**
+  1. At 3600 rpm the tank could pass far more than the generator can give if the frequency drops toward 48 kHz. The frequency floor must therefore follow the measured input voltage, backed by the hardware tank-current trip (**70 A peak**).
+  2. At 1800 rpm the working frequency sits only 1–3 kHz above the peak-gain point. The loop must stop lowering frequency when power stops rising. Do not load the generator below 1800 rpm.
+
+---
+
+## 5. Current request from the microgrid
+
+The generator is a current source to the bus. It never regulates bus voltage.
+
+```text
+I_ref = min( Coordinator request,
+             engine limit(rpm),      <- set for the engine fitted
+             generator limit(rpm),   <- 5 / 3.5 / 1.8 kW at 3600 / 2800 / 1800 rpm
+             thermal derating,
+             bus taper: full at 100.8 V, zero at 102.5 V )
+```
+
+- **First engine-limit table (6.5 HP engine):** 2.0 kW at 3600 rpm, 1.5 kW at 2800, 0.8 kW at 1800, zero below. A bigger engine later changes only this table.
+- **Ramp:** slow enough for the governor; start at ~200 W/s and tune. If rpm sags, cut current at once.
+- **CAN:** use `CMD_NODE_CONTROL` bytes 3–4 as the maximum bus current. That field is not yet defined for the Generator. `TELEM_GENERATOR` works as it is.
+- **Lost Coordinator (> 500 ms):** ramp to zero, cool down, stop. This matches the existing node rule.
+
+---
+
+## 6. Joining the live 96 V bus: no `Q_PRE` needed
+
+The converter charges its own output capacitors from the generator, matches the bus within 1.5 V, then closes `Q_ISOL`. The input capacitors charge gently as the engine runs up. This settles the open pre-charge question for the Generator, and needs a second voltage sensor on the bus side of `Q_ISOL`.
+
+---
+
+## 7. Control card fit: no card changes
+
+| Function | Card signal | Pin |
+| :--- | :--- | :--- |
+| Bridge leg A / leg B | `PWM_A1/A2`, `PWM_B1/B2` | `J2:1,2,5,6` |
+| Hardware trip (tank, input OV, output OV, drivers) | `FLT1_TRIP` | `J2:19` |
+| E-Stop + thermal snap discs | `FLT3_AUX` | `J2:20` |
+| Gate enable / latch reset | `GATE_EN` / `GPIO_PF4` | `J2:25` / `J2:32` |
+| Speed sensors 1 and 2 (6 pulses/turn) | `ENG_RPM_CAP`, `ENG_CAP2` | `J2:28,29` |
+| Ignition permit | `ENG_IGN_EN` | `J2:30` |
+| Throttle (optional) | `ENG_PWM1` | `J2:26` |
+| Input V, module 96 V, bus-side 96 V | `AIN_01–03` | `J1:9–11` |
+| Bus current, input current, tank current | `AIN_04–06` | `J1:12–14` |
+| Heatsink, transformer | `AIN_07–08` | `J1:15,16` |
+| Three generator coil sensors (PT1000) | `AIN_09–11` | `J1:17–19` |
+| Generator blower command / proof | `CONT_CMD1` / `CONT_FB1` | `J1:32,35` |
+| `Q_ISOL` command / mirror | `CONT_CMD2` / `CONT_FB2` | `J1:33,36` |
+| Fuel valve command / feedback | `CONT_CMD3` / `CONT_FB3` | `J1:34,37` |
+| Heatsink fan | `FAN_PWM`, `FAN_TACH` | `J1:30,31` |
+
+This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The host board copies the Boost's driver, `AMC1311`, comparator and latch circuits. Every PWM, enable and command line needs its 10 kΩ pull-down. The coil sensors sit against live windings, so they need an isolated front end.
+
+---
+
+## 8. Protection
+
+- **Gates off stops power** in both directions, but **does not make the input dead**: it stays up to ~275 V until the shaft stops and `C_IN` bleeds down.
+- **The engine shutdown stays hard-wired.** The separate speed relay (4000 rpm), both stop buttons and the coil and duct temperature trips must stop the engine with no help from this card. Add the system's `AUX_COIL_24V` to that loop.
+- **Generator side floats.** One earth fault there trips nothing by itself, so an insulation monitor or equivalent is needed. An electrician should choose it.
+- **Losing the bus** (`Q_ISOL` or fuse opens): the 108 V comparator must stop the gates before `C_OUT` overshoots. Size `C_OUT` for this.
+
+---
+
+## 9. Conflicts with existing documents
+
+| Document | Says now | Needs |
+| :--- | :--- | :--- |
+| `Generator_Module_Hardware.md`, `Generator_Module_IO_Requirements.md` | 24 V alternator, field winding, active rectifier, buck-boost | This design |
+| `Generator_Node.md`, CAN `0x06` | Cranks the engine from the 96 V bus | No cranking through the converter; decide pull start or separate starter |
+| `STM32_Control_Card_Pinout.md` §4 | 11 generator PWM outputs, 13 analog | 4 and 11 |
+| Pre-charge punchlist item | Open | §6 |
+| Generator parts list | 12 V fuel valve | 24 V coil, to suit `AUX_COIL_24V` |
+
+---
+
+## 10. Before buying or building
+
+1. **Wind and spin the test coil first** (~2.3 V AC expected at 300 rpm). If it is more than ~10% out, change the turns ratio before ordering the transformer parts.
+2. Confirm against datasheets: MOSFET output charge and reverse recovery (for ZVS and dead time), `C_r` RMS rating at 30–100 kHz, and diode loss.
+3. Choose `C_OUT` for ripple current and for the lost-bus case.
+4. Simulate in SPICE with real device models, leakage and dead time.
+5. Bring up from a current-limited bench supply at 30 V, then 110 V, before connecting the generator.
+6. Have a power-electronics engineer review isolation, fusing and the trip circuits. Input voltage here can kill.
