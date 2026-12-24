@@ -20,6 +20,16 @@ Main-bus IDs are registry-assigned: Battery 0 `GlobalNodeID 0x01`, Boost 0 `0x06
 
 Identity is sent at startup/on request. Battery heartbeat/fast/slow telemetry use `250 ms` / `100 ms` / `1 s`; Boost heartbeat/telemetry use `100 ms` / `50 ms`; Solar child heartbeat/telemetry use `100 ms` on the local segment; Generator and Grid heartbeat/telemetry use `1 s` / `500 ms`; Inverter heartbeat/telemetry use `250 ms` / `200 ms`; Display heartbeat uses `1 s`. The models are deterministic communications/command emulators, not a power-flow or validated electrical model. Illustrative data and state changes do not switch physical contactors or power stages.
 
+### Generator
+
+The Generator is the 5 kW axial-flux machine with a pull-cord engine ([Version 2](../hardware/Generator_Module_Hardware_V2.md)):
+
+1. Send action `0x06` (start permit). Fuel and ignition turn on; the engine does not turn.
+2. Press **Pull Starter Cord** on the Generator tab. The engine warms up, then generates.
+3. Set the current limit in any command. The bus current is the smallest of that request, the generator's limit at its speed, the 2 kW engine limit and the bus-voltage taper. With no request it is zero.
+
+If nobody pulls the cord within 60 s, the node faults. That time is a simulator value; the real one is not decided. Losing the Coordinator for over 500 ms stops the engine.
+
 ## Tests
 
 From this directory, run:
