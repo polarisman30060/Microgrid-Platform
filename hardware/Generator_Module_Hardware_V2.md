@@ -39,6 +39,6 @@ Generator → 32 A gG fuse per phase → diode bridge → lockable DC isolator �
 
 ## Open items
 
-- Measure the test coil's voltage before ordering transformer parts.
+- Measure the test coil during the build. The design assumes 2.3 V AC at 300 rpm (decided 2026-12-24).
 - Insulation monitor type and trip action (electrician).
 - Qualified review of the rotor, guards, shutdown and converter.

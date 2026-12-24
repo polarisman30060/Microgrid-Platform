@@ -1,6 +1,8 @@
 # 5 kW Generator Converter: Full-Bridge LLC (110–275 VDC → 96 VDC Bus)
 
-Status: Rev 0.1 draft (2026-12-24). Calculated and simulated only. Nothing has been built, and the generator's voltage has not been measured. Checked with [`gen_fbllc_verify.py`](./Simulations/gen_fbllc_verify.py).
+Status: Rev 0.2 draft (2026-12-24). Calculated and simulated only. Nothing has been built, and the generator's voltage has not been measured. Checked with [`gen_fbllc_verify.py`](./Simulations/gen_fbllc_verify.py) (operating range) and [`gen_fbllc_spice.py`](./Simulations/gen_fbllc_spice.py) (circuit and faults). Parts: [`Generator_Converter_BOM.md`](./Generator_Converter_BOM.md).
+
+**Working assumption (2026-12-24):** the test coil gives 2.3 V AC at 300 rpm, so the voltages below hold. It gets measured during the build, and the turns ratio is updated then if needed.
 
 This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Version 1, the `24 V` truck alternator, stays documented in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
 
@@ -43,7 +45,7 @@ The `~300 A` comes from the generator's calculated winding resistance and reacta
 ```text
  GENERATOR (star point floating)                                            96 VDC BUS
   A,B,C -> [32 A gG fuses] -> [3-ph bridge 800 V/60 A] -> [lockable DC isolator]
-      -> [32 A DC fuse] -> C_IN 1.36 mF/450 V + film
+      -> [32 A DC fuse] -> C_IN 1.36 mF + 200 uF film
       -> FULL BRIDGE Q1-Q4 -> C_r 0.75 uF -> L_r 14.3 uH total -> T1 12T
                                                                   || 4 kV barrier
       T1 6T+6T centre tap -> D1/D2 dual SiC -> C_OUT -> [I_96] -> [Q_ISOL] -> [100 A Class-T] -> LV_BUS+
@@ -58,8 +60,10 @@ The `~300 A` comes from the generator's calculated winding resistance and reacta
 | `T1` gap | ~1.5 mm shim across both faces, as in the Boost | `L_m` = 50 µH with 12 turns |
 | `T1` windings | 12 T of ~7.5 mm²; 6 T + 6 T bifilar of ~10 mm² | 26 AWG bundles; ~14% window fill |
 | `L_r` external | ~10 µH: 8 T on an `E55/28/21` N87 pair, ~2.8 mm total gap | Trim so leakage + external = 14.3 µH; ~180 mT at 51 A |
-| `C_r` | 0.75 µF polypropylene, e.g. 3× 0.25 µF in parallel | 33 A RMS total, ~230 V peak. **Do not use two of the Boost's 1.5 µF parts in series:** they are listed at 24 A RMS each. MPN to choose |
-| `C_IN` | 2× 680 µF 450 V + ≥ 20 µF film, with a permanent 10 kΩ bleeder | ~50 J at 274 V; ~24 s to 48 V |
+| `C_r` | 0.748 µF: 11× 68 nF polypropylene in parallel, on copper bars | 33 A RMS total, ~3 A each, ~230 V peak. **Do not use two of the Boost's 1.5 µF parts in series:** they are listed at 24 A RMS each |
+| `C_IN` | 2× 680 µF 450 V + 2× 100 µF 450 V film, with a permanent 10 kΩ bleeder | Film carries ~22 A RMS, electrolytics ~2 A; ~59 J at 274 V; ~27 s to 48 V |
+| `C_OUT` | 8× 820 µF 200 V + 100 µF film | Electrolytics up to ~15 A RMS total (~1.8 A each), film ~20 A RMS |
+| Dead time | 300 ns | Soft turn-on held in simulation from 0.5 to 6 nF per switch |
 
 `f_r` = 48.6 kHz, `L_m/L_r` = 3.5. The Boost uses 6; the lower ratio is what gives enough gain at low engine speed.
 
@@ -76,6 +80,7 @@ The `~300 A` comes from the generator's calculated winding resistance and reacta
 | 1800 rpm, 1.8 kW, 104 V bus | 114 V | 30.5 kHz | 22 / 30 A | 227 V | 3.9 kW |
 
 - **Winding errors:** `L_r ±15%`, `L_m ∓15%`, `C_r ±5%` still deliver full power at all three speeds.
+- **Circuit simulation:** soft turn-on at every point tried, ~200 V across each output diode, and 96–97% before transformer core, switching, gate-drive and auxiliary losses.
 - **Light load:** below ~300 W at full speed the frequency runs past 100 kHz, so firmware switches to burst mode.
 - **Two hazards to design for:**
   1. At 3600 rpm the tank could pass far more than the generator can give if the frequency drops toward 48 kHz. The frequency floor must therefore follow the measured input voltage, backed by the hardware tank-current trip (**70 A peak**).
@@ -137,7 +142,20 @@ This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The host board copies 
 - **Gates off stops power** in both directions, but **does not make the input dead**: it stays up to ~275 V until the shaft stops and `C_IN` bleeds down.
 - **The engine shutdown stays hard-wired.** The separate speed relay (4000 rpm), both stop buttons and the coil and duct temperature trips must stop the engine with no help from this card. Add the system's `AUX_COIL_24V` to that loop.
 - **Generator side floats.** One earth fault there trips nothing by itself, so an insulation monitor or equivalent is needed. An electrician should choose it.
-- **Losing the bus** (`Q_ISOL` or fuse opens): the 108 V comparator must stop the gates before `C_OUT` overshoots. Size `C_OUT` for this.
+- **Losing the bus** (`Q_ISOL` or fuse opens): in simulation the output levelled off at 104–105 V, so the **108 V trip does not fire**. Firmware must stop the gates when bus current falls to near zero while current is commanded, or when module and bus voltages differ by more than 3 V.
+- **A shorted main switch also shorts `C_IN`** through its partner. The generator's fuses do not limit that discharge. Fit fast desaturation or shoot-through detection, and enclose the bridge.
+
+### Simulated faults at 5 kW (70 A and 108 V trips, 1 µs total delay)
+
+| Fault | Result |
+| :--- | :--- |
+| One main switch shorted | Bus stayed at 95–96 V. This is the case that ruled out a buck |
+| Output shorted | Tripped; tank peaked at 77 A |
+| Frequency stuck low at 3600 rpm | Tripped; tank peaked at 76 A |
+| Bus lost, 3600 rpm | No trip; output levelled off at ~104 V |
+| Bus lost, 1800 rpm at 1.8 kW | No trip; output levelled off at ~105 V |
+
+These use simplified device models with a stiff input. They do not show the current from `C_IN` into a shorted leg.
 
 ---
 
@@ -163,9 +181,8 @@ These shared documents still describe Version 1, and need a decision if Version 
 
 ## 10. Before buying or building
 
-1. **Wind and spin the test coil first** (~2.3 V AC expected at 300 rpm). If it is more than ~10% out, change the turns ratio before ordering the transformer parts.
-2. Confirm against datasheets: MOSFET output charge and reverse recovery (for ZVS and dead time), `C_r` RMS rating at 30–100 kHz, and diode loss.
-3. Choose `C_OUT` for ripple current and for the lost-bus case.
-4. Simulate in SPICE with real device models, leakage and dead time.
-5. Bring up from a current-limited bench supply at 30 V, then 110 V, before connecting the generator.
-6. Have a power-electronics engineer review isolation, fusing and the trip circuits. Input voltage here can kill.
+1. During the build, spin the test coil before winding the transformer. If it is more than ~10% from 2.3 V AC at 300 rpm, update the turns ratio.
+2. Read these from the makers' datasheets: MOSFET output charge, recovery and thermal resistance; `C_r` and film-capacitor current at 30–120 kHz; diode loss.
+3. Repeat the circuit simulation with the makers' device models.
+4. Bring up from a current-limited bench supply at 30 V, then 110 V, before connecting the generator.
+5. Have a power-electronics engineer review isolation, fusing and the trip circuits. Input voltage here can kill.
