@@ -43,6 +43,7 @@ The Coordinator firmware transmits its normal heartbeat and parses Battery 0 ide
   - [DIY transformer (`U93/76/30`) & resonant inductor (`E55`) build guide](hardware/boost_converter/Boost_Converter_Magnetics_Build_Guide.md)
   - [Boost converter DigiKey-sourced BOM (Qty 1 & Qty 10)](hardware/boost_converter/Boost_Converter_BOM.md)
 - [5 kW generator converter (Version 2) architecture & design](hardware/generator_converter/Generator_Converter_Architecture.md)
+  - [Generator bill of materials](hardware/generator/Generator_BOM.md)
   - [Integrated genset: connections, control power, shutdown](hardware/generator_converter/Genset_Integration.md)
   - [Build guide: transformer, inductor, power stage, first power-up](hardware/generator_converter/Generator_Converter_Build_Guide.md)
   - [Parts list](hardware/generator_converter/Generator_Converter_BOM.md)

@@ -4,7 +4,7 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 
 - **Boost** = also used in the [Boost module](../boost_converter/Boost_Converter_BOM.md); prices copied from there (checked 2026-11-22). Blank prices have not been checked.
 - **Choose** = a type to match, not a checked part number.
-- The generator itself (rotors, stator, frame) is not in this list. Its buying list is in the 3D model's "Build it" tab.
+- The generator itself (rotors, stator, frame, engine, base) has its own list: [`Generator_BOM.md`](../generator/Generator_BOM.md).
 
 ## 1. Power stage
 
@@ -67,7 +67,6 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | Current sensor plugs | JST `PHR-5` housing | 2 | | Contacts `SPH-002T-P0.5S`, 14 with spares |
 | Temperature sensor plugs | JST `PHR-2` housing | 2 | | Same contacts |
 | Fan plug | Molex 4-pin fan housing for `47053-1000` | 1 | | |
-| Coil sensors | PT1000, insulated, 180 °C, for casting into the stator | 3 | | One per phase |
 
 ## 5. Control power
 
@@ -88,7 +87,6 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | Emergency stops | 22 mm latching mushroom, two normally-closed contacts, IP65 | 2 | | On the enclosure |
 | Reset button | 22 mm, momentary, illuminated, IP65 | 1 | | |
 | Lid switch | Normally closed, forced opening, IP65 | 1 | | |
-| Coil thermostats | Motor-winding type, normally closed, 100 °C, ≥ 600 V insulation | 3 | | Cast in beside the PT1000s |
 | Air-outlet switches | Bimetal, normally closed, 60 °C | 2 | | |
 | Speed sensors | M8 inductive, NPN, 4 mm range, 10–30 VDC, 400 Hz or better | 2 | | At the coupling |
 
@@ -99,7 +97,6 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | Throttle servo | 6 V, metal gear, sealed, at least 1 N·m | 1 | | Choose after measuring the governor arm |
 | Servo bracket, link, return spring | | 1 set | | Made to suit |
 | Fuel valve | **24 VDC**, normally closed, petrol-rated, 1/4 in hose ends | 1 | | Position contact optional |
-| Generator blower | **24 VDC**, 3 in in-line, ignition-protected, ≥ 25 L/s at 250 Pa | 1 | | |
 | Heatsink fans | Delta `AFB1224VH`, 120 × 25 mm, or a splash-proof equal | 2 | 20.62 | Boost |
 | Stirring fan | 80 mm, 24 VDC, 105 °C air | 1 | | Inside the box |
 

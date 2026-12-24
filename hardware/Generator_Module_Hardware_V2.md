@@ -24,6 +24,7 @@ The engine, generator and converter are one unit that plugs into **CAN and the 9
 ## Module scope
 
 - **Engine:** 6.5 HP (212 cc) petrol at first, limited to about 2 kW. About 13 HP is needed for 5 kW continuous.
+- **Parts list for the generator, engine and base:** [`Generator_BOM.md`](./generator/Generator_BOM.md)
 - **Generator:** ~231 VDC at 3600 rpm and 5 kW after the rectifier; 480 Hz at 3600 rpm.
 - **Converter:** 5 kW rated, following a current request from the Coordinator.
 - **Control:** the common control card, with no card changes. Signals: [`Generator_Module_IO_Requirements_V2.md`](./STM32_control_card/Generator_Module_IO_Requirements_V2.md).
