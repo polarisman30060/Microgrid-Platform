@@ -2,7 +2,7 @@
 
 Status: Rev 0.1 draft (2026-12-24). Calculated and simulated only. Nothing has been built, and the generator's voltage has not been measured. Checked with [`gen_fbllc_verify.py`](./Simulations/gen_fbllc_verify.py).
 
-This is for the 5 kW permanent-magnet axial-flux generator. It replaces the `24 V` truck-alternator concept in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
+This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Version 1, the `24 V` truck alternator, stays documented in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
 
 ---
 
@@ -141,15 +141,23 @@ This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The host board copies 
 
 ---
 
-## 9. Conflicts with existing documents
+## 9. Version 1 and Version 2
 
-| Document | Says now | Needs |
+The Version 1 documents are unchanged. Version 2 has its own:
+
+- [`Generator_Module_Hardware_V2.md`](../Generator_Module_Hardware_V2.md)
+- [`Generator_Module_IO_Requirements_V2.md`](../STM32_control_card/Generator_Module_IO_Requirements_V2.md)
+- [`Generator_Node_V2.md`](../../architecture/nodes/Generator_Node_V2.md)
+
+These shared documents still describe Version 1, and need a decision if Version 2 is adopted:
+
+| Document | Says now | Version 2 |
 | :--- | :--- | :--- |
-| `Generator_Module_Hardware.md`, `Generator_Module_IO_Requirements.md` | 24 V alternator, field winding, active rectifier, buck-boost | This design |
-| `Generator_Node.md`, CAN `0x06` | Cranks the engine from the 96 V bus | No cranking through the converter; decide pull start or separate starter |
 | `STM32_Control_Card_Pinout.md` §4 | 11 generator PWM outputs, 13 analog | 4 and 11 |
-| Pre-charge punchlist item | Open | §6 |
-| Generator parts list | 12 V fuel valve | 24 V coil, to suit `AUX_COIL_24V` |
+| `CAN_Messages_Definitions.md` | Current field undefined for the Generator; `0x06` cranks the engine | Maximum bus current; start permit |
+| `Project_Punchlist.md` pre-charge item | Open for the Generator | Not needed (§6) |
+| `System_Safety_and_Protection_Architecture.md` §2 | `Q_PRE` + `Q_ISOL`, 80 A cranking | `Q_ISOL` only, no cranking |
+| `System_Architecture.md` §4.2 | 24 V alternator joined to `LV_BUS-` | Isolated, floating generator side |
 
 ---
 
