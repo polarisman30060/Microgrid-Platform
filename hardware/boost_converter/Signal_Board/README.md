@@ -1,6 +1,6 @@
 # Boost Converter Signal Board
 
-Status: Rev 0.1 (2026-12-24). Circuit checked by script and schematic drawn. The PCB is not laid out, no engineer has reviewed it, and nothing is built. Belongs to the [10 kW Boost module](../Boost_Converter_Architecture.md).
+Status: Rev 0.1 (2026-12-24). Circuit checked by script and schematic drawn. The PCB is routed but not finished: three via holes are too close, and its labels and final checks are still to do. Do not order it yet; no engineer has reviewed it, and nothing is built. Belongs to the [10 kW Boost module](../Boost_Converter_Architecture.md).
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips and coil drivers. No power current flows through it.
 
