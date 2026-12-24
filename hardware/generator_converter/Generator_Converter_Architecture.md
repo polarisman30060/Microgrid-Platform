@@ -4,7 +4,7 @@ Status: Rev 0.2 draft (2026-12-24). Calculated and simulated only. Nothing has b
 
 **Working assumption (2026-12-24):** the test coil gives 2.3 V AC at 300 rpm, so the voltages below hold. It gets measured during the build, and the turns ratio is updated then if needed.
 
-This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Version 1, the `24 V` truck alternator, is replaced and kept for reference in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
+This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). How to build it: [`Generator_Converter_Build_Guide.md`](./Generator_Converter_Build_Guide.md).
 
 ---
 
@@ -161,9 +161,9 @@ These use simplified device models with a stiff input. They do not show the curr
 
 ---
 
-## 9. Version 1 and Version 2
+## 9. Related documents
 
-**Version 2 was confirmed on 2026-12-24.** The Version 1 documents (24 V truck alternator) are marked replaced and kept for reference. Current documents:
+Version 2 was confirmed on 2026-12-24. It replaced the 24 V truck alternator, whose documents were removed.
 
 - [`Generator_Module_Hardware_V2.md`](../Generator_Module_Hardware_V2.md)
 - [`Generator_Module_IO_Requirements_V2.md`](../STM32_control_card/Generator_Module_IO_Requirements_V2.md)

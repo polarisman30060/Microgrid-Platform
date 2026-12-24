@@ -53,7 +53,7 @@ Status: Rev 0.2 draft (2026-12-24). **Do not order from this yet.** See the last
 | Tank current transformer core | TDK `B64290L0048X087` | 1 | 6.52 | Boost. 200 turns |
 | Card sockets, 2×10 | XFCN `PM254V-12-20-H85`, 8.5 mm (in the schematic) or Sullins `PPTC102LFBN-RC` | 4 | | Boost. One each for `J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`; confirm the mating height |
 
-Resistors, capacitors, small diodes and terminals are in [`Signal_Board/signal_board_netlist.py`](./Signal_Board/signal_board_netlist.py).
+Every part on the board, with maker and LCSC numbers: [`Generator_Signal_Board_BOM.csv`](./Signal_Board/Generator_Signal_Board_BOM.csv).
 
 Heatsink, copper bar, wire and insulation follow the Boost's list, for about 250 W of loss including the input bridge.
 

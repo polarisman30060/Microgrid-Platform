@@ -1,6 +1,6 @@
 # Generator Node — Version 2
 
-Status: V2 draft (2026-12-24) for the [Version 2 generator module](../../hardware/Generator_Module_Hardware_V2.md). Version 1 ([`Generator_Node.md`](./Generator_Node.md)) is replaced and kept for reference only.
+Status: V2 draft (2026-12-24) for the [Version 2 generator module](../../hardware/Generator_Module_Hardware_V2.md).
 
 ## Purpose
 

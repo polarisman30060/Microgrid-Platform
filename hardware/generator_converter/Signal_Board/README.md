@@ -36,7 +36,9 @@ There are 10. The script checks that only the isolators join them.
 - **Bottom edge:** the four gate drives and the generator voltage input. **Left edge:** 96 V and coil sensors. **Top and right edges:** 24 V control wiring.
 - **Isolation spacing:** 8 mm between control tracks and isolated circuits, and at least 6 mm between isolated circuits. The parts that bridge the gap set less: 7.1 mm between pads at the gate drivers, and 6.1 mm at the gate supply bricks, which have a 1.5 mm slot cut under them.
 - **Control card:** sits over the middle on four standoffs. The one nearest its CAN plug must be nylon. No copper or parts lie under that corner.
-- **Height:** parts under the card must stay below about 8 mm.
+- **Height:** the card sits 11 mm above this board. The tallest part under it is 4.6 mm, and the area under the card's debug header is empty because its pins hang down there.
+- **Labels:** every part number is readable and clear of pads and other labels.
+- **Parts to order:** [`Generator_Signal_Board_BOM.csv`](./Generator_Signal_Board_BOM.csv) lists all 417 parts with maker and LCSC numbers.
 - **Holes:** 3.2 mm, four at the board corners and four for the card.
 
 ## What differs from the Boost signal board

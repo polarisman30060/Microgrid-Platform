@@ -1,6 +1,6 @@
 # Generator Module Control-Card I/O Requirements — Version 2
 
-Status: V2 draft (2026-12-24) for the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Version 1 ([`Generator_Module_IO_Requirements.md`](./Generator_Module_IO_Requirements.md)) is replaced and kept for reference only. Pins are the host headers of control card Rev 2.1 ([pinout](./STM32_Control_Card_Pinout.md)), written `header:pin`. No card changes are needed.
+Status: V2 draft (2026-12-24) for the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Pins are the host headers of control card Rev 2.1 ([pinout](./STM32_Control_Card_Pinout.md)), written `header:pin`. No card changes are needed.
 
 This table is the source for the generator's signals. The pinout's §4 summarises it.
 

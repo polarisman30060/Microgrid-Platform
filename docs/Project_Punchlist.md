@@ -1,6 +1,6 @@
 # Microgrid Platform — Engineering Punchlist ("Digital Punchcard")
 
-Last Updated: 2026-12-09  
+Last Updated: 2026-12-24  
 Status: Living tracking document for open architectural, electrical, hardware, protocol, and firmware gaps across the repository.
 
 Use this list to pick the next high-impact item, verify exit criteria, and check items off as decisions are finalized and verified.
@@ -106,6 +106,7 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 - [x] **Generator confirmed (2026-12-24)** — 5 kW permanent-magnet axial-flux ([Version 2](../hardware/Generator_Module_Hardware_V2.md)). The 24 V truck alternator design is replaced; shared documents updated.
 - [x] **Simulators match the pull-cord generator (2026-12-24)** — PC app and Nucleo image: start permit, operator pulls the cord, bus current follows the Coordinator. The 60 s permit limit is a placeholder.
 - [ ] **Decide the generator start-permit time limit** — see [Generator Node V2](../architecture/nodes/Generator_Node_V2.md), Open Questions.
+- [x] **Outdated files removed (2026-12-24)** — Version 1 generator documents, the old control card handoff and its layout walkthrough. Older designs return only as new revisions ([rule](./Documentation_Standards.md)).
 - [ ] **Generator signal board** — schematic and PCB drawn in EasyEDA ([Signal_Board](../hardware/generator_converter/Signal_Board/README.md)); next is a review of both, including the isolation spacing, before ordering.
 - [ ] **Align the PC and Nucleo simulators with the 2026-12-09 protocol changes** — Boost action `0x01` must reject unless the bus is cold, `0x03` must keep `Q_ISOL` closed, and the balancing token is a `96 V` input-current target sent after each `50 ms` telemetry round.
 

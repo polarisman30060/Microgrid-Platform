@@ -113,6 +113,13 @@ Architecture documents should contain:
 
 ---
 
+# Revisions
+
+- The repository holds only the current design. Delete replaced files; Git history keeps them.
+- If an older design comes back, it returns as a **new revision with its own number**, not under its old name.
+
+---
+
 # General Rules
 
 Document:
