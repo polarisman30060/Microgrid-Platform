@@ -4,36 +4,54 @@ Status: Rev 0.1 Mechanical & Thermal Baseline (2026-11-22) — Companion to [`Bo
 
 ---
 
-## 1. Physical Envelope & 4-Zone Top-Down Layout (`~360 mm × 320 mm`)
+## 1. Physical Envelope & 4-Zone Top-Down Layout (`~550 mm × 325 mm`)
 
-All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded aluminum heatsink** (`250 mm × 300 mm` baseplate), flanked by the Magnetics/`C_r` deck and the elevated 2-layer `< 1 A` signal PCB carrying the plugged-in `STM32G474VET6` control card.
+Updated 2026-12-24: the signal board (Zone 4) moved from below the heatsink to its left side. In the old position it was too far from phase 1 for the 100 mm gate-wire limit. The module is about 190 mm wider as a result.
+
+All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded aluminum heatsink** (`250 mm × 300 mm` baseplate). The Magnetics/`C_r` deck sits between the two groups. The 4-layer [signal board](./Signal_Board/README.md) (`254 × 176 mm`) stands to the left with its long gate-drive edge facing Zone 1, and carries the plugged-in `STM32G474VET6` control card.
 
 ```text
-  <============================== ~360 mm (Width) ==============================>
-  +-----------------------------------------------------------------------------+
-  |  [FAN 1: 120mm 24V PWM]  == AIRFLOW DOWN LENGTH ==  [FAN 2: 120mm 24V PWM]  |  ^
-  +-----------------------------------------------------------------------------+  |
-  |  ZONE 1: PRIMARY 96V SOT-227s |  >= 20mm AIR/G10  |  ZONE 3: SEC +/-200V    |  |
-  |  (On Grounded Aluminum HS)    |  ISOLATION MOAT   |  (On Grounded Al HS)    |  |
-  |                               |                   |                         |  |
-  |  [Q1]===LAMINATED===[Q3]      |  [Cr1: 4x1.5uF]   |  [D1/D2 SOT-227]        |  |
-  |  (HS)   96V+ / 96V- (HS)      |  [CT1] -> [Lr1]   |  [D3/D4 SOT-227]        |  |
-  |  [Q2]===COPPER BAR==[Q4]      |  +-------------+  |   |                     |  |
-  |  (LS)   + 2.2uF MKP (LS)      |  | T1: TDK U93 |  |   +-> [50A Fuse HV+]    | ~320 mm
-  |         + 10mF Caps           |  | 6 : 13 : 13 |  |   +-> [HV_MID Bar=PE]   | (Length)
-  |  ------ PHASE 1 (5 kW) ------ |  +-------------+  |   +-> [50A Fuse HV-]    |  |
-  |  ------ PHASE 2 (5 kW) ------ |  +-------------+  |                         |  |
-  |  [Q5]===LAMINATED===[Q7]      |  | T2: TDK U93 |  |  [D5/D6 SOT-227]        |  |
-  |  (HS)   96V+ / 96V- (HS)      |  | 6 : 13 : 13 |  |  [D7/D8 SOT-227]        |  |
-  |  [Q6]===COPPER BAR==[Q8]      |  +-------------+  |   |                     |  |
-  |  (LS)   + 2.2uF MKP (LS)      |  [CT2] -> [Lr2]   |   +-> Output Studs to   |  |
-  |                               |  [Cr2: 4x1.5uF]   |       60mF/Rail Bank    |  |
-  +-------------------------------+-------------------+-------------------------+  |
-  |  ZONE 4: 2-LAYER 1oz SIGNAL & GATE-DRIVE PCB (Mounted on 20mm Standoffs)    |  |
-  |  [4x 2x10 -> STM32 Control Card + Waveshare 1.3" LCD] | [8x UCC21750 + Bias]  |  |
-  |  [4x AMC3311] | [Fault Latch] | [Q_ISOL / Disch Drivers] | [AUX 24V In]     |  v
-  +-----------------------------------------------------------------------------+
+  <======= ~176 mm =======> 10 mm <============================= ~360 mm =============================>
+  +-------------------------------+  +-----------------------------------------------------------------------------+
+  | ZONE 4: SIGNAL & GATE PCB     |  | [FAN 1: 120mm 24V PWM]  == AIRFLOW DOWN LENGTH ==  [FAN 2: 120mm 24V PWM]   |
+  +-------------------------------+  +-------------------------------+-------------------+-------------------------+
+  | 24 V in, coil supply (top end)|  | ZONE 1: PRIMARY 96V SOT-227s  | >= 20mm AIR/G10   | ZONE 3: SEC +/-200V     |
+  |                       gates ->|  | (On Grounded Aluminum HS)     | ISOLATION MOAT    | (On Grounded Al HS)     |
+  |                          [G1] |  |                               |                   |                         |
+  | Coils,                   [G2] |  | [Q1]===LAMINATED===[Q3]       | [Cr1: 4x1.5uF]    | [D1/D2 SOT-227]         |
+  | contacts,  +----------+  [G3] |  | (HS)   96V+ / 96V- (HS)       | [CT1] -> [Lr1]    | [D3/D4 SOT-227]         |
+  | fans,      | STM32    |  [G4] |  | [Q2]===COPPER BAR==[Q4]       | +-------------+   |  |                      |
+  | NTCs,      | control  |       |  | (LS)   + 2.2uF MKP (LS)       | | T1: TDK U93 |   |  +-> [50A Fuse HV+]     |
+  | current    | card     |       |  |         + 10mF Caps           | | 6 : 13 : 13 |   |  +-> [HV_MID Bar=PE]    |
+  | sensors    | + LCD    |       |  | ------ PHASE 1 (5 kW) ------  | +-------------+   |  +-> [50A Fuse HV-]     |
+  | (this      +----------+       |  | ------ PHASE 2 (5 kW) ------  | +-------------+   |                         |
+  | side)                    [G5] |  | [Q5]===LAMINATED===[Q7]       | | T2: TDK U93 |   | [D5/D6 SOT-227]         |
+  |                          [G6] |  | (HS)   96V+ / 96V- (HS)       | | 6 : 13 : 13 |   | [D7/D8 SOT-227]         |
+  |                          [G7] |  | [Q6]===COPPER BAR==[Q8]       | +-------------+   |  |                      |
+  |                          [G8] |  | (LS)   + 2.2uF MKP (LS)       | [CT2] -> [Lr2]    |  +-> Output Studs to    |
+  | 96 V + 200 V sense (this end) |  |                               | [Cr2: 4x1.5uF]    |      60mF/Rail Bank     |
+  +-------------------------------+  +-------------------------------+-------------------+-------------------------+
 ```
+
+Not to scale. `[G1]`–`[G8]` are the gate terminals `J_G1`–`J_G8`. Length is about 325 mm, fans included.
+
+### 1.1 Signal board position
+
+- **Turn the board a quarter turn anticlockwise** from its PCB drawing: its bottom edge faces the switches, and `J_G1` is nearest the fans.
+- **Gap:** 10 mm from the board's gate edge to the nearest switch.
+- **Height:** put the board on its own shelf, with its top level with the switches' terminals, on `20 mm` standoffs. Use all nine `3.2 mm` holes.
+- **Row positions,** measured along the board from its sense end (nearest the outputs):
+
+| Row | Switches (near, far) | Row centre | Their gate terminals |
+| :--- | :--- | ---: | ---: |
+| 1 | `Q1`, `Q3` | 205 mm | 232.5, 172.5 mm |
+| 2 | `Q2`, `Q4` | 170 mm | 202.5, 142.5 mm |
+| 3 | `Q5`, `Q7` | 85 mm | 112.5, 52.5 mm |
+| 4 | `Q6`, `Q8` | 50 mm | 82.5, 22.5 mm |
+
+- **Gate wire length:** straight distance from terminal to switch centre is about 44 mm for the near column and 81 mm for the far one. That leaves about 19 mm for bends under the 100 mm limit, so check it with a cardboard template before drilling the heatsink.
+- **Gate wires to the far column** cross the near switches. Sleeve them, and keep them off the 96 V bars and switch-node straps.
+- **±200 V sense wires** come round the output end to `J_HV`. Use 600 V wire, and keep them away from the gate wires.
 
 *Mechanical Assembly Note:* A fiberglass (`G10/FR4`, `3 mm` thick) vertical isolation baffle stands between Zone 1 (`96 V` primary) and Zone 3 (`±200 V` secondary) across the Magnetics Deck so no loose wire or tool slip can bridge primary and secondary domains (`≥ 20 mm` physical creepage/clearance — more than double the `8 mm` reinforced target).
 

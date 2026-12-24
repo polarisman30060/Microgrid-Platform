@@ -103,6 +103,7 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 - [x] **Boost signal board circuit (2026-12-24)** — new circuit with script checks in [`Signal_Board`](../hardware/boost_converter/Signal_Board/README.md). Fixes the tied comparator outputs, gate enable, part counts and weak isolation, and raises the tank trip from 130 A to 175 A.
 - [x] **Boost signal board schematic drawn in EasyEDA (2026-12-24)** — [16 pages](../hardware/boost_converter/Schematic/Boost_Signal_Board/README.md), compared with the circuit pin by pin.
 - [ ] **Boost signal board: lay out the PCB, then engineer review.**
+- [ ] **Check the boost module layout at full size** — the signal board now stands left of the heatsink ([drawing](../hardware/boost_converter/Boost_Converter_Mechanical_and_Power.md)). Confirm the 81 mm gate runs, bars and capacitors with a cardboard template before drilling.
 - [ ] **Thermal cut-off on each bus-connected discharge resistor** — a welded `Q_ISOL` with its coil supply lost leaves the Boost's `10 Ω` resistor at about 920 W.
 - [x] **Coil driver part corrected (2026-12-24)** — `NVD5117PL` is P-channel; the boost board and hardware standard now use `NTD5C688NL`.
 - [ ] **Contact feedback current** — the `EV200` mirror contact is listed with a `100 mA` minimum, but the Boost reads it at about `0.3 mA`. Raise the current or cross-check with the voltage sensors.
