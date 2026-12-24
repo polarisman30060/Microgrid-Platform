@@ -97,7 +97,7 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 ## Open Items Added 2026-12-09
 
 - [x] **Update control-card docs for the new connector scheme (2026-12-24)** — pinout, BOM, mechanical, module I/O and boost documents now use `J_ANALOG`, `J_GPIO`, `J_PWM` and `J_POWER_COMMS`, and the 100-pin MCU.
-- [ ] **Generator V2 documents still use the old pins** — they are on the unmerged branch `claude/generator-converter-llc` and refer to `J1:`/`J2:` and `GPIO_PF4`. Update them when the generator converter card starts.
+- [x] **Generator V2 documents moved to the new pins (2026-12-24)** — signal list, converter design and parts list now use the Rev 2.1 host headers and `FAULT_LATCH_RST`.
 - [ ] **Decide pre-charge for Battery, Generator, Utility-Tie and Solar** — Boost has no pre-charge (cold-bus close only). The other modules' docs still list `Q_PRE`; decide whether they keep it, match voltage instead (Battery DAB can), or follow the Boost cold-bus rule.
 - [ ] **Select the `NC` discharge relays and resistors** — `±200 V` rails (`25 Ω`, relay must make `8 A` at `200 VDC`), `96 V` bank (`8.2 Ω`, `12.2 A` at `100 VDC`), and each Boost's local input bank (`10 Ω`, `10 A` at `100 VDC`); all with mirror contacts. Confirm each resistor's short-time overload rating.
 - [ ] **Boost signal PCB open items** — push-pull `TLV3502` outputs cannot share a wired-OR fault line; `GATE_EN` / latch DIS gating needs an OR gate + inverter; comparator and op-amp counts in the BOM are short; the `R1SX-0505/H` AMC1311 bias module is only `3 kVDC` (below the reinforced barrier); the `24 V → 5 V` buck is not chosen. The PCB is about `260 × 150 mm` once the control card's footprint is included.

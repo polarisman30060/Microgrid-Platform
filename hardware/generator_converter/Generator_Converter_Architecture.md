@@ -115,23 +115,25 @@ The converter charges its own output capacitors from the generator, matches the 
 
 ## 7. Control card fit: no card changes
 
+Pins are the host headers of control card Rev 2.1 ([pinout](../STM32_control_card/STM32_Control_Card_Pinout.md)), written `header:pin`. Header positions for the host board are in [`HOST_INTERFACE.md`](../STM32_control_card/host_interface/HOST_INTERFACE.md).
+
 | Function | Card signal | Pin |
 | :--- | :--- | :--- |
-| Bridge leg A / leg B | `PWM_A1/A2`, `PWM_B1/B2` | `J2:1,2,5,6` |
-| Hardware trip (tank, input OV, output OV, drivers) | `FLT1_TRIP` | `J2:19` |
-| E-Stop + thermal snap discs | `FLT3_AUX` | `J2:20` |
-| Gate enable / latch reset | `GATE_EN` / `GPIO_PF4` | `J2:25` / `J2:32` |
-| Speed sensors 1 and 2 (6 pulses/turn) | `ENG_RPM_CAP`, `ENG_CAP2` | `J2:28,29` |
-| Ignition permit | `ENG_IGN_EN` | `J2:30` |
-| Throttle (optional) | `ENG_PWM1` | `J2:26` |
-| Input V, module 96 V, bus-side 96 V | `AIN_01–03` | `J1:9–11` |
-| Bus current, input current, tank current | `AIN_04–06` | `J1:12–14` |
-| Heatsink, transformer | `AIN_07–08` | `J1:15,16` |
-| Three generator coil sensors (PT1000) | `AIN_09–11` | `J1:17–19` |
-| Generator blower command / proof | `CONT_CMD1` / `CONT_FB1` | `J1:32,35` |
-| `Q_ISOL` command / mirror | `CONT_CMD2` / `CONT_FB2` | `J1:33,36` |
-| Fuel valve command / feedback | `CONT_CMD3` / `CONT_FB3` | `J1:34,37` |
-| Heatsink fan | `FAN_PWM`, `FAN_TACH` | `J1:30,31` |
+| Bridge leg A / leg B | `PWM_A1/A2`, `PWM_B1/B2` | `J_PWM:13,14,15,16` |
+| Hardware trip (tank, input OV, output OV, drivers) | `FLT1_TRIP` | `J_PWM:17` |
+| E-Stop + thermal snap discs | `FLT3_AUX` | `J_GPIO:2` |
+| Gate enable / latch reset | `GATE_EN` / `FAULT_LATCH_RST` | `J_PWM:19`, `J_GPIO:11` |
+| Speed sensors 1 and 2 (6 pulses/turn) | `ENG_RPM_CAP`, `ENG_CAP2` | `J_GPIO:9,6` |
+| Ignition permit | `ENG_IGN_EN` | `J_GPIO:3` |
+| Throttle (optional) | `ENG_PWM1` | `J_GPIO:5` |
+| Input V, module 96 V, bus-side 96 V | `AIN_01–03` | `J_ANALOG:14,13,12` |
+| Bus current, input current, tank current | `AIN_04–06` | `J_ANALOG:11,10,9` |
+| Heatsink, transformer | `AIN_07–08` | `J_ANALOG:8,7` |
+| Three generator coil sensors (PT1000) | `AIN_09–11` | `J_ANALOG:20,19,18` |
+| Generator blower command / proof | `CONT_CMD1` / `CONT_FB1` | `J_POWER_COMMS:7,12` |
+| `Q_ISOL` command / mirror | `CONT_CMD2` / `CONT_FB2` | `J_POWER_COMMS:11,13` |
+| Fuel valve command / feedback | `CONT_CMD3` / `CONT_FB3` | `J_POWER_COMMS:3,14` |
+| Heatsink fan | `FAN_PWM`, `FAN_TACH` | `J_POWER_COMMS:1,2` |
 
 This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The host board copies the Boost's driver, `AMC1311`, comparator and latch circuits. Every PWM, enable and command line needs its 10 kΩ pull-down. The coil sensors sit against live windings, so they need an isolated front end.
 

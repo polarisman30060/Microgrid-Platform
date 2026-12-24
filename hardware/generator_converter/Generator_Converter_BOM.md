@@ -45,7 +45,7 @@ Status: Rev 0.1 draft (2026-12-24). **Do not order from this yet.** See the last
 | Tank current transformer core | TDK `B64290L0048X087` | 1 | 6.52 | Boost |
 | Coil temperature, isolated | Three PT1000 channels | 1 | | Circuit to design |
 | Coil and valve drivers | onsemi `NVD5117PLT4G` | 3 | 4.15 | Boost |
-| Card sockets | Sullins `SFH11-PBPC-D20-ST-BK` | 2 | 1.73 | Boost |
+| Card sockets, 2×10 | Sullins `PPTC102LFBN-RC` (candidate) | 4 | | Boost. One each for `J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`; confirm the mating height |
 
 Heatsink, copper bar, wire and insulation follow the Boost's list, for about 250 W of loss including the input bridge.
 
