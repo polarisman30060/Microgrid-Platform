@@ -14,7 +14,7 @@ Version 1 ([`Generator_Module_Hardware.md`](./Generator_Module_Hardware.md), 24 
 | Converter | Non-isolated bidirectional buck-boost | Isolated full-bridge LLC, generator to bus only |
 | Generator-side voltage | 24 V | 114–231 VDC loaded, **up to ~275 VDC unloaded** |
 | Generator-side reference | Negative joined to `LV_BUS-` | Floating; needs earth-fault detection |
-| Engine cranking from the bus | Yes | No. Pull start assumed |
+| Engine cranking from the bus | Yes | No. Pull cord (decided 2026-12-24) |
 | Pre-charge contactor | `Q_PRE` + `Q_ISOL` | `Q_ISOL` only; the converter matches the bus |
 
 ## Module scope
@@ -40,6 +40,5 @@ Generator → 32 A gG fuse per phase → diode bridge → lockable DC isolator �
 ## Open items
 
 - Measure the test coil's voltage before ordering transformer parts.
-- Pull start or a separate electric starter.
 - Insulation monitor type and trip action (electrician).
 - Qualified review of the rotor, guards, shutdown and converter.

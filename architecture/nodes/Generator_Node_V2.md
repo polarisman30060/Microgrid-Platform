@@ -17,7 +17,7 @@ Convert the output of a petrol-driven permanent-magnet generator into a controll
 
 - Deciding when the generator should run
 - Regulating the 96VDC bus voltage
-- Cranking the engine from the 96VDC bus
+- Cranking the engine. It has a pull cord (decided 2026-12-24), so an operator must be present for every start
 - Being the only means of stopping the engine
 
 ## Interfaces
@@ -72,6 +72,8 @@ Current is cut at once if engine speed sags.
 
 ## Coordinator Interaction
 
+The Coordinator cannot start the generator by itself. When it wants generator power it asks the operator, for example on the display, and sends the start permit only after the operator confirms at the system. It can still stop the generator at any time.
+
 Proposed use of the existing frames. [`CAN_Messages_Definitions.md`](../../protocol/CAN_Messages_Definitions.md) is unchanged, so firmware must not use these meanings until they are adopted there.
 
 | Frame | Field | Version 2 meaning |
@@ -102,6 +104,5 @@ If the Coordinator is lost for more than 500 ms, ramp to zero, cool down and sto
 
 ## Open Questions
 
-- Pull start or a separate electric starter. Pull start means the Coordinator cannot start the generator unattended.
 - Start-permit time limit
 - Fault codes for the new conditions above

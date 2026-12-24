@@ -17,7 +17,7 @@ This table is the source for V2 signals. The Generator column in the pinout's §
 | Speed sensors 1 and 2 | In | `ENG_RPM_CAP`, `ENG_CAP2` | `J2:28,29` | 6 pulses per turn; level-shift from 24 V |
 | Ignition permit | Out | `ENG_IGN_EN` | `J2:30` | Off = engine stopped |
 | Throttle, optional | Out | `ENG_PWM1` | `J2:26` | |
-| Starter, optional | Out | `ENG_STRT_EN` | `J2:31` | Unused with pull start |
+| Starter | Out | `ENG_STRT_EN` | `J2:31` | Not used: the engine has a pull cord. Leave unconnected |
 | Input voltage | In | `AIN_01` | `J1:9` | Isolated |
 | Module-side 96 V | In | `AIN_02` | `J1:10` | Isolated |
 | Bus-side 96 V | In | `AIN_03` | `J1:11` | Isolated; used to match the bus |
