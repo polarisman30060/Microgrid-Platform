@@ -1,6 +1,6 @@
 # STM32 Control Card Bill of Materials
 
-Status: Rev 2.0 (2026-12-24), matches the 86-part EasyEDA schematic of the 100-pin, four-header, 6-layer card. Prices are DigiKey snapshots from 2026-11-22 except the MCU (2026-12-24). **Check every price and stock level in the cart before ordering.** Bare PCB fabrication, shipping and tax are not included.
+Status: Rev 2.1 (2026-12-24), matches the 86-part EasyEDA schematic of the 100-pin, four-header, 6-layer card. Prices are DigiKey snapshots from 2026-11-22 except the MCU and the CAN connector parts (2026-12-24). **Check every price and stock level in the cart before ordering.** Bare PCB fabrication, shipping and tax are not included.
 
 *Repository BOM Standard:* DigiKey (`digikey.com`) is preferred for all components, with active MPNs, verified availability notes, and **both Qty 1 and Qty 10 USD pricing** (`Ext. @ Qty 1` = `Qty × Qty 1 Price`; `Ext. @ Qty 10` = `Qty × Qty 10 Price`, showing per-card cost at 10-card volume breaks). Where a Qty 10 tier was not exposed in search, `Check cart` is shown and the Qty 1 unit price is held conservatively in the `*` subtotal.
 
@@ -33,7 +33,8 @@ Manufacturer PDFs linked below are local copies, not distributed in Git; see the
 
 | Function | Manufacturer | Part / SKU | Package | Qty | Supplier Link | Qty 1 (USD) | Qty 10 (USD) | Ext. @ Qty 1 | Ext. @ Qty 10 | Availability / Notes | Local Datasheet |
 | :--- | :--- | :--- | :--- | ---: | :--- | ---: | ---: | ---: | ---: | :--- | :--- |
-| **CAN Bus Screw Terminal (3-Pos, `5.08 mm`)** | Phoenix Contact | `1729131` | TH Terminal | 1 | [DigiKey](https://www.digikey.com/en/products/detail/phoenix-contact/1729131/260616) | $1.44 | Check cart | $1.44 | $1.44* | Active, stocked. | [Phoenix_1729131_MKDSN_3pos.pdf](../../docs/datasheet/Phoenix_1729131_MKDSN_3pos.pdf) |
+| **CAN Header `J_CAN` (3-Pos, `5.08 mm`, right angle)** | Phoenix Contact | `1757255` (`MSTBA 2,5/ 3-G-5,08`) | TH Header | 1 | [DigiKey](https://www.digikey.com/en/products/detail/phoenix-contact/1757255/260475) | $0.90 | $0.735 | $0.90 | $0.74 | Active, stocked. LCSC `C92141`. | [Phoenix PDF](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1757255.pdf) |
+| **CAN Plug for `J_CAN` (3-Pos, two screws per position)** | Phoenix Contact | `1853023` (`TMSTBP 2,5/ 3-ST-5,08`) | Cable plug | 1 | [DigiKey](https://www.digikey.com/en/products/detail/phoenix-contact/1853023/2527740) | $5.68 | $4.62 | $5.68 | $4.62 | Active; about 60 in stock when checked. Not soldered to the card. Takes the bus cable in and out, so the bus stays joined when the card is unplugged. | [Phoenix PDF](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1853023.pdf) |
 | **Host Headers `J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS` (`2×10` Male, `2.54 mm`)** | Sullins | `PRPC010DAAN-RC` (candidate) | TH `2×10` Pin | 4 | Check cart | Check cart | Check cart | Check cart | Check cart | Not keyed: the uneven header positions and corner holes set the orientation. The EasyEDA part is `12251210CNG0S190001`; any 2×10 2.54 mm male header with the same footprint and the needed pin length fits. | — |
 | **LCD HAT Header `J4` (`2×20` Male, `2.54 mm`)** | Sullins | `PRPC020DAAN-RC` | TH `2×20` Pin | 1 | [DigiKey](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PRPC020DAAN-RC/2775274) | $0.95 | Check cart | $0.95 | $0.95* | Active, stocked. | [Sullins_PRPC020DAAN_Header.pdf](../../docs/datasheet/Sullins_PRPC020DAAN_Header.pdf) |
 | **Expansion Header `J3` (`2×12` Male, `2.54 mm`)** | Sullins | `PRPC012DAAN-RC` | TH `2×12` Pin | 1 | [DigiKey](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PRPC012DAAN-RC/2775282) | $0.45 | Check cart | $0.45 | $0.45* | Active, stocked. | [Sullins_PRPC020DAAN_Header.pdf](../../docs/datasheet/Sullins_PRPC020DAAN_Header.pdf) |
@@ -44,7 +45,7 @@ Manufacturer PDFs linked below are local copies, not distributed in Git; see the
 | **Indicator LEDs (Power + Status, Green)** | Lite-On | `LTST-C170GKT` | 0805 | 2 | [DigiKey](https://www.digikey.com/en/products/detail/liteon/LTST-C170GKT/269226) | $0.17 | Check cart | $0.34 | $0.34* | Active, stocked. | [LiteOn_LTST-C170GKT_LED.pdf](../../docs/datasheet/LiteOn_LTST-C170GKT_LED.pdf) |
 | **LCD HAT Standoffs (`M2.5×0.45`, `11 mm` F-F)** | Würth Elektronik | `970110151` | M2.5 Hex | 4 | [DigiKey](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970110151/6174769) | $0.42 | Check cart | $1.68 | $1.68* | Active, stocked. | — |
 | **LCD HAT Screws (`M2.5×0.45`, `6 mm` Nylon)** | Essentra | `50M025045P006` | `M2.5×6 mm` | 8 | [DigiKey](https://www.digikey.com/en/products/detail/essentra-components/50M025045P006/11638590) | $0.14 | Check cart | $1.12 | $1.12* | Active, stocked. | — |
-| **Section 2 Subtotal (excl. host headers and `J5`)** | | | | | | | | **$6.73** | **$6.73*** | *Qty-10 cart breaks typically drop connectors/hardware ~15–25%.* | |
+| **Section 2 Subtotal (excl. host headers and `J5`)** | | | | | | | | **$11.87** | **$10.65*** | *Qty-10 cart breaks typically drop connectors/hardware ~15–25%.* | |
 
 ### 3. Passives (`0805` SMD & Electrolytic Bulk)
 
@@ -74,9 +75,9 @@ Manufacturer PDFs linked below are local copies, not distributed in Git; see the
 | Section | Verified @ Qty 1 | Verified @ Qty 10 Tier* | Notes |
 | :--- | ---: | ---: | :--- |
 | **1. Active ICs, Power, Protection & Isolation** | $52.35 | $47.39* | Includes Waveshare `1.3"` LCD HAT ($13.99); excludes bare 6-layer PCB |
-| **2. Connectors, Switches, LEDs & Hardware** | $6.73 | $6.73* | Plus 4 host headers and `J5`, not priced yet. Qty-10 cart breaks reduce further |
+| **2. Connectors, Switches, LEDs & Hardware** | $11.87 | $10.65* | Plus 4 host headers and `J5`, not priced yet. Qty-10 cart breaks reduce further |
 | **3. Passives (`0805` SMD & Electrolytics)** | $11.28 | $10.75* | Plus `2× CC0805KKX7R7BB106` (~$0.60); 10-card strip breaks cut ~$5–$7 |
-| **Total Verified Per Control Card** | **$70.36** | **$64.87*** | Excludes the parts marked `Check cart` with no price, and the 6-layer PCB |
+| **Total Verified Per Control Card** | **$75.50** | **$68.79*** | Excludes the parts marked `Check cart` with no price, and the 6-layer PCB |
 
 *\*Conservative ceiling holding Qty 1 pricing on rows marked `Check cart`.*
 

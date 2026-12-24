@@ -221,10 +221,10 @@ Through-hole leads (usually 1.5 - 2.5 mm after soldering) and any bottom-side pa
 | C33 | through-hole leads | CAP-TH_BD10.0-P5.00-D1.0-FD | 14.96, 70.0 - 20.04, 70.0 |
 | C35 | through-hole leads | CAP-TH_BD12.5-P5.00-D0.6-FD | 52.5, 68.5 - 52.5, 73.5 |
 | F1 | through-hole leads | FUSE-TH_L9.0-W3.0-P5.10-D0.6-S1.10 | 5.95, 68.45 - 7.05, 73.55 |
-| H2 | through-hole leads | HDR-TH_2P-P2.54_PRPC002SAAN-RC | 87.25, 83.23 - 87.25, 85.77 |
+| H2 | through-hole leads | HDR-TH_2P-P2.54_PRPC002SAAN-RC | 86.5, 83.23 - 86.5, 85.77 |
 | J4 | through-hole leads | HDR-TH_40P-P2.54-V-M-R2-C20-S2.54 | 22.87, 50.73 - 71.13, 53.27 |
 | J5 | through-hole leads | IDC-TH_10P-P2.54-V-R2-C5-S2.54 | 69.42, 4.23 - 79.58, 6.77 |
-| J_CAN | through-hole leads | CONN-TH_3P-P5.08_1729131 | 94.75, 73.92 - 94.75, 84.08 |
+| J_CAN | through-hole leads | CONN-TH_3P-P5.08_1757255 | 91.0, 73.92 - 91.0, 84.08 |
 | SW1 | through-hole leads | KEY-TH_4P-L6.2-W6.2-P4.50-LS6.5 | 17.25, 9.75 - 23.75, 14.25 |
 | U6 | through-hole leads | TO-220-5L_L10.2-W4.5-P1.70-BL | 25.1, 91.5 - 31.9, 91.5 |
 

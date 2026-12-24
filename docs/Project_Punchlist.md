@@ -32,7 +32,7 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
   - **Captured & audited (83 parts across 4 sheets):** `Micro + Headers.esch2` (`U1` 128/128, `J1` 40/40, `J2` 40/40, `J3`, `J4`, `J5`, `LED2`), `Decoupling + Filtering.esch2` (`24 MHz` HSE, `32.768 kHz` LSE, `BOOT0`, `SW1`, decoupling, `R19–R21` safe-reset pull-downs), `CAN Tranciever.esch2` (`ISO1042DWV` + `ADuM6020-5BRIZ`), and `Power Supplies.esch2` (`MF-R050`, `B360A-13-F`, `SMBJ30A`, `LM2576HVT-5.0/NOPB`, `SRR1280-331K`, `TLV76133DCYR`, `LED1`). BOM reconciled 1-to-1 in [STM32_Control_Card_BOM.md](../hardware/STM32_control_card/STM32_Control_Card_BOM.md).
   - **Final pre-PCB check:** Confirm `J3` Pin 9 (`EXP-PE9` → `EXP_PE9`) saved & EasyEDA ERC passes cleanly before pushing netlist to `PCB1.epcb2`.
 
-- [x] **Control card Rev 2.0 laid out in EasyEDA (2026-12-24):** 100-pin `STM32G474VET6`, four 2x10 host headers, 6 layers, 86 parts, fully routed. See [STM32_Control_Card_Pinout.md](../hardware/STM32_control_card/STM32_Control_Card_Pinout.md).
+- [x] **Control card Rev 2.1 laid out in EasyEDA (2026-12-24):** 100-pin `STM32G474VET6`, four 2x10 host headers, 6 layers, 86 parts, fully routed. See [STM32_Control_Card_Pinout.md](../hardware/STM32_control_card/STM32_Control_Card_Pinout.md).
 
 - [ ] **Checks before ordering the control card**
   - **Done when:** the HAT hole pitch and all headers are checked on physical parts and a 1:1 print, the header parts and mating height are chosen, the pin functions get an independent datasheet check, and the CAN isolation gap is reviewed on all 6 layers.

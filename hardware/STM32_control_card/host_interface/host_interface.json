@@ -1879,9 +1879,9 @@
    "what": "through-hole leads",
    "footprint": "HDR-TH_2P-P2.54_PRPC002SAAN-RC",
    "pin_box_mm": [
-    87.25,
+    86.5,
     83.23,
-    87.25,
+    86.5,
     85.77
    ]
   },
@@ -1910,11 +1910,11 @@
   {
    "ref": "J_CAN",
    "what": "through-hole leads",
-   "footprint": "CONN-TH_3P-P5.08_1729131",
+   "footprint": "CONN-TH_3P-P5.08_1757255",
    "pin_box_mm": [
-    94.75,
+    91.0,
     73.92,
-    94.75,
+    91.0,
     84.08
    ]
   },

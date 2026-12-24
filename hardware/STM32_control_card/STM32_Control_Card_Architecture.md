@@ -1,6 +1,6 @@
 # STM32 Control Card Architecture
 
-Status: Design rationale and requirements. The card was built in EasyEDA as Rev 2.0 (2026-12-24): 100-pin MCU, four host headers, 6 layers. See the pinout, BOM and mechanical documents for what was built. It has not been tested on hardware.
+Status: Design rationale and requirements. The card was built in EasyEDA as Rev 2.1 (2026-12-24): 100-pin MCU, four host headers, 6 layers. See the pinout, BOM and mechanical documents for what was built. It has not been tested on hardware.
 
 ## Purpose
 

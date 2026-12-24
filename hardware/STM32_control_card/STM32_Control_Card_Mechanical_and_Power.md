@@ -1,6 +1,6 @@
 # STM32 Control Card Power, Isolation, Connectors, and Mechanical Design
 
-Status: Rev 2.0 (2026-12-24), matches the 100-pin, four-header, 6-layer board in EasyEDA. Physical fit checks, isolation review and bench thermal/transient testing are still required before ordering in quantity.
+Status: Rev 2.1 (2026-12-24), matches the 100-pin, four-header, 6-layer board in EasyEDA. Physical fit checks, isolation review and bench thermal/transient testing are still required before ordering in quantity.
 
 ## 1. Power Tree and Input Protection
 
@@ -64,7 +64,8 @@ Within the 400 mA 3.3 V allowance, reserve up to **100 mA for host circuitry** o
 - **CAN Protection & Split Termination:**
   - **ESD / Surge:** `onsemi NUP2105LT1G` (`SOT-23`) placed directly at the CAN connector between `CANH`/`CANL` and `GND_CAN_ISO`.
   - **Selectable End Termination:** Two `60.4 Ω` (`1%`, `0805`) resistors in series across `CANH`–`CANL` with a `4.7 nF / 100 V` midpoint capacitor to `GND_CAN_ISO`, enabled **only** when a 2-pin `2.54 mm` jumper shunt (`J_TERM`, `PRPC002SAAN-RC`) is installed at physical bus ends.
-  - **CAN Connector (`J_CAN`):** **Phoenix Contact `1729131`** (`MKDSN 1,5/ 3-5,08`, 3-position `5.08 mm` screw terminal: `CANH`, `CANL`, `GND_CAN_ISO`).
+  - **CAN Connector (`J_CAN`):** plug-in, **Phoenix Contact `1757255`** (`MSTBA 2,5/ 3-G-5,08`, 3-position `5.08 mm` right-angle header) on the card. Pin 1 `CANH`, pin 2 `CANL`, pin 3 `GND_CAN_ISO`. Its front face sits 1 mm past the right board edge; leave room beyond it for the plug and cables.
+  - **CAN Plug:** **Phoenix Contact `1853023`** (`TMSTBP 2,5/ 3-ST-5,08`), two screw terminals per position. Land the cable from the previous card on one screw and the cable to the next card on the other. The two are joined inside the plug, so unplugging one card does not break the bus. The end termination is on the card: unplugging a card at an end of the bus removes its `120 Ω`.
 - **PCB Isolation Barrier Rules:**
   - Keep the control and CAN-side domains separated on all layers. Determine the actual clearance, creepage, component geometry and PCB keep-outs from the complete isolation requirements and applicable standards; an arbitrary `8.0 mm` copper gap alone does not establish compliance. Never route `GND_CTRL` planes under the CAN connector or termination components.
 
@@ -104,9 +105,9 @@ Because the card will be largely hand-soldered and plugged onto multiple host po
 - **Waveshare 1.3-inch LCD HAT Mounting (`J4`):**
   - Mounted on the **top side** of the control card via one **`2×20` (`40-pin`) `2.54 mm` unshrouded male pin header** (**Sullins `PRPC020DAAN-RC`**) plugging directly into the HAT's underside 40-pin Raspberry Pi socket.
   - **Mechanical Support:** Include **4× M2.5 mounting holes** aligned to the Waveshare HAT (`65.0 × 30.2 mm` outline; verify exact hole pitch — nominally `58.0 × 23.0 mm` RPi Zero pattern — with physical calipers on the HAT before Gerber release). Secure the HAT with **4× `11 mm` M2.5 hex standoffs** (**Würth `970110151`**) and **8× `M2.5 × 6 mm` pan-head nylon screws** (**Essentra `50M025045P006`**) so button/joystick presses never flex the solder joints.
-- **Decoupling distances:** the nearest `100 nF` or bulk capacitor is 4–7 mm from each `VDD` pin, 9.7 mm from `VBAT` and 8.4 mm from `VREF+` (`C38`; `C12`, `1 µF`, is 4.2 mm away). The spacing leaves room for hand soldering. Check supply noise during bring-up.
+- **Decoupling distances (Rev 2.1):** every `VDD` pin and `VBAT` has a `100 nF` capacitor 2.7 mm away (pin to pad, centre to centre). `VREF+` (`C38`) and `VDDA` (`C11`, `10 nF`) have theirs at 2.9 mm. The supply pad of each faces the MCU. About 1.2 mm is left between capacitor and MCU pads: solder the MCU first.
 - **PCB stackup and outline (as built in EasyEDA):**
-  - **6-layer FR-4**, `100 × 100 mm`: signal, solid `GND_CTRL`, signal, signal, solid `GND_CTRL`, signal. No copper crosses the CAN isolation gap on any layer, and a 1.5 mm milled slot runs through it under both isolators. The closest copper across the barrier is `7.1 mm`, between the `ADuM6020` pads; check that against the insulation standard you need.
+  - **6-layer FR-4**, `100 × 100 mm`: signal, solid `GND_CTRL`, signal, signal, solid `GND_CTRL`, signal. No copper crosses the CAN isolation gap on any layer, and a 1.5 mm milled slot runs through it under both isolators. The closest copper across the barrier is `7.0 mm`, at the `ADuM6020`; check that against the insulation standard you need.
   - HAT holes (`2.75 mm`, M2.5): (18, 52), (76, 52), (18, 29), (76, 29) mm.
   - Corner holes (`3.2 mm`, M3): 4 mm in from each corner. The one at (96, 96) is on the isolated CAN side: use insulating hardware there.
 
@@ -116,6 +117,6 @@ Because the card will be largely hand-soldered and plugged onto multiple host po
 
 1. Solder `STM32G474VET6` (`LQFP100`, `0.5 mm` pitch) first using tack-and-drag with plenty of no-clean gel flux and solder wick. Inspect all 100 pins under magnification for bridges before installing tall parts.
 2. Solder SMD power, CAN, and clock ICs (`TLV76133DCYR`, `ISO1042DWVR`, `ADuM6020-5BRIZ`, `B360A-13-F`, `SMBJ30A`, `NUP2105LT1G`, `SRR1280-331K`, `ECS-240-8-30B-CKM`, `ECS-.327-6-17X-TR`, `BLM21AG601SN1D`) and `0805` passives/LEDs.
-3. Solder through-hole power & interface parts (`MF-R050`, `LM2576HVT-5.0/NOPB`, `EEU-FC1J101`, `EEU-FC1E102`, `1729131` CAN terminal, `B3F-1000` reset button, `J5` SWD header, `J_TERM` / `BOOT0` jumpers).
+3. Solder through-hole power & interface parts (`MF-R050`, `LM2576HVT-5.0/NOPB`, `EEU-FC1J101`, `EEU-FC1E102`, `1757255` CAN header, `B3F-1000` reset button, `J5` SWD header, `J_TERM` / `BOOT0` jumpers).
 4. **Power-On Smoke Test (Before mounting LCD HAT or plugging onto Host):** Apply bench `24 VDC` (current-limited to `100 mA`) to `J_POWER_COMMS` pin 19 (+) and pin 17 (−), verify `+5V_CTRL = 5.0 V`, `+3V3_DIG = 3.3 V`, `+5V_CAN_ISO = 5.0 V`, and flash a blink/CAN test over `SWD`.
 5. Solder bottom-side host headers (using a mating host socket or jig to keep pins perpendicular) and top-side `J4` LCD header, then bolt the Waveshare HAT onto the M2.5 standoffs.

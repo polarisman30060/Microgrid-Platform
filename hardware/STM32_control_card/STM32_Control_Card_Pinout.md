@@ -1,8 +1,8 @@
 # STM32 Control Card Master Pinout and Peripheral Mapping
 
-Status: Rev 2.0 (2026-12-24), matches the EasyEDA schematic and board in [`Schematic/STM32_Control_Card/`](./Schematic/STM32_Control_Card/). The header tables below are generated from the board netlist. **Not yet proven on hardware:** bench bring-up, ADC sampling schedules and HRTIM timing are still to be validated, and the pin functions should get an independent check against [stm32g474qe.pdf](../../docs/datasheet/stm32g474qe.pdf) (DS12288 Rev 6, Tables 12 and 13) before ordering.
+Status: Rev 2.1 (2026-12-24), matches the EasyEDA schematic and board in [`Schematic/STM32_Control_Card/`](./Schematic/STM32_Control_Card/). The header tables below are generated from the board netlist. **Not yet proven on hardware:** bench bring-up, ADC sampling schedules and HRTIM timing are still to be validated, and the pin functions should get an independent check against [stm32g474qe.pdf](../../docs/datasheet/stm32g474qe.pdf) (DS12288 Rev 6, Tables 12 and 13) before ordering.
 
-Rev 2.0 replaced the 128-pin `STM32G474QET6` with the 100-pin `STM32G474VET6`, and the two 2x20 host connectors `J1`/`J2` with four 2x10 headers named after what they carry. Documents or host designs that still say `J1:n` or `J2:n` describe the old card.
+Rev 2.1 moved the decoupling capacitors closer to the MCU and made the CAN connector a plug-in type; no pin changed. Rev 2.0 replaced the 128-pin `STM32G474QET6` with the 100-pin `STM32G474VET6`, and the two 2x20 host connectors `J1`/`J2` with four 2x10 headers named after what they carry. Documents or host designs that still say `J1:n` or `J2:n` describe the old card.
 
 ![Finished board, top view](./STM32_Control_Card_Board.png)
 
