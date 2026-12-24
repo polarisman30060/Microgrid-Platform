@@ -68,11 +68,11 @@ def gate(n, pwm, other):
          9: G, 10: S + 'IN', 11: S + 'INB', 12: 'FAULT_N', 13: 'DRV_FLT_N', 14: 'GATE_OK', 15: V3, 16: NC})
     C('1uF', V3, G); C('100nF', V3, G)
     for a in (pos, neg): C('10uF 35V', a, K); C('100nF 50V', a, K)
-    for _ in (1, 2): R('10 1206', S + 'OUTH', g); R('4.7 1206', S + 'OUTL', g)
+    for _ in (1, 2): R('10 2512', S + 'OUTH', g); R('4.7 2512', S + 'OUTL', g)
     R('10k', g, K); D('SMBJ18CA (bidirectional)', K, g)
     C('47pF C0G', S + 'DESAT', K); D('BAT54', K, S + 'DESAT')
     R('1k', S + 'DESAT', S + 'DS1'); D('MMSZ4684 3.3 V zener, reversed', S + 'DS2', S + 'DS1'); D('STTH112U 1200 V', S + 'DS2', S + 'DRAIN')
-    J(f'J_G{n}', 'Gate, 3-way 5.08 mm (G, KS, D)', g, K, S + 'DRAIN')
+    J(f'J_G{n}', 'Gate, 3-way 7.62 mm 500 V (G, KS, D)', g, K, S + 'DRAIN')
 gate(1, 'PWM_A1', 'PWM_A2'); gate(2, 'PWM_A2', 'PWM_A1')
 gate(3, 'PWM_B1', 'PWM_B2'); gate(4, 'PWM_B2', 'PWM_B1')
 
@@ -110,7 +110,7 @@ def divider(ch, hot, ret, n, r, tol='1%'):
         b = f'{ch}_IN' if i == n else f'{ch}_D{i}'
         R(f'{r} {tol} 1206', a, b); a = b
     R('1.00k 0.1%', a, ret); C('10nF C0G', a, ret)
-amp('VIN', 'HVN', 'VIN_IN', 'FAULT_N'); divider('VIN', 'HVP', 'HVN', 4, '49.9k'); J('J_VIN', 'Input V sense, 2-way HV', 'HVP', 'HVN')
+amp('VIN', 'HVN', 'VIN_IN', 'FAULT_N'); divider('VIN', 'HVP', 'HVN', 4, '49.9k'); J('J_VIN', 'Input V sense, 2-way 7.62 mm 500 V', 'HVP', 'HVN')
 amp('VMOD', 'LVN', 'VMOD_IN', 'FAULT_N'); divider('VMOD', 'LVP_MOD', 'LVN', 2, '29.4k', '0.1%')
 amp('VBUS', 'LVN', 'VBUS_IN', 'FAULT_N'); divider('VBUS', 'LVP_BUS', 'LVN', 2, '29.4k', '0.1%')
 J('J_V96', '96 V sense, 3-way: module +, bus +, common -', 'LVP_MOD', 'LVP_BUS', 'LVN')
@@ -126,7 +126,7 @@ for i, (ph, u, h) in enumerate((('A', 'U_OA2', 'B'), ('B', 'U_OA3', 'A'), ('C', 
 block = '6 Currents and comparators'
 def hall(ref, v, out):
     s = ref[2:]
-    J(ref, f'LEM {v} (Uref, OCD, 0V, Uc, Uout: confirm order)', NC, NC, G, V5, s + '_RAW'); C('100nF', V5, G)
+    J(ref, f'LEM {v} (+Uc, 0V, Uout, Uref, OCD)', V5, G, s + '_RAW', NC, NC); C('100nF', V5, G)
     R('10.0k 0.1%', s + '_RAW', out); R('15.0k 0.1%', out, G); C('10nF C0G', out, G)
 hall('J_IBUS', 'HO 100-S-0100', 'AIN_04'); hall('J_IIN', 'HO 50-S-0100', 'AIN_05')
 R('10.0k 0.1%', V3, 'MID_DIV'); R('10.0k 0.1%', 'MID_DIV', G); C('1uF', 'MID_DIV', G)
@@ -161,7 +161,7 @@ for n, cmd, what in ((1, 'CONT_CMD1', 'Generator blower contactor'), (2, 'CONT_C
     part(f'Q_C{n}', 'onsemi NTD5C688NL (N-channel, 60 V)', {'G': f'GQ_{n}', 'D': f'COIL{n}_LOW', 'S': G})
     D('SMBJ33A', G, f'COIL{n}_LOW'); J(f'J_COIL{n}', f'{what}, 2-way', CO, f'COIL{n}_LOW')
 for n, what in ((1, 'Blower proof'), (2, 'Q_ISOL mirror'), (3, 'Fuel valve feedback')):
-    s = f'FB{n}_W'; J(f'J_FB{n}', f'{what} contact, 2-way', s, G); R('2.4k 1206 0.5W', V24, s); C('1uF 50V', s, G)
+    s = f'FB{n}_W'; J(f'J_FB{n}', f'{what} contact, 2-way', s, G); R('4.7k 1206', V24, s); R('4.7k 1206', V24, s); C('1uF 50V', s, G)
     R('100k', s, f'CONT_FB{n}'); R('13k', f'CONT_FB{n}', G); C('10nF', f'CONT_FB{n}', G)
 for n, sig in ((1, 'ENG_RPM_CAP'), (2, 'ENG_CAP2')):
     s = f'SPD{n}'; J(f'J_{s}', 'Speed sensor NPN, 3-way: +24 V, signal, 0 V', V24, s + '_SIG', G)
@@ -251,7 +251,7 @@ show('Driver fault: lowest latch input (limit 0.8 V)', tuple(sorted(x[1] for x i
 show('Driver fault: latch input released after', tuple(sorted(x[2] for x in sim)), 'us', 5, 1000)
 qg = 355e-9 * 2.0      # -5 to +15 V, scaled from the 10 V figure
 show('Gate supply load at 100 kHz', qg * 20 * 1e5 + .006 * 20, 'W', None, 1.8)
-show('Each 10 ohm turn-on resistor at 100 kHz', qg * 20 * 1e5 / 2 * .8 / 2, 'W', None, .33)
+show('Each 10 ohm turn-on resistor at 100 kHz', qg * 20 * 1e5 / 2 * .8 / 2, 'W', None, .5)
 pt = lambda t: 1000 * (1 + 3.9083e-3 * t - 5.775e-7 * t * t)
 vt = lambda t: 1.5 * 2.5 * pt(t) / (pt(t) + 2490)
 show('Coil sensor at 0 C', vt(0), 'V', .5); show('Coil sensor at 180 C', vt(180), 'V', None, 2.5)
@@ -259,8 +259,9 @@ show('Coil sensor error at 150 C', (.0015 * 1.5 + vt(150) * .004) / (vt(151) - v
 show('Coil reference current from the amplifier', tuple((h - 2.5) / 560 * 1e3 for h in (3.0, 3.2, 3.4)), 'mA', 2.5 / 3490 * 1e3 + .06, 4.0)
 show('Bus current scale', .6 * 8, 'mV/A'); show('Bus current range', 1.2 / .0048, 'A', 100)
 show('Input current scale', .6 * 16, 'mV/A'); show('Input current range', 1.2 / .0096, 'A', 32)
-show('Feedback input, contact open', tuple(v * 13 / (113 + 2.4) for v in (21.6, 24, 28)), 'V', 2.31, 3.3)
-show('Feedback contact current', 24 / 2.4, 'mA', 5)
+show('Feedback input, contact open', tuple(v * 13 / (113 + 2.35) for v in (21.6, 24, 28)), 'V', 2.31, 3.3)
+show('Feedback contact current', 24 / 2.35, 'mA', 5)
+show('Each feedback resistor, contact closed at 28 V', 28 ** 2 / 4700, 'W', None, .2)
 show('Q_ISOL driver loss during 3.8 A pull-in', 3.8 ** 2 * .040 * 1.8, 'W', None, 1.5)
 i5 = 6 * 41 + 25 * 2 + 5 + 60
 show('5 V rail load', i5, 'mA', None, 700)

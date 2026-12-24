@@ -2,7 +2,7 @@
 
 Status: V2 draft (2026-12-24). Design and simulation only; nothing is built or measured.
 
-Version 1 ([`Generator_Module_Hardware.md`](./Generator_Module_Hardware.md), 24 V truck alternator) is kept unchanged. **Use one version or the other; do not mix them.** Converter detail lives in [`Generator_Converter_Architecture.md`](./generator_converter/Generator_Converter_Architecture.md).
+Version 1 ([`Generator_Module_Hardware.md`](./Generator_Module_Hardware.md), 24 V truck alternator) was replaced on 2026-12-24 and is kept for reference only. **Do not mix the two.** Converter detail lives in [`Generator_Converter_Architecture.md`](./generator_converter/Generator_Converter_Architecture.md).
 
 ## What changed from Version 1
 

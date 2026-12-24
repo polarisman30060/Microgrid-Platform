@@ -1,5 +1,7 @@
 # Generator Node
 
+> **REPLACED (2026-12-24). Do not build from this document.** It describes the old 24 V truck alternator. The generator is now a 5 kW permanent-magnet axial-flux machine: see [Generator Node, Version 2](./Generator_Node_V2.md).
+
 ## Purpose
 
 The Generator Node interfaces a petrol-driven starter-generator prime mover with the 96VDC Energy Bus, providing bidirectional power transfer to crank the engine during startup and inject regulated DC charging power during generation.

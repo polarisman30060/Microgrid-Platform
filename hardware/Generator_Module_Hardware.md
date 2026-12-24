@@ -1,5 +1,7 @@
 # Integrated Starter-Generator Node Hardware Baseline
 
+> **REPLACED (2026-12-24). Do not build from this document.** It describes the old 24 V truck alternator. The generator is now a 5 kW permanent-magnet axial-flux machine: see [Generator Module Hardware, Version 2](./Generator_Module_Hardware_V2.md).
+
 ## Module Scope
 - **Operational Role:** Bidirectional current drain/source interfacing a petrol-driven **24V, 200A heavy-duty semi-truck alternator core** with the `96VDC Energy Bus`.
 - **Control Architecture:** Local **STM32G474VE** 6-layer daughter card managing engine cranking, field excitation PWM, and boost rectification, paired with the common control card's Waveshare `1.3-inch` SPI LCD + keypad HAT ([STM32_Control_Card_Architecture.md](./STM32_control_card/STM32_Control_Card_Architecture.md)).

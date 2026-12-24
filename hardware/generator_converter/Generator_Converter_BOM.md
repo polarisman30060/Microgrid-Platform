@@ -51,7 +51,7 @@ Status: Rev 0.2 draft (2026-12-24). **Do not order from this yet.** See the last
 | Bus current | LEM `HO 100-S-0100` | 1 | | New. Better resolution at 50 A than the Boost's 150 A type |
 | Input current | LEM `HO 50-S-0100` | 1 | 19.99 | Boost |
 | Tank current transformer core | TDK `B64290L0048X087` | 1 | 6.52 | Boost. 200 turns |
-| Card sockets, 2×10 | Sullins `PPTC102LFBN-RC` (candidate) | 4 | | Boost. One each for `J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`; confirm the mating height |
+| Card sockets, 2×10 | XFCN `PM254V-12-20-H85`, 8.5 mm (in the schematic) or Sullins `PPTC102LFBN-RC` | 4 | | Boost. One each for `J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`; confirm the mating height |
 
 Resistors, capacitors, small diodes and terminals are in [`Signal_Board/signal_board_netlist.py`](./Signal_Board/signal_board_netlist.py).
 
@@ -61,4 +61,4 @@ Heatsink, copper bar, wire and insulation follow the Boost's list, for about 250
 
 1. Measure the test coil (affects transformer turns, not the cores).
 2. Read the ratings marked "confirm" from the makers' datasheets.
-3. Draw the signal-board schematic from its checked [netlist](./Signal_Board/README.md).
+3. Review the drawn signal-board [schematic](./Signal_Board/README.md), then lay out its PCB.

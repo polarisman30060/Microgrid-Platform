@@ -348,7 +348,7 @@
    }
   },
   "R6": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q1_OUTH",
@@ -356,7 +356,7 @@
    }
   },
   "R7": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q1_OUTL",
@@ -364,7 +364,7 @@
    }
   },
   "R8": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q1_OUTH",
@@ -372,7 +372,7 @@
    }
   },
   "R9": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q1_OUTL",
@@ -436,7 +436,7 @@
    }
   },
   "J_G1": {
-   "value": "Gate, 3-way 5.08 mm (G, KS, D)",
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q1_GATE",
@@ -582,7 +582,7 @@
    }
   },
   "R16": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q2_OUTH",
@@ -590,7 +590,7 @@
    }
   },
   "R17": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q2_OUTL",
@@ -598,7 +598,7 @@
    }
   },
   "R18": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q2_OUTH",
@@ -606,7 +606,7 @@
    }
   },
   "R19": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q2_OUTL",
@@ -670,7 +670,7 @@
    }
   },
   "J_G2": {
-   "value": "Gate, 3-way 5.08 mm (G, KS, D)",
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q2_GATE",
@@ -816,7 +816,7 @@
    }
   },
   "R26": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q3_OUTH",
@@ -824,7 +824,7 @@
    }
   },
   "R27": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q3_OUTL",
@@ -832,7 +832,7 @@
    }
   },
   "R28": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q3_OUTH",
@@ -840,7 +840,7 @@
    }
   },
   "R29": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q3_OUTL",
@@ -904,7 +904,7 @@
    }
   },
   "J_G3": {
-   "value": "Gate, 3-way 5.08 mm (G, KS, D)",
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q3_GATE",
@@ -1050,7 +1050,7 @@
    }
   },
   "R36": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q4_OUTH",
@@ -1058,7 +1058,7 @@
    }
   },
   "R37": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q4_OUTL",
@@ -1066,7 +1066,7 @@
    }
   },
   "R38": {
-   "value": "10 1206",
+   "value": "10 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q4_OUTH",
@@ -1074,7 +1074,7 @@
    }
   },
   "R39": {
-   "value": "4.7 1206",
+   "value": "4.7 2512",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q4_OUTL",
@@ -1138,7 +1138,7 @@
    }
   },
   "J_G4": {
-   "value": "Gate, 3-way 5.08 mm (G, KS, D)",
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
    "block": "3 Gate drives",
    "pins": {
     "1": "Q4_GATE",
@@ -1539,7 +1539,7 @@
    }
   },
   "J_VIN": {
-   "value": "Input V sense, 2-way HV",
+   "value": "Input V sense, 2-way 7.62 mm 500 V",
    "block": "5 Isolated sensing",
    "pins": {
     "1": "HVP",
@@ -2562,14 +2562,14 @@
    }
   },
   "J_IBUS": {
-   "value": "LEM HO 100-S-0100 (Uref, OCD, 0V, Uc, Uout: confirm order)",
+   "value": "LEM HO 100-S-0100 (+Uc, 0V, Uout, Uref, OCD)",
    "block": "6 Currents and comparators",
    "pins": {
-    "1": "NC",
-    "2": "NC",
-    "3": "GND_CTRL",
-    "4": "5V_HOST",
-    "5": "IBUS_RAW"
+    "1": "5V_HOST",
+    "2": "GND_CTRL",
+    "3": "IBUS_RAW",
+    "4": "NC",
+    "5": "NC"
    }
   },
   "C124": {
@@ -2605,14 +2605,14 @@
    }
   },
   "J_IIN": {
-   "value": "LEM HO 50-S-0100 (Uref, OCD, 0V, Uc, Uout: confirm order)",
+   "value": "LEM HO 50-S-0100 (+Uc, 0V, Uout, Uref, OCD)",
    "block": "6 Currents and comparators",
    "pins": {
-    "1": "NC",
-    "2": "NC",
-    "3": "GND_CTRL",
-    "4": "5V_HOST",
-    "5": "IIN_RAW"
+    "1": "5V_HOST",
+    "2": "GND_CTRL",
+    "3": "IIN_RAW",
+    "4": "NC",
+    "5": "NC"
    }
   },
   "C126": {
@@ -3313,7 +3313,15 @@
    }
   },
   "R143": {
-   "value": "2.4k 1206 0.5W",
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, engine",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB1_W"
+   }
+  },
+  "R144": {
+   "value": "4.7k 1206",
    "block": "7 Coils, safety chain, engine",
    "pins": {
     "1": "24V_LOGIC",
@@ -3328,7 +3336,7 @@
     "2": "GND_CTRL"
    }
   },
-  "R144": {
+  "R145": {
    "value": "100k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3336,7 +3344,7 @@
     "2": "CONT_FB1"
    }
   },
-  "R145": {
+  "R146": {
    "value": "13k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3360,8 +3368,16 @@
     "2": "GND_CTRL"
    }
   },
-  "R146": {
-   "value": "2.4k 1206 0.5W",
+  "R147": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, engine",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB2_W"
+   }
+  },
+  "R148": {
+   "value": "4.7k 1206",
    "block": "7 Coils, safety chain, engine",
    "pins": {
     "1": "24V_LOGIC",
@@ -3376,7 +3392,7 @@
     "2": "GND_CTRL"
    }
   },
-  "R147": {
+  "R149": {
    "value": "100k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3384,7 +3400,7 @@
     "2": "CONT_FB2"
    }
   },
-  "R148": {
+  "R150": {
    "value": "13k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3408,8 +3424,16 @@
     "2": "GND_CTRL"
    }
   },
-  "R149": {
-   "value": "2.4k 1206 0.5W",
+  "R151": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, engine",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB3_W"
+   }
+  },
+  "R152": {
+   "value": "4.7k 1206",
    "block": "7 Coils, safety chain, engine",
    "pins": {
     "1": "24V_LOGIC",
@@ -3424,7 +3448,7 @@
     "2": "GND_CTRL"
    }
   },
-  "R150": {
+  "R153": {
    "value": "100k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3432,7 +3456,7 @@
     "2": "CONT_FB3"
    }
   },
-  "R151": {
+  "R154": {
    "value": "13k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3457,7 +3481,7 @@
     "3": "GND_CTRL"
    }
   },
-  "R152": {
+  "R155": {
    "value": "4.7k 1206",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3475,7 +3499,7 @@
     "4": "ENG_RPM_CAP"
    }
   },
-  "R153": {
+  "R156": {
    "value": "4.7k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3508,7 +3532,7 @@
     "3": "GND_CTRL"
    }
   },
-  "R154": {
+  "R157": {
    "value": "4.7k 1206",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3526,7 +3550,7 @@
     "4": "ENG_CAP2"
    }
   },
-  "R155": {
+  "R158": {
    "value": "4.7k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3569,7 +3593,7 @@
     "S": "GND_CTRL"
    }
   },
-  "R156": {
+  "R159": {
    "value": "10k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3577,7 +3601,7 @@
     "2": "GND_CTRL"
    }
   },
-  "R157": {
+  "R160": {
    "value": "10k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3585,7 +3609,7 @@
     "2": "TACH_IN"
    }
   },
-  "R158": {
+  "R161": {
    "value": "1k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3610,7 +3634,7 @@
     "3": "THR_SIG"
    }
   },
-  "R159": {
+  "R162": {
    "value": "100",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3618,7 +3642,7 @@
     "2": "THR_SIG"
    }
   },
-  "R160": {
+  "R163": {
    "value": "10k",
    "block": "7 Coils, safety chain, engine",
    "pins": {
@@ -3659,12 +3683,15 @@
    "PS4.+VIN",
    "C37.1",
    "R143.1",
-   "R146.1",
-   "R149.1",
-   "J_SPD1.1",
+   "R144.1",
+   "R147.1",
+   "R148.1",
+   "R151.1",
    "R152.1",
+   "J_SPD1.1",
+   "R155.1",
    "J_SPD2.1",
-   "R154.1",
+   "R157.1",
    "J_FAN.2"
   ],
   "24V_RAW": [
@@ -3719,9 +3746,9 @@
    "R125.1",
    "R127.1",
    "U_EST.4",
-   "R153.1",
-   "R155.1",
-   "R157.1"
+   "R156.1",
+   "R158.1",
+   "R160.1"
   ],
   "5V_HOST": [
    "U1.VOUT",
@@ -3746,9 +3773,9 @@
    "U_TC.12",
    "C117.1",
    "C118.1",
-   "J_IBUS.4",
+   "J_IBUS.1",
    "C124.1",
-   "J_IIN.4",
+   "J_IIN.1",
    "C126.1",
    "U_BUF.14",
    "C143.1",
@@ -3898,20 +3925,20 @@
   ],
   "CONT_FB1": [
    "J_POWER_COMMS.12",
-   "R144.2",
-   "R145.1",
+   "R145.2",
+   "R146.1",
    "C145.1"
   ],
   "CONT_FB2": [
    "J_POWER_COMMS.13",
-   "R147.2",
-   "R148.1",
+   "R149.2",
+   "R150.1",
    "C147.1"
   ],
   "CONT_FB3": [
    "J_POWER_COMMS.14",
-   "R150.2",
-   "R151.1",
+   "R153.2",
+   "R154.1",
    "C149.1"
   ],
   "CT_S": [
@@ -3943,7 +3970,7 @@
   "ENG_CAP2": [
    "J_GPIO.6",
    "U_SPD2.4",
-   "R155.2",
+   "R158.2",
    "C151.1"
   ],
   "ENG_IGN_EN": [
@@ -3953,13 +3980,13 @@
   ],
   "ENG_PWM1": [
    "J_GPIO.5",
-   "R159.1",
-   "R160.1"
+   "R162.1",
+   "R163.1"
   ],
   "ENG_RPM_CAP": [
    "J_GPIO.9",
    "U_SPD1.4",
-   "R153.2",
+   "R156.2",
    "C150.1"
   ],
   "EST_A": [
@@ -3969,7 +3996,7 @@
   "FAN_PWM": [
    "J_POWER_COMMS.1",
    "Q_FAN.G",
-   "R156.1"
+   "R159.1"
   ],
   "FAN_PWM_OD": [
    "J_FAN.4",
@@ -3977,7 +4004,7 @@
   ],
   "FAN_TACH": [
    "J_POWER_COMMS.2",
-   "R158.2",
+   "R161.2",
    "C152.1"
   ],
   "FAULT_LATCH_RST": [
@@ -4002,20 +4029,23 @@
   "FB1_W": [
    "J_FB1.1",
    "R143.2",
+   "R144.2",
    "C144.1",
-   "R144.1"
+   "R145.1"
   ],
   "FB2_W": [
    "J_FB2.1",
-   "R146.2",
+   "R147.2",
+   "R148.2",
    "C146.1",
-   "R147.1"
+   "R149.1"
   ],
   "FB3_W": [
    "J_FB3.1",
-   "R149.2",
+   "R151.2",
+   "R152.2",
    "C148.1",
-   "R150.1"
+   "R153.1"
   ],
   "FLT1_TRIP": [
    "J_PWM.17",
@@ -4192,11 +4222,11 @@
    "R100.2",
    "C121.2",
    "C123.2",
-   "J_IBUS.3",
+   "J_IBUS.2",
    "C124.2",
    "R105.2",
    "C125.2",
-   "J_IIN.3",
+   "J_IIN.2",
    "C126.2",
    "R107.2",
    "C127.2",
@@ -4252,15 +4282,15 @@
    "D32.A",
    "J_FB1.2",
    "C144.2",
-   "R145.2",
+   "R146.2",
    "C145.2",
    "J_FB2.2",
    "C146.2",
-   "R148.2",
+   "R150.2",
    "C147.2",
    "J_FB3.2",
    "C148.2",
-   "R151.2",
+   "R154.2",
    "C149.2",
    "J_SPD1.3",
    "U_SPD1.3",
@@ -4270,10 +4300,10 @@
    "C151.2",
    "J_FAN.1",
    "Q_FAN.S",
-   "R156.2",
+   "R159.2",
    "C152.2",
    "J_THR.1",
-   "R160.2"
+   "R163.2"
   ],
   "GQ_1": [
    "R132.2",
@@ -4313,11 +4343,11 @@
    "J_VIN.1"
   ],
   "IBUS_RAW": [
-   "J_IBUS.5",
+   "J_IBUS.3",
    "R104.1"
   ],
   "IIN_RAW": [
-   "J_IIN.5",
+   "J_IIN.3",
    "R106.1"
   ],
   "KS1": [
@@ -4718,7 +4748,7 @@
    "C43.1"
   ],
   "SPD1_A": [
-   "R152.2",
+   "R155.2",
    "U_SPD1.1",
    "D33.K"
   ],
@@ -4728,7 +4758,7 @@
    "D33.A"
   ],
   "SPD2_A": [
-   "R154.2",
+   "R157.2",
    "U_SPD2.1",
    "D34.K"
   ],
@@ -4739,8 +4769,8 @@
   ],
   "TACH_IN": [
    "J_FAN.3",
-   "R157.2",
-   "R158.1"
+   "R160.2",
+   "R161.1"
   ],
   "TANK_F": [
    "R115.2",
@@ -4937,7 +4967,7 @@
   ],
   "THR_SIG": [
    "J_THR.3",
-   "R159.2"
+   "R162.2"
   ],
   "TH_TANK_HI": [
    "R117.2",

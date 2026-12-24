@@ -1,5 +1,7 @@
 # Generator Module Control-Card I/O Requirements
 
+> **REPLACED (2026-12-24). Do not build from this document.** It describes the old 24 V truck alternator. The generator is now a 5 kW permanent-magnet axial-flux machine: see [Generator I/O requirements, Version 2](./Generator_Module_IO_Requirements_V2.md).
+
 Status: Draft functional inventory for the common control card. Signal counts, gate-driver architecture, engine interface details, connector positions, and STM32 pin assignments are not finalized.
 
 ## Purpose and Scope

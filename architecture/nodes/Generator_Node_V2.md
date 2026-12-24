@@ -1,6 +1,6 @@
 # Generator Node — Version 2
 
-Status: V2 draft (2026-12-24) for the [Version 2 generator module](../../hardware/Generator_Module_Hardware_V2.md). Version 1 ([`Generator_Node.md`](./Generator_Node.md)) is kept unchanged.
+Status: V2 draft (2026-12-24) for the [Version 2 generator module](../../hardware/Generator_Module_Hardware_V2.md). Version 1 ([`Generator_Node.md`](./Generator_Node.md)) is replaced and kept for reference only.
 
 ## Purpose
 
@@ -74,7 +74,7 @@ Current is cut at once if engine speed sags.
 
 The Coordinator cannot start the generator by itself. When it wants generator power it asks the operator, for example on the display, and sends the start permit only after the operator confirms at the system. It can still stop the generator at any time.
 
-Proposed use of the existing frames. [`CAN_Messages_Definitions.md`](../../protocol/CAN_Messages_Definitions.md) is unchanged, so firmware must not use these meanings until they are adopted there.
+These meanings were adopted in [`CAN_Messages_Definitions.md`](../../protocol/CAN_Messages_Definitions.md) on 2026-12-24.
 
 | Frame | Field | Version 2 meaning |
 | :--- | :--- | :--- |

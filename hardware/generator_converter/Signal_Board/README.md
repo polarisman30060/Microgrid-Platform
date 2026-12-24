@@ -1,10 +1,14 @@
 # Generator Converter Signal Board
 
-Status: Rev 0.1 circuit design (2026-12-24). Calculated, not drawn, built or measured. Belongs to the [5 kW generator converter](../Generator_Converter_Architecture.md).
+Status: Rev 0.1 circuit design (2026-12-24). Schematic drawn; no PCB yet, nothing built or measured. Belongs to the [5 kW generator converter](../Generator_Converter_Architecture.md).
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips and coil drivers. No power current flows through it.
 
 **The circuit itself is [`signal_board_netlist.py`](./signal_board_netlist.py):** every part, value and connection, plus the checks. [`signal_board_netlist.json`](./signal_board_netlist.json) is made from it (`--write`) for drawing the schematic. Change the Python file first, then rerun it. This page explains the choices.
+
+**Schematic:** open [`Generator_Signal_Board.eprj3`](../Schematic/Generator_Signal_Board/Generator_Signal_Board.eprj3) in EasyEDA Pro (14 pages). It was drawn from the netlist and compared with it pin by pin.
+
+**Mounting (owner, 2026-12-24):** in a box where the wires leave the generator. Board size is free. Expect engine heat and vibration: terminals along the edges, and screw support beyond the control card's standoffs.
 
 ## Isolated circuits
 
@@ -72,10 +76,18 @@ There are 10. The script checks that only the isolators join them.
 - **Contact feedback:** 10 mA at 24 V, plus a capacitor pulse to keep contacts clean. The `EV200` mirror contact is listed with a 100 mA minimum, so also check `Q_ISOL` by comparing `AIN_02` with `AIN_03`.
 - **Speed sensors:** NPN proximity type, 24 V, through optocouplers.
 
+## Parts to get right
+
+- **Gate supply brick:** buy Murata `MGJ2D241505SC` (LCSC `C22409301`). YLPTEC and EVISUN sell copies under the same number; the shock protection depends on this part's insulation. EasyEDA has no Murata entry, so the schematic uses the EVISUN symbol with the Murata footprint and order number.
+- **`HO-S` current sensor connector:** 1 = +5 V, 2 = 0 V, 3 = output, 4 = reference (open), 5 = overcurrent flag (open). From LEM's drawing, datasheet version 7, page 16.
+- **`BAT54A`:** use onsemi `BAT54ALT1G`. Some library symbols for this number show the diodes the wrong way round.
+- **Terminals above 250 V** (`J_VIN`, `J_G1`–`J_G4`): 7.62 mm Phoenix `GMKDS 3`, not the 5.08 mm type used elsewhere.
+- **Gate resistors:** 2512 size. Each turn-on resistor dissipates about 0.28 W at 100 kHz.
+
 ## Limits and open items
 
 1. `AUX_LOGIC_24V` must stay within 21.6–26.4 V for the gate supplies. The control card accepts up to 30 V.
-2. Confirm before drawing: `MGJ2D241505SC` pin order and safety rating, `HO-S` connector order (`JST PH`, 5-way), and `EV200` coil inrush (3.8 A listed).
+2. Confirm before ordering: the `MGJ2D241505SC` safety rating in Murata's datasheet, and the `EV200` coil inrush (3.8 A listed).
 3. Confirm from the `IXFN150N65X2` datasheet: gate charge between −5 and +15 V, and on-resistance when hot. Both are estimates here.
 4. Set the final shorted-switch trip and gate resistors with a double-pulse test.
 5. An electrician chooses the insulation monitor. Its contact goes to `J_IMD`; fit a link until then.

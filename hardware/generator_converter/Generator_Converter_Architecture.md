@@ -4,7 +4,7 @@ Status: Rev 0.2 draft (2026-12-24). Calculated and simulated only. Nothing has b
 
 **Working assumption (2026-12-24):** the test coil gives 2.3 V AC at 300 rpm, so the voltages below hold. It gets measured during the build, and the turns ratio is updated then if needed.
 
-This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Version 1, the `24 V` truck alternator, stays documented in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
+This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). Version 1, the `24 V` truck alternator, is replaced and kept for reference in [`Generator_Module_Hardware.md`](../Generator_Module_Hardware.md); see §9.
 
 ---
 
@@ -163,21 +163,13 @@ These use simplified device models with a stiff input. They do not show the curr
 
 ## 9. Version 1 and Version 2
 
-The Version 1 documents are unchanged. Version 2 has its own:
+**Version 2 was confirmed on 2026-12-24.** The Version 1 documents (24 V truck alternator) are marked replaced and kept for reference. Current documents:
 
 - [`Generator_Module_Hardware_V2.md`](../Generator_Module_Hardware_V2.md)
 - [`Generator_Module_IO_Requirements_V2.md`](../STM32_control_card/Generator_Module_IO_Requirements_V2.md)
 - [`Generator_Node_V2.md`](../../architecture/nodes/Generator_Node_V2.md)
 
-These shared documents still describe Version 1, and need a decision if Version 2 is adopted:
-
-| Document | Says now | Version 2 |
-| :--- | :--- | :--- |
-| `STM32_Control_Card_Pinout.md` §4 | 11 generator PWM outputs, 13 analog | 4 and 11 |
-| `CAN_Messages_Definitions.md` | Current field undefined for the Generator; `0x06` cranks the engine | Maximum bus current; start permit |
-| `Project_Punchlist.md` pre-charge item | Open for the Generator | Not needed (§6) |
-| `System_Safety_and_Protection_Architecture.md` §2 | `Q_PRE` + `Q_ISOL`, 80 A cranking | `Q_ISOL` only, no cranking |
-| `System_Architecture.md` §4.2 | 24 V alternator joined to `LV_BUS-` | Isolated, floating generator side |
+The shared documents were updated to match: control card pinout §4, CAN definitions §3.3 and §3.8, the safety document §2–§4, system architecture §4.2 and the punch list. Both simulators (PC and Nucleo) follow the new start sequence.
 
 ---
 
