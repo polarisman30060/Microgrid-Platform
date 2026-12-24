@@ -1,6 +1,6 @@
 # 10 kW 2-Phase FB-LLC Boost Module — Mechanical, Heatsink & Laminated Busbar Blueprint
 
-Status: Rev 0.1 Mechanical & Thermal Baseline (2026-11-22) — Companion to [`Boost_Converter_Architecture.md`](./Boost_Converter_Architecture.md) and [`Boost_Converter_Signal_PCB_Schematic.md`](./Boost_Converter_Signal_PCB_Schematic.md). Designed for **zero high-current PCB traces** (`100%` SOT-227 silicon + M4/M6 copper busbars) and DIY workshop fabrication.
+Status: Rev 0.1 Mechanical & Thermal Baseline (2026-11-22) — Companion to [`Boost_Converter_Architecture.md`](./Boost_Converter_Architecture.md) and [`Signal_Board`](./Signal_Board/README.md). Designed for **zero high-current PCB traces** (`100%` SOT-227 silicon + M4/M6 copper busbars) and DIY workshop fabrication.
 
 ---
 
@@ -30,8 +30,8 @@ All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded al
   |                               |  [Cr2: 4x1.5uF]   |       60mF/Rail Bank    |  |
   +-------------------------------+-------------------+-------------------------+  |
   |  ZONE 4: 2-LAYER 1oz SIGNAL & GATE-DRIVE PCB (Mounted on 20mm Standoffs)    |  |
-  |  [4x 2x10 -> STM32 Control Card + Waveshare 1.3" LCD] | [4x UCC21520 + Bias]  |  |
-  |  [3x AMC1311] | [Fault Latch] | [Q_ISOL / Disch Drivers] | [AUX 24V In]     |  v
+  |  [4x 2x10 -> STM32 Control Card + Waveshare 1.3" LCD] | [8x UCC21750 + Bias]  |  |
+  |  [4x AMC3311] | [Fault Latch] | [Q_ISOL / Disch Drivers] | [AUX 24V In]     |  v
   +-----------------------------------------------------------------------------+
 ```
 

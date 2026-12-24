@@ -34,12 +34,12 @@ Every power module interfacing with the `96VDC Energy Bus` utilizes an identical
 
 | Function | STM32G474 Pin (Draft Control Card) | Low-Side Driver | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Pre-Charge Bypass Contactor (`Q_PRE`)** | `PB11` (`CONT_CMD1`, `J_POWER_COMMS:7`) | `NVD5117PL` / `IRLR2905` (DPAK) | Closes in series with a chassis-mounted ceramic power resistor (`10Ω–50Ω`, 50W) to equalize bus and module capacitance (`ΔV ≤ 1.5V`). |
-| **Main Isolation Contactor (`Q_ISOL`)** | `PE12` (`CONT_CMD2`, `J_POWER_COMMS:11`) | `NVD5117PL` / `IRLR2905` (DPAK) | Closes once pre-charge completes to carry continuous power; opens immediately upon local hardware or software fault trips. |
+| **Pre-Charge Bypass Contactor (`Q_PRE`)** | `PB11` (`CONT_CMD1`, `J_POWER_COMMS:7`) | `NTD5C688NL` (DPAK) | Closes in series with a chassis-mounted ceramic power resistor (`10Ω–50Ω`, 50W) to equalize bus and module capacitance (`ΔV ≤ 1.5V`). |
+| **Main Isolation Contactor (`Q_ISOL`)** | `PE12` (`CONT_CMD2`, `J_POWER_COMMS:11`) | `NTD5C688NL` (DPAK) | Closes once pre-charge completes to carry continuous power; opens immediately upon local hardware or software fault trips. |
 
 *Boost exception (2026-12-09):* Boost modules have no `Q_PRE`. They close `Q_ISOL` only on a cold bus and ride up with the Battery DAB soft-start; `CONT_CMD1` instead drives a spring-closed `NC` discharge relay across the module's local `20 mF` input bank (see `hardware/boost_converter/Boost_Converter_Architecture.md` §8.1). Whether the Battery, Generator, Utility-Tie and Solar modules keep `Q_PRE` is still open.
 
 *Note:* Earlier hardware baselines listed `PC6`/`PC7`; the draft [STM32 Control Card Pinout](../hardware/STM32_control_card/STM32_Control_Card_Pinout.md) reassigned `PC6`/`PC7` to `HRTIM1_CHF1/2` (required by the Generator module) and placed up to three contactor commands on `PB11`, `PE12`, and `PE13` (`J_POWER_COMMS:7, 11, 3`) with auxiliary feedbacks on `PE15`, `PD10`, `PE11` (`J_POWER_COMMS:12, 13, 14`).
 
-- **Flyback Protection:** High-speed `MUR120` Schottky diodes placed directly across every contactor coil.
+- **Flyback Protection:** A flyback diode or TVS clamp across every contactor coil.
 - **Degraded Mode Contactor Behavior:** Loss of CAN communication from the Coordinator (`> 500 ms`) transitions the module into `DEGRADED_AUTONOMOUS` mode rather than opening `Q_ISOL`, provided local electrical and thermal parameters remain within safe bounds.

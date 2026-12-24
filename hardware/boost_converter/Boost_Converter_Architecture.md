@@ -1,6 +1,6 @@
 # 10 kW 2-Phase Interleaved Full-Bridge LLC Boost Module — Engineering Design Skeleton
 
-Status: Rev 0.3 Hand-Buildable SOT-227 + Busbar Baseline (2026-11-22) — Analytically verified for `±15–20%` DIY magnetics/parasitic fudge factor via [`Simulations/fbllc_verify.py`](./Simulations/fbllc_verify.py) and [`Simulations/Boost_FBLLC_5kW_Phase.cir`](./Simulations/Boost_FBLLC_5kW_Phase.cir). See companion fabrication packages: [`Boost_Converter_Mechanical_and_Power.md`](./Boost_Converter_Mechanical_and_Power.md), [`Boost_Converter_Signal_PCB_Schematic.md`](./Boost_Converter_Signal_PCB_Schematic.md), [`Boost_Converter_Magnetics_Build_Guide.md`](./Boost_Converter_Magnetics_Build_Guide.md), [`Boost_Converter_Hardware.md`](./Boost_Converter_Hardware.md), and the DigiKey-sourced [`Boost_Converter_BOM.md`](./Boost_Converter_BOM.md).
+Status: Rev 0.3 Hand-Buildable SOT-227 + Busbar Baseline (2026-11-22) — Analytically verified for `±15–20%` DIY magnetics/parasitic fudge factor via [`Simulations/fbllc_verify.py`](./Simulations/fbllc_verify.py) and [`Simulations/Boost_FBLLC_5kW_Phase.cir`](./Simulations/Boost_FBLLC_5kW_Phase.cir). See companion fabrication packages: [`Boost_Converter_Mechanical_and_Power.md`](./Boost_Converter_Mechanical_and_Power.md), [`Signal_Board`](./Signal_Board/README.md), [`Boost_Converter_Magnetics_Build_Guide.md`](./Boost_Converter_Magnetics_Build_Guide.md), [`Boost_Converter_Hardware.md`](./Boost_Converter_Hardware.md), and the DigiKey-sourced [`Boost_Converter_BOM.md`](./Boost_Converter_BOM.md).
 
 ---
 
@@ -9,7 +9,7 @@ Status: Rev 0.3 Hand-Buildable SOT-227 + Busbar Baseline (2026-11-22) — Analyt
 This module is engineered specifically to be **hand-built and hand-wound** without needing heavy-copper multi-layer power PCBs or fragile fine-strand factory Litz wire:
 
 1. **100% SOT-227 Silicon + M4 Bolted Copper Busbars:** All `12×` power semiconductor modules (`8×` primary MOSFETs + `4×` dual secondary SiC Schottky rectifiers) use baseplate-isolated **SOT-227 (miniBLOC)** packages bolted flat to **one grounded aluminum heatsink** (no sil-pads needed). All main currents (`96 V` input → `Q1–Q8` → screw-lug `C_r` → `L_r` → `T1/T2` → `D1–D8` → `±200 V` output) travel exclusively on **M4/M6 copper busbars and crimped ring lugs**.
-2. **Simple `1 oz` 2-Layer Signal & Gate-Drive PCB (`< 1 A`):** The PCB carries **zero high-power traces**—only the four host headers STM32 control-card sockets, `UCC21520DW` gate drivers (wired via short **twisted pairs** to each SOT-227's dedicated **Gate (`G`) and Kelvin Source (`KS`)** screw terminals), `AMC1311` voltage isolators, CT/Hall sensor conditioning, `< 300 ns` hardware fault latch, and `24 V` contactor drivers.
+2. **Signal & Gate-Drive PCB (`< 3 A`):** The PCB carries **zero high-power traces**: only the control-card sockets, gate drivers, isolated measurements, hardware fault latch and `24 V` coil drivers ([`Signal_Board`](./Signal_Board/README.md)).
 3. **Forgiving `45.0 kHz` Resonant Tank (`±15–20%` Fudge Factor):** Lowering `f_r` from `65 kHz` to **`45.0 kHz`** (`38–65 kHz` normal band; still well above `20 kHz` audible range) raises `L_r` to **`2.08 µH`** so busbar strays and hand-wound transformer leakage (`~0.8–1.3 µH`) simply become part of `L_r`, dialed in precisely with a small external gapped inductor and a `$30` LCR meter.
 4. **Easy DIY `26 AWG` Wire + Giant `TDK U93/76/30` Ferrite Cores:** At `45 kHz`, copper skin depth is **`0.311 mm`**, larger than standard **`26 AWG`** wire radius (`0.202 mm`). You can twist tough `26 AWG` magnet-wire bundles with a cordless drill and wind them easily inside the giant `1,520 mm²` window (`11%` fill!) of a **`TDK U93/76/30` (`N87`)** U-core pair with huge `≥ 8 mm` Kapton/Nomex insulation margins.
 
@@ -86,6 +86,20 @@ Per `5 kW` phase (`N_p : N_s1 : N_s2 = 6 : 13 : 13`, `C_r = 6.00 µF`, `L_r = 2.
 | **Peak Surge `91.2 V → 400 V @ 7.5 kW` (`15 kW` tot)** | `1.020` | `1.056` | **`42.3 kHz`** | `33.3 kHz` | **`+9.0 kHz`** | **PASS** |
 | **UV Fault Edge `84.0 V → 400 V @ 5.0 kW`** | `1.107` | `1.231` | **`33.6 kHz`** | `22.7 kHz` | `+10.9 kHz` | **PASS** |
 
+### Tank Current From the Time-Domain Simulation
+
+The table above uses the sine-wave approximation. [`tank_time_domain.py`](./Simulations/tank_time_domain.py) steps the switched circuit (2026-12-24):
+
+| Per phase | Frequency | Tank RMS | Tank peak | At switch-off |
+| :--- | :---: | :---: | :---: | :---: |
+| `96.0 V → 400 V @ 5.0 kW` | `47.5 kHz` | `68 A` | `95 A` | `55 A` |
+| `91.2 V → 400 V @ 7.5 kW` surge | `41.7 kHz` | `98 A` | `144 A` | `41 A` |
+| Same, loose winding | `38.7 kHz` | `104 A` | `150 A` | `53 A` |
+| `100.8 V → 380 V @ 5.0 kW` | `56.6 kHz` | `70 A` | `97 A` | `86 A` |
+
+- The hardware tank trip is therefore `175 A`, not the earlier `130 A`.
+- Switch-off current reaches `86 A`, twice the `41 A` used for the snubber estimate in §3. Check the overshoot on the bench.
+
 ### Hand-Winding & Parasitic Stress Test (`91.2 V → 400 V`)
 - **Loose hand-wind (`L_r +15%`, `L_m −15%`, `C_r +5%`):** `f_r = 41.0 kHz`, still passes `10 kW` & `13 kW` surge (`f_sw = 39.2 kHz`, `+14 kHz` ZVS margin).
 - **Tight hand-wind (`L_r −15%`, `L_m +15%`, `C_r −5%`):** `f_r = 50.1 kHz`, still passes `10 kW` & `13 kW` surge (`f_sw = 45.9 kHz`, `+11 kHz` ZVS margin).
@@ -117,31 +131,12 @@ Per `5 kW` phase (`N_p : N_s1 : N_s2 = 6 : 13 : 13`, `C_r = 6.00 µF`, `L_r = 2.
 
 ---
 
-## 6. 2-Layer Signal & Gate-Drive PCB Subcircuits (`< 1 A` Total — Easy EasyEDA Pro)
+## 6. Signal Board
 
-All high power stays off the PCB. The 2-layer `1 oz` host signal board connects to the four host headers of the common STM32 Control Card and contains five clean low-current blocks:
+The gate drives, isolated measurements, trips and coil drivers are on one host board that the control card plugs into. No power current flows through it. Circuit, trip levels and firmware scaling: [`Signal_Board`](./Signal_Board/README.md).
 
-1. **Isolated Gate-Drive Block (`4× TI UCC21520DW` + `8×` `2 W` Isolated `+12 V / -2 V` Bias Bricks):**
-   - Each `UCC21520DW` drives one half-bridge leg (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`, `Q7/Q8`) with built-in hardware shoot-through interlock and `10 kΩ` pull-downs on all 8 PWM inputs (`J_PWM:13, 14, 15, 16, 3, 4, 5, 6`).
-   - Use **`R_g,on = 4.7 Ω`**, **`R_g,off = 2.2 Ω`** (parallel antiparallel Schottky `BAT54`/`1N5819`), `18 V` bidirectional TVS across `G–KS`, and a `10 kΩ` `G–KS` bleed resistor.
-   - Route each gate output to its SOT-227 via a **short (`< 10 cm`) `20 AWG` tightly twisted pair** landed on the **`G` and `KS` (Kelvin Source)** M4 studs!
-   - Bipolar **`+12.3 V / -2.7 V`** (one `15 V` isolated brick per switch, `Murata NXJ2S2415MC`, split by a `2.7 V` Zener about the Kelvin source) completely prevents parasitic Miller false turn-on on SOT-227 MOSFETs.
-2. **Dual-Path `< 300 ns` Hardware Fault Latch:**
-   - Fast comparators (`TLV3501` / `LM393` with `200 ns` RC noise blanking) combined into one fault line. Note: `TLV350x` outputs are push-pull, so they need diode-OR or a gate rather than a direct wired-OR (open item):
-     - Phase 1 & Phase 2 primary tank CTs (`> 130 A` peak bidirectional window comparator)
-     - `96 V` bus `LEM HO 150-S` overcurrent output or comparator (`> 175 A`)
-     - `V_HV+ > 218 V` or `|V_HV-| > 218 V` hardware OV comparators (off `AMC1311` outputs)
-     - Gate-driver `UVLO` faults
-   - Drives a hardware **`SN74LVC1G74` D-flip-flop latch** whose output simultaneously asserts **`HRTIM1_FLT1` (`PA12`, `J_PWM:17`)** AND pulls all four **`UCC21520` `DISABLE` pins HIGH directly in hardware** (`< 200 ns` shutdown even if the STM32 is frozen or unplugged!). Resettable ONLY by MCU pulse on **`FAULT_LATCH_RST` (`J_GPIO:11`)**.
-   - Series string of `T1`/`T2`/`L_r1`/`L_r2` `NC` thermal snap discs + opto-isolated `ESTOP_OK` (`AUX_COIL_24V`) drives **`HRTIM1_FLT3` (`PB10`, `J_GPIO:2`)** and the hardware latch.
-3. **Isolated Voltage Conditioning (`3× TI AMC1311BDWV`):**
-   - Flying twisted pairs from `LV_BUS+`/`LV_BUS-`, `HV+`/`HV_MID`, and `HV-`/`HV_MID` enter three high-impedance resistive dividers (`≥ 4` series `1206` MELF/thick-film resistors per HV leg for `> 1 kV` voltage rating + `≥ 8 mm` PCB creepage slot under each `AMC1311`) scaled to `0–2.0 V`, buffered by `TLV271` diff-to-SE op-amps into `J_ANALOG:14, 13, 12` (`AIN_01..03`).
-4. **Current Sensing (`2×` Thru-Hole HF CTs + `2×` Busbar Hall Sensors):**
-   - **`I_res_Ph1`, `I_res_Ph2`:** Pass each phase's AC copper bar or Litz lead through a **`1:100` or `1:200` toroidal HF CT** (e.g., `Vacuumschmelze` / `Coilcraft CS1100L` / `Pulse PA1005.100`, `100 A+` window) → burden resistor on PCB → precision full-wave peak/RMS rectifier to `J_ANALOG:9, 8` (`AIN_06..07`) + fast window comparator to the hardware fault latch.
-   - **`I_96`, `I_400`:** Panel/busbar-mount Hall sensors (e.g., `LEM HO 150-S` / `HO 50-S` or `ACS37002` busbar carrier) → `J_ANALOG:11, 10` (`AIN_04..05`).
-5. **Auxiliary Power & Contactor Drivers:**
-   - `AUX_LOGIC_24V` enters through a `2 A` fast fuse/eFuse → feeds `J_POWER_COMMS:19, 20, 17, 18` (STM32 Control Card) + local `12 V` / `5 V` gate-bias & op-amp regulators.
-   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of the `Q_ISOL`, local input-bank discharge relay and `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD1..3` (`J_POWER_COMMS:7, 11, 3`) with `MUR120` flyback diodes and `CONT_FB1..3` (`J_POWER_COMMS:12, 13, 14`) mirror inputs. `CONT_CMD1` / `CONT_FB1` (`J_POWER_COMMS:7`, `J_POWER_COMMS:12`, formerly `Q_PRE`) now drive and read back the local input-bank discharge relay (§8.1 rule 3).
+- **Gate wires:** twisted pairs under 100 mm to each SOT-227 gate and Kelvin source, plus one drain sense wire per switch.
+- **Shutdown:** a trip stops all eight gates in hardware, with or without the control card.
 
 ---
 
@@ -151,21 +146,21 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
 | :--- | :---: | :--- | :--- | :--- |
 | **Primary MOSFETs (`Q1–Q8`)** | 8 | `IXYS IXFN300N20X3` (`IXFN300N20X3-ND`) / alt `IXFN230N20T` | `200 V`, `300 A`, `~3.5 mΩ`, SOT-227 w/ Kelvin Source | Bolted directly to common grounded heatsink |
 | **Secondary SiC Diodes (`D1–D8`)** | 4 | `SemiQ GHXS100B065S-D3` | `650 V`, dual `100 A` SiC Schottky, SOT-227 | `2×` dual modules/phase = center-tapped full bridge |
-| **Isolated Gate Drivers** | 4 | `TI UCC21520DWR` (or `UCC21520ADWR`) | Dual `5.7 kVrms`, `4 A / 6 A`, HW shoot-through interlock | Plus `8×` `Murata NXJ2S2415MC-R7` `2 W` stocked isolated bricks |
+| **Isolated Gate Drivers** | 8 | `TI UCC21750DWR` | `5.7 kVrms`, `10 A`, shorted-switch detection | Plus `8×` `Murata MGJ2D241505SC` `+15/−5 V` supplies |
 | **Main Transformers (`T1`, `T2`)** | 4 halves | `TDK B67345B0001X087` (`U93/76/30` `N87`, U-half!) | `A_e = 840 mm²`, `A_w = 1,520 mm²`, `6:13:13`, `1.52 mm` shim | Hand-wound with `26 AWG` twisted bundles (`2` closed U-U pairs) |
 | **External `L_r` Cores (`L_r1`, `L_r2`)** | 4 halves | `TDK B66335G0000X187` (`E55/28/21` `N87`, `A_e = 353 mm²`) | `3 T` of `26 AWG` bundle (`159 mT` @ `140 A` pk), gapped to `2.08 µH` | LCR-matched `±1.5%` between Phase 1 & Phase 2 |
 | **Resonant Screw-Lug Film Caps (`C_r`)** | 8 | `Vishay MKP386M515200YT4` (`BC2794-ND`) | `1.5 µF ±5%`, `2000 VDC / 700 VAC`, screw-mount MKP | `4×` per phase = `6.0 µF` bolted directly to copper bars |
 | **Local `96 V` Input Caps + Snubbers** | 2 + 4 | `Nichicon LNT2C103MSE` + `Vishay MKP386M522100JT3` | `10,000 µF / 160 V` screw-term + `2.2 µF / 1000 V` screw MKP | Keeps primary DC-link loop `< 20 nH` |
 | **Copper Busbars & Insulation** | Lot | `1/8" × 1"` (`C110`) Copper Bar + `0.5 mm` Nomex/G10 sheet | `80 mm²` cross-section (`> 200 A` rated), M4/M6 hardware | Zero high power on PCB |
 | **Input/Output Fuses & Contactors** | Lot | `JJN-200` + `TE EV200AAANA` + `2× FWP-50A14FA` (no pre-charge contactor) | Hermetically sealed DC contactors; `50 A / 700 V` aR fuses | **Never fuse `HV_MID`** |
-| **Isolated Sensors** | 3 + 2 + 2 | `3× AMC1311BDWVR`, `2× LEM HO 150-S / HO 50-S`, `2× TDK B64290L0048X087` | `5 kVrms` voltage + `5 V` stocked busbar Hall + `35.5 mm` `1:200` CT | `200 T` pass-through CT handles `> 200 A` effortlessly |
+| **Isolated Sensors** | 4 + 2 + 2 | `4× AMC3311DWER`, `2× LEM HO 150-S / HO 50-S`, `2× TDK B64290L0048X087` | `5 kVrms` voltage + `5 V` stocked busbar Hall + `35.5 mm` `1:200` CT | `200 T` pass-through CT handles `> 200 A` effortlessly |
 | **Control Card Sockets** | 4 | 2x10 `2.54 mm` female, e.g. Sullins `PPTC102LFBN-RC` (candidate) | Mates with the four host headers of the common `STM32G474VET6` control card | Confirm mating height and fit on physical parts |
 
 ---
 
 ## 8. Digital Control (`STM32G474VET6` `HRTIM1`) & Bench Bring-Up
 
-- **`HRTIM1` Timing (`184 ps` res):** Master Timer sets `PER = T_sw` (`f_sw` clamped strictly inside **`[28 kHz, 120 kHz]`**). `Timer A` (`0°`), `Timer B` (`180° − φ₁`), `Timer C` (`90°`), `Timer D` (`270° − φ₂`), `300 ns` dead-time (generous for SOT-227), `UCPD1_DBDIS = 1` at boot.
+- **`HRTIM1` Timing (`184 ps` res):** Master Timer sets `PER = T_sw` (`f_sw` clamped strictly inside **`[28 kHz, 110 kHz]`**; the gate supplies are overloaded above `110 kHz`). `Timer A` (`0°`), `Timer B` (`180° − φ₁`), `Timer C` (`90°`), `Timer D` (`270° − φ₂`), `300 ns` dead-time (generous for SOT-227), `UCPD1_DBDIS = 1` at boot.
 - **Outer Loop (`3–5 Hz` PI):** Damped by the centralized `60 mF/rail` split bank (`1.1 V pp` `120 Hz` ripple), completely immune to `120 Hz` oscillation.
 - **Active Balance, Shedding & Soft-Start:** `PSM` soft-start (`110 kHz`, `φ: 160° → 0°`); hybrid `PFM + PSM` trim (`0°–15°`) equalizes Phase 1 & Phase 2 currents while keeping exact `90°` interleaving; Phase 2 sheds `< 3.5 kW`; `HRTIM1` hardware Burst Mode below `~400 W`.
 - **Bring-Up Sequence:** (1) Simulate in [`Simulations/Boost_FBLLC_5kW_Phase.cir`](./Simulations/Boost_FBLLC_5kW_Phase.cir); (2) Bench-test `HRTIM1` `90°` interleaving + `< 300 ns` fault latch with `0 V` bus; (3) LCR-match `L_r1 == L_r2` (`2.08 µH ± 1.5%`) and `L_m1 == L_m2` (`12.5 µH ± 2%`); (4) `24 VDC` low-voltage ZVS & `±V_out` balance check; (5) Full-voltage `5 kW` → `10 kW` → `15 kW` thermal soak & `FLT1`/E-Stop trip verification.
@@ -174,7 +169,7 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
 
 The module has **no `Q_PRE` pre-charge path**. Its `20 mF` local `96 V` input bank (`2× LNT2C103MSE`) can only be connected to the `96 VDC` bus by riding the bus up from `0 V`, and the FB-LLC cannot recharge its own input from the `400 VDC` side (the SiC output rectifiers block reverse power). Closing `Q_ISOL` across a large `ΔV` would dump up to `~92 J` (`½ · 20 mF · 96²`) through the contacts at kA-level inrush and risks welding the `EV200`. Two rules replace pre-charge:
 
-1. **Trip on gates, not on `Q_ISOL`.** Boost-internal faults (tank OC, HV OV, rail imbalance, overtemperature, gate-driver UVLO, CAN loss) shut down **only the gates** (`HRTIM1_FLT1` + `UCC21520` `DISABLE`, `< 300 ns`). Because `C_r` and the transformers block DC, gate inhibit alone stops all power transfer. `Q_ISOL` stays closed so the local bank remains at bus voltage and the module can restart in place once the fault clears. `Q_ISOL` opens only for: loss of `AUX_COIL_24V` (E-Stop / safety relay, de-energizes the coil in hardware), a fault on the module's own `96 V` input side (input OC via `I_IN_96V` / Class-T fuse event, input-side short), or an operator service command issued with the system in `SHUTDOWN`.
+1. **Trip on gates, not on `Q_ISOL`.** Boost-internal faults (tank OC, HV OV, rail imbalance, overtemperature, gate-driver UVLO, CAN loss) shut down **only the gates** (`HRTIM1_FLT1` + gate-driver inputs, `~0.2 µs` typical). Because `C_r` and the transformers block DC, gate inhibit alone stops all power transfer. `Q_ISOL` stays closed so the local bank remains at bus voltage and the module can restart in place once the fault clears. `Q_ISOL` opens only for: loss of `AUX_COIL_24V` (E-Stop / safety relay, de-energizes the coil in hardware), a fault on the module's own `96 V` input side (input OC via `I_IN_96V` / Class-T fuse event, input-side short), or an operator service command issued with the system in `SHUTDOWN`.
 2. **Rejoin only on a cold bus.** Once `Q_ISOL` has opened, the module may not reconnect to a live bus. Firmware closes `Q_ISOL` only when BOTH are true:
    - the module's own `V_BUS96` sense (module side of `Q_ISOL`, across the local bank) reads **`≤ 5.0 V`**, and
    - the Coordinator is in its cold-start sequence and reports the `96 VDC` bus at **`≤ 5.0 V`** (from the Battery Nodes' telemetry) before the Battery DAB soft-start begins.
@@ -182,5 +177,5 @@ The module has **no `Q_PRE` pre-charge path**. Its `20 mF` local `96 V` input ba
    The module then rides up with the Battery DAB soft-start (`~2–3 s`, see [`../../docs/Bus_Capacitance_Droop_and_Transient_Spec.md`](../../docs/Bus_Capacitance_Droop_and_Transient_Spec.md) §3). If either check fails, `Q_ISOL` stays open and the module reports `NOT_READY` until the next full-system cold restart.
 3. **Local bank fast discharge (required by rule 2; decided 2026-12-09).** When `Q_ISOL` is open, nothing else discharges the local `20 mF` bank (the centralized `96 V` discharge relay sits on the bus side). A dual-gated, spring-closed **`NC` `24 V` relay** (coil `+24 V` from `AUX_COIL_24V`, low side switched by **`CONT_CMD1`**, mirror contact on **`CONT_FB1`**) puts a **`10 Ω`** housed resistor across the bank whenever the coil is released: `9.6 A` / `0.92 kW` initial peak, `92 J`, `τ = 0.2 s`, `96 V → < 5 V` in `~0.6 s`, `0 W` running loss. Firmware energizes it open (it may only do so with the bank at `≤ 5 V`) before closing `Q_ISOL`, and releases it only after `Q_ISOL`'s mirror confirms open. If `CONT_FB1` ever reads closed while `Q_ISOL` is closed, the relay is putting `~920 W` across the live bus: open `Q_ISOL` at once and report the fault. Contact DC-rated to make `10 A` at `100 VDC`.
 
-*Open item:* rule 2's bus-side check depends on the Coordinator's reported bus voltage. Adding a second `AMC1311` on the bus side of `Q_ISOL` (`~$12`) would let the module verify `ΔV` locally without trusting CAN; decide before the signal PCB schematic is captured.
+**Bus-side voltage sensor (decided 2026-12-24):** the signal board also measures the bus side of `Q_ISOL` on `AIN_10`. Firmware must see that reading at `≤ 5 V` too, so rule 2 no longer rests on CAN alone.
 

@@ -8,7 +8,7 @@ The Boost module isolates and steps the `96 VDC` Energy Bus up to the `400 VDC` 
 | Tank verification script and SPICE model | [`Simulations/`](./Simulations/) |
 | Transformer and resonant-inductor winding and LCR calibration | [`Boost_Converter_Magnetics_Build_Guide.md`](./Boost_Converter_Magnetics_Build_Guide.md) |
 | Heatsink, busbars, mechanical layout, thermal budget | [`Boost_Converter_Mechanical_and_Power.md`](./Boost_Converter_Mechanical_and_Power.md) |
-| Signal & gate-drive host PCB circuits and control-card netlist | [`Boost_Converter_Signal_PCB_Schematic.md`](./Boost_Converter_Signal_PCB_Schematic.md) |
+| Signal & gate-drive host PCB circuits and control-card netlist | [`Signal_Board`](./Signal_Board/README.md) |
 | Parts and prices (module and system bulk banks) | [`Boost_Converter_BOM.md`](./Boost_Converter_BOM.md) |
 | Control-card I/O allocation | [`../STM32_control_card/Boost_Module_IO_Requirements.md`](../STM32_control_card/Boost_Module_IO_Requirements.md) |
 | Node role, states, faults, Coordinator interaction | [`../../architecture/nodes/Boost_Node.md`](../../architecture/nodes/Boost_Node.md) |
