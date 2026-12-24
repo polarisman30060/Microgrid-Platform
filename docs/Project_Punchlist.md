@@ -101,7 +101,8 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 - [ ] **Decide pre-charge for Battery, Utility-Tie and Solar** — Boost has no pre-charge (cold-bus close only), and the Generator needs none (its converter matches the bus, 2026-12-24). The other modules' docs still list `Q_PRE`; decide whether they keep it, match voltage instead (Battery DAB can), or follow the Boost cold-bus rule.
 - [ ] **Select the `NC` discharge relays and resistors** — `±200 V` rails (`25 Ω`, relay must make `8 A` at `200 VDC`), `96 V` bank (`8.2 Ω`, `12.2 A` at `100 VDC`), and each Boost's local input bank (`10 Ω`, `10 A` at `100 VDC`); all with mirror contacts. Confirm each resistor's short-time overload rating.
 - [x] **Boost signal board circuit (2026-12-24)** — new circuit with script checks in [`Signal_Board`](../hardware/boost_converter/Signal_Board/README.md). Fixes the tied comparator outputs, gate enable, part counts and weak isolation, and raises the tank trip from 130 A to 175 A.
-- [ ] **Boost signal board: draw the schematic and PCB, then engineer review.**
+- [x] **Boost signal board schematic drawn in EasyEDA (2026-12-24)** — [16 pages](../hardware/boost_converter/Schematic/Boost_Signal_Board/README.md), compared with the circuit pin by pin.
+- [ ] **Boost signal board: lay out the PCB, then engineer review.**
 - [ ] **Thermal cut-off on each bus-connected discharge resistor** — a welded `Q_ISOL` with its coil supply lost leaves the Boost's `10 Ω` resistor at about 920 W.
 - [x] **Coil driver part corrected (2026-12-24)** — `NVD5117PL` is P-channel; the boost board and hardware standard now use `NTD5C688NL`.
 - [ ] **Contact feedback current** — the `EV200` mirror contact is listed with a `100 mA` minimum, but the Boost reads it at about `0.3 mA`. Raise the current or cross-check with the voltage sensors.

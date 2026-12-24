@@ -1,10 +1,12 @@
 # Boost Converter Signal Board
 
-Status: Rev 0.1 (2026-12-24). Circuit written and checked by script. The schematic and PCB are not drawn, no engineer has reviewed it, and nothing is built. Belongs to the [10 kW Boost module](../Boost_Converter_Architecture.md).
+Status: Rev 0.1 (2026-12-24). Circuit checked by script and schematic drawn. The PCB is not laid out, no engineer has reviewed it, and nothing is built. Belongs to the [10 kW Boost module](../Boost_Converter_Architecture.md).
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips and coil drivers. No power current flows through it.
 
 **The circuit itself is [`signal_board_netlist.py`](./signal_board_netlist.py):** every part, value and connection, plus the checks. [`signal_board_netlist.json`](./signal_board_netlist.json) is made from it (`--write`) for drawing the schematic. Change the Python file first, then rerun it. Parts to order: [`Boost_Signal_Board_BOM.csv`](./Boost_Signal_Board_BOM.csv) (479 parts).
+
+**Schematic:** open [`Boost_Signal_Board.eprj3`](../Schematic/Boost_Signal_Board/Boost_Signal_Board.eprj3) in EasyEDA Pro (16 pages). It was drawn from the netlist and compared with it pin by pin.
 
 It replaces the November written spec and reuses the [generator signal board's](../../generator_converter/Signal_Board/README.md) circuits.
 
