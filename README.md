@@ -29,6 +29,13 @@ The Coordinator firmware transmits its normal heartbeat and parses Battery 0 ide
 - [Project engineering punchlist](docs/Project_Punchlist.md)
 - [System safety, auxiliary lifeline, fusing & E-Stop architecture](docs/System_Safety_and_Protection_Architecture.md)
 - [DC bus capacitance, soft-start pre-charge & autonomous droop spec](docs/Bus_Capacitance_Droop_and_Transient_Spec.md)
+- **Common STM32 control card, Rev 2.1** (100-pin `STM32G474VET6`, 6 layers, four 2x10 host headers). Design complete; not yet ordered or built.
+  - [Pinout](hardware/STM32_control_card/STM32_Control_Card_Pinout.md)
+  - [Architecture](hardware/STM32_control_card/STM32_Control_Card_Architecture.md)
+  - [Parts list](hardware/STM32_control_card/STM32_Control_Card_BOM.md)
+  - [Mechanical and power](hardware/STM32_control_card/STM32_Control_Card_Mechanical_and_Power.md)
+  - [Host board interface (header positions)](hardware/STM32_control_card/host_interface/HOST_INTERFACE.md)
+  - [EasyEDA Pro project](hardware/STM32_control_card/Schematic/STM32_Control_Card/)
 - [10 kW 2-phase FB-LLC Boost converter architecture & design](hardware/boost_converter/Boost_Converter_Architecture.md)
   - [Boost hardware package index (where each part of the design is specified)](hardware/boost_converter/Boost_Converter_Hardware.md)
   - [Mechanical, heatsink & laminated copper busbar blueprint](hardware/boost_converter/Boost_Converter_Mechanical_and_Power.md)
