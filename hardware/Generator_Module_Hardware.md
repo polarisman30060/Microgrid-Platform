@@ -2,8 +2,8 @@
 
 ## Module Scope
 - **Operational Role:** Bidirectional current drain/source interfacing a petrol-driven **24V, 200A heavy-duty semi-truck alternator core** with the `96VDC Energy Bus`.
-- **Control Architecture:** Local **STM32G474QE** 4-layer daughter card managing engine cranking, field excitation PWM, and boost rectification, paired with the common control card's Waveshare `1.3-inch` SPI LCD + keypad HAT ([STM32_Control_Card_Architecture.md](./STM32_control_card/STM32_Control_Card_Architecture.md)).
-- **Communication & Auxiliary Power:** Galvanically isolated **CANbus** (`STM32G474QE` `FDCAN` interface, working registry in [`../protocol/CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md)) with local control bias from `AUX_LOGIC_24V` and `24VDC` contactors/ignition solenoid from E-Stop-interlocked `AUX_COIL_24V`.
+- **Control Architecture:** Local **STM32G474VE** 6-layer daughter card managing engine cranking, field excitation PWM, and boost rectification, paired with the common control card's Waveshare `1.3-inch` SPI LCD + keypad HAT ([STM32_Control_Card_Architecture.md](./STM32_control_card/STM32_Control_Card_Architecture.md)).
+- **Communication & Auxiliary Power:** Galvanically isolated **CANbus** (`STM32G474VE` `FDCAN` interface, working registry in [`../protocol/CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md)) with local control bias from `AUX_LOGIC_24V` and `24VDC` contactors/ignition solenoid from E-Stop-interlocked `AUX_COIL_24V`.
 
 ## Power Stage & Dual-Mode Hardware
 - **Topology:** High-current bidirectional synchronous buck-boost converter bridging the `24V` alternator rail and the `96VDC Energy Bus`, plus a 3-phase active rectifier bridge.

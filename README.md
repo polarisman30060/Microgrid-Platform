@@ -2,7 +2,7 @@
 
 Modular residential microgrid architecture based on:
 
-- STM32G474QE module controllers
+- STM32G474VE module controllers
 - ESP32-S3 supervisory controller
 - Distributed fault-tolerant architecture
 - Isolated CAN communications

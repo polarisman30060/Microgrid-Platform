@@ -58,4 +58,4 @@ Development Tools: GitHub, GitHub Desktop, Visual Studio Code, PlatformIO, ESP-I
 
 Target Supervisor Hardware: Waveshare ESP32-S3-Touch-LCD-7 Rev 1.2 (`CH422G EXIO5 = HIGH` for CAN transceiver routing).
 
-Target Module Controller: STM32G474QE (and compact STM32G474CE/RE packages for per-panel Solar MPPT nodes).
+Target Module Controller: STM32G474VE (and compact STM32G474CE/RE packages for per-panel Solar MPPT nodes).

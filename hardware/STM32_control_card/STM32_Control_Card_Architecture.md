@@ -1,6 +1,6 @@
 # STM32 Control Card Architecture
 
-Status: Draft design baseline; component selection, pin assignments, electrical ratings, and mechanical details are not yet approved.
+Status: Design rationale and requirements. The card was built in EasyEDA as Rev 2.1 (2026-12-24): 100-pin MCU, four host headers, 6 layers. See the pinout, BOM and mechanical documents for what was built. It has not been tested on hardware.
 
 ## Purpose
 
@@ -46,9 +46,9 @@ A local module fault or E-Stop must never shut down `AUX_LOGIC_24V` so the Coord
 
 ## Assumptions and Constraints
 
-- The target controller is the system-standard STM32G474QET6, subject to pin-mux and resource verification across supported modules.
-- The exact Nucleo reference board and its MCU package must be identified before comparing layouts or support circuits. Clock sources, decoupling values, and placement must be verified against the STM32G474QET6 documentation rather than copied blindly.
-- The target control PCB is four layers, consistent with the [hardware standards](../../docs/Hardware_Standards_and_Control_Power.md).
+- The target controller is the system-standard STM32G474VET6, subject to pin-mux and resource verification across supported modules.
+- The exact Nucleo reference board and its MCU package must be identified before comparing layouts or support circuits. Clock sources, decoupling values, and placement must be verified against the STM32G474VET6 documentation rather than copied blindly.
+- The control PCB is six layers (two solid ground planes).
 - The host's nominal 24 VDC supply is isolated, but its tolerance, transient limits, isolation reference, capacity, and startup behavior are not yet specified.
 - The 24 V return defines the card's control power domain. Its relationship to host sensing, gate-drive, chassis, and power-stage grounds must be specified per interface; an isolated supply alone does not establish isolation for connected signals.
 - CAN uses Classical CAN, standard 11-bit identifiers, and 500 kbps. The current [communications specification](../../protocol/Microgrid_Communications_Specifications.md) calls for greater than 2.5 kVrms galvanic isolation at each node and termination at both physical bus ends. Required working voltage, insulation class, creepage, clearance, and applicable standards remain to be established.
@@ -59,7 +59,7 @@ A local module fault or E-Stop must never shut down `AUX_LOGIC_24V` so the Coord
 ### Controller and Host Interface
 
 - Provide the HRTIM PWM outputs, analog inputs, hardware fault inputs, enable/control outputs, and other I/O needed by the supported host modules. Establish the common signal inventory and pin allocation before fixing the connector.
-- Validate STM32 alternate functions, simultaneous ADC resources, timer channels, fault routing, and pin conflicts against every supported host, including the 2-phase FB-LLC boost, isolated DAB battery, half-bridge inverter, generator, and isolated utility-tie designs. No particular STM32 pin assignment is approved yet.
+- Validate STM32 alternate functions, simultaneous ADC resources, timer channels, fault routing, and pin conflicts against every supported host, including the 2-phase FB-LLC boost, isolated DAB battery, half-bridge inverter, generator, and isolated utility-tie designs. The Rev 2.0 pin map covers the I/O lists of all these modules; items those lists still mark as TBD must fit in the 6 spare GPIOs.
 - Inventory the supported modules' required simultaneous functions before allocating pins. Bring remaining usable, unreserved GPIO out to the host interface; supply, ground, reset, oscillator, and other dedicated or required support pins are not general-purpose I/O.
 - Define each connector signal's direction, voltage range, reference, current capability, protection, default state, and timing. Define analog accuracy and source-impedance requirements as part of the interface.
 - Place gate drivers, contactor coil drivers, power-stage sensors, and any required isolation or signal conditioning on the host unless a later interface decision explicitly assigns them to the card. Do not connect power-stage voltages or 24 V coil loads directly to MCU pins.
@@ -112,10 +112,10 @@ Mount the HAT solidly to the card using a verified connector and mechanical supp
 
 ## References and Parts
 
-- The [control-card master pinout](./STM32_Control_Card_Pinout.md) defines the draft 128-pin `STM32G474QET6` allocation, Waveshare HAT mapping, and `2.54 mm` host headers (`J1`, `J2`, `J3`).
+- The [control-card master pinout](./STM32_Control_Card_Pinout.md) defines the 100-pin `STM32G474VET6` allocation, Waveshare HAT mapping, and `2.54 mm` host headers (`J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`, `J3`).
 - The [power, isolation, and mechanical baseline](./STM32_Control_Card_Mechanical_and_Power.md) defines the 24 V-to-5 V/3.3 V power tree, isolated CAN circuit, `2.54 mm` connector hardware, and hand-soldering notes.
 - The [control-card BOM](./STM32_Control_Card_BOM.md) records selected parts, DigiKey supplier links, and dated prices.
-- The [EasyEDA Pro walkthrough](./EasyEDA_Pro_Layout_Walkthrough.md) explains the draft schematic and placement workflow and the checks required before fabrication.
+- The [EasyEDA Pro walkthrough](./EasyEDA_Pro_Layout_Walkthrough.md) is a learning guide written for the old card and the checks required before fabrication.
 - Local component datasheet copies are stored in the shared [datasheet directory](../../docs/datasheet/); PDFs are not included in Git. See its [README](../../docs/datasheet/README.md) for sources. Verify revisions and errata before final design decisions.
 - [STM32G474 datasheet](../../docs/datasheet/stm32g474qe.pdf), DS12288 Rev 6, and [STM32G4 reference manual](../../docs/datasheet/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), RM0440 Rev 9, cover the MCU pinout and peripherals.
 

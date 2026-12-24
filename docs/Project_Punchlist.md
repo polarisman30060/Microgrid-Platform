@@ -32,8 +32,10 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
   - **Captured & audited (83 parts across 4 sheets):** `Micro + Headers.esch2` (`U1` 128/128, `J1` 40/40, `J2` 40/40, `J3`, `J4`, `J5`, `LED2`), `Decoupling + Filtering.esch2` (`24 MHz` HSE, `32.768 kHz` LSE, `BOOT0`, `SW1`, decoupling, `R19–R21` safe-reset pull-downs), `CAN Tranciever.esch2` (`ISO1042DWV` + `ADuM6020-5BRIZ`), and `Power Supplies.esch2` (`MF-R050`, `B360A-13-F`, `SMBJ30A`, `LM2576HVT-5.0/NOPB`, `SRR1280-331K`, `TLV76133DCYR`, `LED1`). BOM reconciled 1-to-1 in [STM32_Control_Card_BOM.md](../hardware/STM32_control_card/STM32_Control_Card_BOM.md).
   - **Final pre-PCB check:** Confirm `J3` Pin 9 (`EXP-PE9` → `EXP_PE9`) saved & EasyEDA ERC passes cleanly before pushing netlist to `PCB1.epcb2`.
 
-- [ ] **Complete Mechanical Mock-Up & 4-Layer PCB Layout (`PCB1.epcb2`)**
-  - **Done when:** HAT hole pitch and mating headers are caliper-verified on physical parts, 1:1 print check passes, isolation moat keep-outs are verified on all 4 layers, and DRC passes cleanly.
+- [x] **Control card Rev 2.1 laid out in EasyEDA (2026-12-24):** 100-pin `STM32G474VET6`, four 2x10 host headers, 6 layers, 86 parts, fully routed. See [STM32_Control_Card_Pinout.md](../hardware/STM32_control_card/STM32_Control_Card_Pinout.md).
+
+- [ ] **Checks before ordering the control card**
+  - **Done when:** the HAT hole pitch and all headers are checked on physical parts and a 1:1 print, the header parts and mating height are chosen, the pin functions get an independent datasheet check, and the CAN isolation gap is reviewed on all 6 layers.
 
 ---
 
@@ -94,7 +96,8 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 
 ## Open Items Added 2026-12-09
 
-- [ ] **Update control-card docs for the new connector scheme** — the control card has been upgraded to a different host-connector scheme that is not yet in the repo. Every `J1:` / `J2:` pin reference in the card pinout, the module I/O requirement docs, the boost signal-PCB spec and `Hardware_Standards_and_Control_Power.md` describes the old scheme until then.
+- [x] **Update control-card docs for the new connector scheme (2026-12-24)** — pinout, BOM, mechanical, module I/O and boost documents now use `J_ANALOG`, `J_GPIO`, `J_PWM` and `J_POWER_COMMS`, and the 100-pin MCU.
+- [ ] **Generator V2 documents still use the old pins** — they are on the unmerged branch `claude/generator-converter-llc` and refer to `J1:`/`J2:` and `GPIO_PF4`. Update them when the generator converter card starts.
 - [ ] **Decide pre-charge for Battery, Generator, Utility-Tie and Solar** — Boost has no pre-charge (cold-bus close only). The other modules' docs still list `Q_PRE`; decide whether they keep it, match voltage instead (Battery DAB can), or follow the Boost cold-bus rule.
 - [ ] **Select the `NC` discharge relays and resistors** — `±200 V` rails (`25 Ω`, relay must make `8 A` at `200 VDC`), `96 V` bank (`8.2 Ω`, `12.2 A` at `100 VDC`), and each Boost's local input bank (`10 Ω`, `10 A` at `100 VDC`); all with mirror contacts. Confirm each resistor's short-time overload rating.
 - [ ] **Boost signal PCB open items** — push-pull `TLV3502` outputs cannot share a wired-OR fault line; `GATE_EN` / latch DIS gating needs an OR gate + inverter; comparator and op-amp counts in the BOM are short; the `R1SX-0505/H` AMC1311 bias module is only `3 kVDC` (below the reinforced barrier); the `24 V → 5 V` buck is not chosen. The PCB is about `260 × 150 mm` once the control card's footprint is included.

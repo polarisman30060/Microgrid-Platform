@@ -5,4 +5,4 @@ This directory mirrors [`hardware/STM32_control_card/Schematic/STM32_Control_Car
 - **Schematic Specification & Netlist Checklist:** [`../../Boost_Converter_Signal_PCB_Schematic.md`](../../Boost_Converter_Signal_PCB_Schematic.md)
 - **Bill of Materials (DigiKey Preferred, Qty 1 & Qty 10):** [`../../Boost_Converter_BOM.md`](../../Boost_Converter_BOM.md)
 - **Mechanical, Heatsink & Copper Busbar Blueprint:** [`../../Boost_Converter_Mechanical_and_Power.md`](../../Boost_Converter_Mechanical_and_Power.md)
-- **Mating Control Card Pinout (`J1`/`J2`):** [`../../../STM32_control_card/STM32_Control_Card_Pinout.md`](../../../STM32_control_card/STM32_Control_Card_Pinout.md)
+- **Mating Control Card Pinout (the four host headers):** [`../../../STM32_control_card/STM32_Control_Card_Pinout.md`](../../../STM32_control_card/STM32_Control_Card_Pinout.md)

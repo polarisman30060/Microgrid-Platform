@@ -42,7 +42,7 @@ CAN, display/keypad, SWD, and card power are common card functions, not addition
 
 ## Preliminary Resource Observations
 
-- **HRTIM capacity:** The 10 bridge PWM outputs (3-phase bridge + 4-switch buck-boost) require 5 HRTIM1 timer units (10 of the 12 `HRTIM1_CH[A..F][1..2]` outputs on STM32G474QET6). Field excitation PWM can use a general-purpose timer or the remaining HRTIM1 unit (`CHF`), subject to pin-mux and timing verification against the [STM32G474 datasheet](../../docs/datasheet/stm32g474qe.pdf).
+- **HRTIM capacity:** The 10 bridge PWM outputs (3-phase bridge + 4-switch buck-boost) require 5 HRTIM1 timer units (10 of the 12 `HRTIM1_CH[A..F][1..2]` outputs on STM32G474VET6). Field excitation PWM can use a general-purpose timer or the remaining HRTIM1 unit (`CHF`), subject to pin-mux and timing verification against the [STM32G474 datasheet](../../docs/datasheet/stm32g474qe.pdf).
 - **Analog channel count:** 13 analog inputs exceed the 10-channel boost example and must be checked alongside ADC peripheral assignments, simultaneous sampling needs, and pin conflicts with display, CAN, SWD, and HRTIM signals.
 
 ## Hardware Boundaries

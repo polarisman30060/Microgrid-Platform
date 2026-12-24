@@ -22,22 +22,22 @@ Because the Charger/Discharger Module **galvanically isolates** the `48V` pack a
 
 ## Subsystem 2: Battery Management System (BMS)
 
-The Battery Node uses a commercial off-the-shelf (COTS) **DALY BMS** for cell-level monitoring, passive balancing, and primary pack protection. The BMS communicates strictly with the local Charger/Discharger controller (`STM32G474QE`) and never connects directly to the System Coordinator CANbus.
+The Battery Node uses a commercial off-the-shelf (COTS) **DALY BMS** for cell-level monitoring, passive balancing, and primary pack protection. The BMS communicates strictly with the local Charger/Discharger controller (`STM32G474VE`) and never connects directly to the System Coordinator CANbus.
 
 - **Hardware Standard:** COTS **DALY Smart BMS** (`16S` / `48V` configuration, sized to match pack continuous discharge ratings of `≥80A–100A`).
 - **Internal Node Communication (BMS ➔ Converter):**
-  - **Protocol:** Native **DALY BMS communication protocol** (galvanically isolated UART / RS485 or native DALY CAN link to the local `STM32G474QE` daughter card).
+  - **Protocol:** Native **DALY BMS communication protocol** (galvanically isolated UART / RS485 or native DALY CAN link to the local `STM32G474VE` daughter card).
   - **Data Exchanged:** Pack state-of-charge (`SOC`), individual cell min/max voltages, pack temperature, charge/discharge MOSFET status, and BMS protection fault flags.
 - **External System Communication (Converter ➔ Coordinator):**
-  - **Physical Layer:** Galvanically isolated **CANbus** (`STM32G474QE` `FDCAN` peripheral via `TI ISO1042DWV` + card-mounted isolated DC/DC powered from `AUX_LOGIC_24V`).
-  - **Application Protocol:** Uses the working Classical CAN 2.0B registry in [`../protocol/CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md) (`GlobalNodeID 0x01–0x05`, `TELEM_BATTERY_FAST` `0x200+`, `TELEM_BATTERY_SLOW` `0x210+`). The `STM32G474QE` acts as a strict protocol gateway, encapsulating local DALY BMS telemetry and converter power metrics onto the System Coordinator CANbus.
+  - **Physical Layer:** Galvanically isolated **CANbus** (`STM32G474VE` `FDCAN` peripheral via `TI ISO1042DWV` + card-mounted isolated DC/DC powered from `AUX_LOGIC_24V`).
+  - **Application Protocol:** Uses the working Classical CAN 2.0B registry in [`../protocol/CAN_Messages_Definitions.md`](../protocol/CAN_Messages_Definitions.md) (`GlobalNodeID 0x01–0x05`, `TELEM_BATTERY_FAST` `0x200+`, `TELEM_BATTERY_SLOW` `0x210+`). The `STM32G474VE` acts as a strict protocol gateway, encapsulating local DALY BMS telemetry and converter power metrics onto the System Coordinator CANbus.
 - **Protection Role:** Acts as the primary cell-level hardware disconnect (over-voltage, under-voltage, over-temperature, and short-circuit cutoff) independent of the Charger/Discharger control loop.
 
 ---
 
 ## Subsystem 3: Charger / Discharger Module (2.5 kW Isolated Bidirectional DAB)
 
-This module houses the **STM32G474QET6** local node controller on a 4-layer daughter card paired with a 2-layer power stage that **galvanically isolates** and bridges the `48V` pack (`40.0V–58.4V`) to the negative-grounded `96VDC Energy Bus`. See [`Battery_Isolation_Topology_Study.md`](./Battery_Isolation_Topology_Study.md) for the topology trade-off analysis and first-pass sizing skeleton.
+This module houses the **STM32G474VET6** local node controller on a 6-layer daughter card paired with a 2-layer power stage that **galvanically isolates** and bridges the `48V` pack (`40.0V–58.4V`) to the negative-grounded `96VDC Energy Bus`. See [`Battery_Isolation_Topology_Study.md`](./Battery_Isolation_Topology_Study.md) for the topology trade-off analysis and first-pass sizing skeleton.
 
 - **Power Rating:** **2.5 kW continuous** (`3.0 kW` short-term peak) bidirectional power transfer (`62.5 A` max battery-side current at `40.0 V` deep discharge; `26 A` nominal on the `96 VDC` bus).
 - **Topology:** **Galvanically isolated single-phase Dual Active Bridge (DAB)** switching at a fixed **75 kHz**, using Single-Phase-Shift (`SPS`) at medium/heavy load and Extended/Dual Phase-Shift (`EPS`/`DPS`) at light load and extreme battery voltages to preserve ZVS and seamlessly reverse power flow (`CHARGING ↔ DISCHARGING`) by changing phase shift sign (`±φ`).
@@ -53,7 +53,7 @@ This module houses the **STM32G474QET6** local node controller on a 4-layer daug
   - Parallel banks of low-ESR electrolytic capacitors on both the `48 V` battery port (`100 V` rated) and `96 VDC` bus port (`160 V` rated).
 - **Bus Interface & Contactors:**
   - Class-T / semiconductor DC fusing on both pack and `96 VDC` ports.
-  - Standardized `24 VDC` coil Pre-Charge Bypass Contactor (`CONT_CMD1` / `PD2`, `J1:32`) and hermetically sealed Main Isolation Contactor (`CONT_CMD2` / `PD7`, `J1:33`) on the `96 VDC` bus side, powered via E-Stop-interlocked **`AUX_COIL_24V`** (plus `CONT_CMD3` / `PD14` gating the `96 V` `NC` bus discharge relay on Startup Battery 0; pin assignments per draft [`STM32_control_card/STM32_Control_Card_Pinout.md`](./STM32_control_card/STM32_Control_Card_Pinout.md)).
+  - Standardized `24 VDC` coil Pre-Charge Bypass Contactor (`CONT_CMD1` / `PB11`, `J_POWER_COMMS:7`) and hermetically sealed Main Isolation Contactor (`CONT_CMD2` / `PE12`, `J_POWER_COMMS:11`) on the `96 VDC` bus side, powered via E-Stop-interlocked **`AUX_COIL_24V`** (plus `CONT_CMD3` / `PE13` gating the `96 V` `NC` bus discharge relay on Startup Battery 0; pin assignments per draft [`STM32_control_card/STM32_Control_Card_Pinout.md`](./STM32_control_card/STM32_Control_Card_Pinout.md)).
 - **Telemetry Acquisition (All Galvanically Isolated from `GND_CTRL`):**
   - **AC Tank Current (`I_tank`):** High-bandwidth Hall/CT sensor on `L_k` for peak overcurrent hardware trip (`HRTIM1_FLT1`) and flux-balance monitoring.
   - **Pack & `96 V` Bus Currents:** `Allegro ACS37002` Hall-effect sensors on both DC ports.

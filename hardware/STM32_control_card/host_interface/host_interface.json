@@ -1,0 +1,1991 @@
+{
+ "card": {
+  "name": "Microgrid_STM32_Control_Card",
+  "board_id": "rev1_4l",
+  "summary": "Universal 6-layer STM32G474VET6 (LQFP-100) Microgrid Control Daughter Card (100.0 mm x 100.0 mm, hand-solderable) plugging onto Boost, Battery DAB, Inverter (120/240V), Generator, and Utility-Tie host boards. Features four bottom-mounted 2x10 2.54 mm host headers named by signal type (J_ANALOG, J_POWER_COMMS, J_PWM, J_GPIO) beside the U1 sides they serve, four M3 corner standoff holes, top-mounted Waveshare 1.3-inch SPI LCD HAT (J4 + 4x M2.5 standoffs), 60V LM2576HVT-5.0 buck + TLV76133 LDO, Dual Crystal Shield Wells (24 MHz HSE + 32.768 kHz LSE), and a 5 kVrms reinforced isolated CAN barrier (ISO1042DWV + ADuM6020-5BRIZ) with all-layer galvanic moat.",
+  "width_mm": 100.0,
+  "height_mm": 100.0,
+  "corner_radius_mm": 2.0,
+  "layer_count": 6,
+  "host_boards": [
+   "Boost",
+   "Battery DAB",
+   "Inverter (120/240V)",
+   "Generator",
+   "Utility-Tie"
+  ]
+ },
+ "frame": "Millimetres. Origin at the card's lower-left corner, x to the right, y up, seen from the card's TOP (component) side. The card sits above the base board, both face up, so a point (x, y) on the card is straight above (X0 + x, Y0 + y) on the base board, where (X0, Y0) is where the base board puts the card's corner: no mirroring of positions.",
+ "mating_side": "bottom",
+ "notes": "Daughter card: plugs onto each host board through four 2x10 2.54 mm headers on its bottom side, named by the signals they carry: J_ANALOG and J_GPIO on the left, J_PWM and J_POWER_COMMS on the right, each beside the side of U1 whose pins it carries, and J3, a 2x12 expansion header along the bottom edge. All pins on one 2.54 mm grid from pin 1 of J_ANALOG. Four M3 corner holes take the host-board standoffs and fix the orientation; the four 2.75 mm holes are for the LCD HAT.",
+ "connectors": [
+  {
+   "ref": "J_ANALOG",
+   "value": "HOST_ANALOG",
+   "footprint": "HDR-TH_20P-P2.54-V-M-R2-C10-S2.54",
+   "side_on_card": "bottom",
+   "pin_count": 20,
+   "columns_x": 2,
+   "rows_y": 10,
+   "pitch_mm": 2.54,
+   "pin1_mm": [
+    6.35,
+    9.0
+   ],
+   "center_mm": [
+    7.62,
+    20.43
+   ],
+   "pin_field_mm": [
+    6.35,
+    9.0,
+    8.89,
+    31.86
+   ],
+   "notes": "2x10 2.54 mm host header (ANALOG, left of U1): 16 ADC inputs with two ground rows among them, beside U1's ADC pins.",
+   "pins": [
+    {
+     "pin": "1",
+     "x_mm": 6.35,
+     "y_mm": 9.0,
+     "net": "AIN_16",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.56"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "2",
+     "x_mm": 8.89,
+     "y_mm": 9.0,
+     "net": "AIN_15",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.55"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "3",
+     "x_mm": 6.35,
+     "y_mm": 11.54,
+     "net": "AIN_14",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.45"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "4",
+     "x_mm": 8.89,
+     "y_mm": 11.54,
+     "net": "AIN_13",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.32"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "5",
+     "x_mm": 6.35,
+     "y_mm": 14.08,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "6",
+     "x_mm": 8.89,
+     "y_mm": 14.08,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "7",
+     "x_mm": 6.35,
+     "y_mm": 16.62,
+     "net": "AIN_08",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.29"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "8",
+     "x_mm": 8.89,
+     "y_mm": 16.62,
+     "net": "AIN_07",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.28"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "9",
+     "x_mm": 6.35,
+     "y_mm": 19.16,
+     "net": "AIN_06",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.27"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "10",
+     "x_mm": 8.89,
+     "y_mm": 19.16,
+     "net": "AIN_05",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.26"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "11",
+     "x_mm": 6.35,
+     "y_mm": 21.7,
+     "net": "AIN_04",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.25"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "12",
+     "x_mm": 8.89,
+     "y_mm": 21.7,
+     "net": "AIN_03",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.22"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "13",
+     "x_mm": 6.35,
+     "y_mm": 24.24,
+     "net": "AIN_02",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.21"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "14",
+     "x_mm": 8.89,
+     "y_mm": 24.24,
+     "net": "AIN_01",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.20"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "15",
+     "x_mm": 6.35,
+     "y_mm": 26.78,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "16",
+     "x_mm": 8.89,
+     "y_mm": 26.78,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "17",
+     "x_mm": 6.35,
+     "y_mm": 29.32,
+     "net": "AIN_12",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.18"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "18",
+     "x_mm": 8.89,
+     "y_mm": 29.32,
+     "net": "AIN_11",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.17"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "19",
+     "x_mm": 6.35,
+     "y_mm": 31.86,
+     "net": "AIN_10",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.16"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "20",
+     "x_mm": 8.89,
+     "y_mm": 31.86,
+     "net": "AIN_09",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.15"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "J_GPIO",
+   "value": "HOST_GPIO",
+   "footprint": "HDR-TH_20P-P2.54-V-M-R2-C10-S2.54",
+   "side_on_card": "bottom",
+   "pin_count": 20,
+   "columns_x": 2,
+   "rows_y": 10,
+   "pitch_mm": 2.54,
+   "pin1_mm": [
+    6.35,
+    39.48
+   ],
+   "center_mm": [
+    7.62,
+    50.91
+   ],
+   "pin_field_mm": [
+    6.35,
+    39.48,
+    8.89,
+    62.34
+   ],
+   "notes": "2x10 2.54 mm host header (GPIO, left of U1): Engine I/O, the auxiliary fault input and spare GPIO.",
+   "pins": [
+    {
+     "pin": "1",
+     "x_mm": 6.35,
+     "y_mm": 39.48,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "2",
+     "x_mm": 8.89,
+     "y_mm": 39.48,
+     "net": "FLT3_AUX",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.47"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "3",
+     "x_mm": 6.35,
+     "y_mm": 42.02,
+     "net": "ENG_IGN_EN",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.19"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "4",
+     "x_mm": 8.89,
+     "y_mm": 42.02,
+     "net": "ENG_PWM2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.11"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "5",
+     "x_mm": 6.35,
+     "y_mm": 44.56,
+     "net": "ENG_PWM1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.10"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "6",
+     "x_mm": 8.89,
+     "y_mm": 44.56,
+     "net": "ENG_CAP2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.3"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "7",
+     "x_mm": 6.35,
+     "y_mm": 47.1,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "8",
+     "x_mm": 8.89,
+     "y_mm": 47.1,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "9",
+     "x_mm": 6.35,
+     "y_mm": 49.64,
+     "net": "ENG_RPM_CAP",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.2"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "10",
+     "x_mm": 8.89,
+     "y_mm": 49.64,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "11",
+     "x_mm": 6.35,
+     "y_mm": 52.18,
+     "net": "FAULT_LATCH_RST",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.7"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "12",
+     "x_mm": 8.89,
+     "y_mm": 52.18,
+     "net": "ENG_STRT_EN",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.4"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "13",
+     "x_mm": 6.35,
+     "y_mm": 54.72,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "14",
+     "x_mm": 8.89,
+     "y_mm": 54.72,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "15",
+     "x_mm": 6.35,
+     "y_mm": 57.26,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "16",
+     "x_mm": 8.89,
+     "y_mm": 57.26,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "17",
+     "x_mm": 6.35,
+     "y_mm": 59.8,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "18",
+     "x_mm": 8.89,
+     "y_mm": 59.8,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "19",
+     "x_mm": 6.35,
+     "y_mm": 62.34,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "20",
+     "x_mm": 8.89,
+     "y_mm": 62.34,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "J_PWM",
+   "value": "HOST_PWM",
+   "footprint": "HDR-TH_20P-P2.54-V-M-R2-C10-S2.54",
+   "side_on_card": "bottom",
+   "pin_count": 20,
+   "columns_x": 2,
+   "rows_y": 10,
+   "pitch_mm": 2.54,
+   "pin1_mm": [
+    87.63,
+    3.92
+   ],
+   "center_mm": [
+    88.9,
+    15.35
+   ],
+   "pin_field_mm": [
+    87.63,
+    3.92,
+    90.17,
+    26.78
+   ],
+   "notes": "2x10 2.54 mm host header (PWM, right of U1): 12 HRTIM1 PWMs in complementary pairs, the gate-driver enable and trip, and the HRTIM sync output and input (each single beside a ground), beside U1's HRTIM pins.",
+   "pins": [
+    {
+     "pin": "1",
+     "x_mm": 87.63,
+     "y_mm": 3.92,
+     "net": "SYNC_OUT",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.33"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "2",
+     "x_mm": 90.17,
+     "y_mm": 3.92,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "3",
+     "x_mm": 87.63,
+     "y_mm": 6.46,
+     "net": "PWM_C1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.51"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "4",
+     "x_mm": 90.17,
+     "y_mm": 6.46,
+     "net": "PWM_C2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.52"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "5",
+     "x_mm": 87.63,
+     "y_mm": 9.0,
+     "net": "PWM_D1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.53"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "6",
+     "x_mm": 90.17,
+     "y_mm": 9.0,
+     "net": "PWM_D2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.54"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "7",
+     "x_mm": 87.63,
+     "y_mm": 11.54,
+     "net": "SYNC_IN",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.93"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "8",
+     "x_mm": 90.17,
+     "y_mm": 11.54,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "9",
+     "x_mm": 87.63,
+     "y_mm": 14.08,
+     "net": "PWM_F1_FLD",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.65"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "10",
+     "x_mm": 90.17,
+     "y_mm": 14.08,
+     "net": "PWM_F2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.66"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "11",
+     "x_mm": 87.63,
+     "y_mm": 16.62,
+     "net": "PWM_E1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.67"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "12",
+     "x_mm": 90.17,
+     "y_mm": 16.62,
+     "net": "PWM_E2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.68"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "13",
+     "x_mm": 87.63,
+     "y_mm": 19.16,
+     "net": "PWM_A1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.69"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "14",
+     "x_mm": 90.17,
+     "y_mm": 19.16,
+     "net": "PWM_A2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "R20.1",
+      "U1.70"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "15",
+     "x_mm": 87.63,
+     "y_mm": 21.7,
+     "net": "PWM_B1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "R21.1",
+      "U1.71"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "16",
+     "x_mm": 90.17,
+     "y_mm": 21.7,
+     "net": "PWM_B2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.72"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "17",
+     "x_mm": 87.63,
+     "y_mm": 24.24,
+     "net": "FLT1_TRIP",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.73"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "18",
+     "x_mm": 90.17,
+     "y_mm": 24.24,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "19",
+     "x_mm": 87.63,
+     "y_mm": 26.78,
+     "net": "GATE_EN",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "R19.1",
+      "U1.62"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "20",
+     "x_mm": 90.17,
+     "y_mm": 26.78,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "J_POWER_COMMS",
+   "value": "HOST_POWER_COMMS",
+   "footprint": "HDR-TH_20P-P2.54-V-M-R2-C10-S2.54",
+   "side_on_card": "bottom",
+   "pin_count": 20,
+   "columns_x": 2,
+   "rows_y": 10,
+   "pitch_mm": 2.54,
+   "pin1_mm": [
+    87.63,
+    31.86
+   ],
+   "center_mm": [
+    88.9,
+    43.29
+   ],
+   "pin_field_mm": [
+    87.63,
+    31.86,
+    90.17,
+    54.72
+   ],
+   "notes": "2x10 2.54 mm host header (POWER_COMMS, right of U1): Host UART/SPI, BMS RS-485, fan and contactor I/O; +24 V in, 3V3 and ground at the end nearest the power corner.",
+   "pins": [
+    {
+     "pin": "1",
+     "x_mm": 87.63,
+     "y_mm": 31.86,
+     "net": "FAN_PWM",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.59"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "2",
+     "x_mm": 90.17,
+     "y_mm": 31.86,
+     "net": "FAN_TACH",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.60"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "3",
+     "x_mm": 87.63,
+     "y_mm": 34.4,
+     "net": "CONT_CMD3",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.44"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "4",
+     "x_mm": 90.17,
+     "y_mm": 34.4,
+     "net": "HOST_UART4_TX",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.79"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "5",
+     "x_mm": 87.63,
+     "y_mm": 36.94,
+     "net": "HOST_UART4_RX",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.80"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "6",
+     "x_mm": 90.17,
+     "y_mm": 36.94,
+     "net": "HOST_SPI3_MOSI",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.81"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "7",
+     "x_mm": 87.63,
+     "y_mm": 39.48,
+     "net": "CONT_CMD1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.50"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "8",
+     "x_mm": 90.17,
+     "y_mm": 39.48,
+     "net": "BMS_DE",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.86"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "9",
+     "x_mm": 87.63,
+     "y_mm": 42.02,
+     "net": "BMS_TX",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.87"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "10",
+     "x_mm": 90.17,
+     "y_mm": 42.02,
+     "net": "BMS_RX",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.88"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "11",
+     "x_mm": 87.63,
+     "y_mm": 44.56,
+     "net": "CONT_CMD2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.43"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "12",
+     "x_mm": 90.17,
+     "y_mm": 44.56,
+     "net": "CONT_FB1",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.46"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "13",
+     "x_mm": 87.63,
+     "y_mm": 47.1,
+     "net": "CONT_FB2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.57"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "14",
+     "x_mm": 90.17,
+     "y_mm": 47.1,
+     "net": "CONT_FB3",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.42"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "15",
+     "x_mm": 87.63,
+     "y_mm": 49.64,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "16",
+     "x_mm": 90.17,
+     "y_mm": 49.64,
+     "net": "3V3_DIG",
+     "kind": "power",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ],
+     "power": {
+      "stage": "5V_to_3V3_LDO",
+      "role": "output",
+      "nominal_v": 3.3,
+      "operating_range_v": null,
+      "max_current_a": 0.6,
+      "surge_clamp_max_v": null
+     }
+    },
+    {
+     "pin": "17",
+     "x_mm": 87.63,
+     "y_mm": 52.18,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "18",
+     "x_mm": 90.17,
+     "y_mm": 52.18,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "19",
+     "x_mm": 87.63,
+     "y_mm": 54.72,
+     "net": "+24V_IN",
+     "kind": "power",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ],
+     "power": {
+      "stage": "24V_Input_Protection",
+      "role": "source",
+      "nominal_v": 24.0,
+      "operating_range_v": [
+       21.6,
+       30.0
+      ],
+      "max_current_a": 0.5,
+      "surge_clamp_max_v": 48.4
+     }
+    },
+    {
+     "pin": "20",
+     "x_mm": 90.17,
+     "y_mm": 54.72,
+     "net": "+24V_IN",
+     "kind": "power",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ],
+     "power": {
+      "stage": "24V_Input_Protection",
+      "role": "source",
+      "nominal_v": 24.0,
+      "operating_range_v": [
+       21.6,
+       30.0
+      ],
+      "max_current_a": 0.5,
+      "surge_clamp_max_v": 48.4
+     }
+    }
+   ]
+  },
+  {
+   "ref": "J3",
+   "value": "PRPC012DAAN-RC",
+   "footprint": "HDR-TH_24P-P2.54-V-M-R2-C12-S2.54",
+   "side_on_card": "bottom",
+   "pin_count": 24,
+   "columns_x": 12,
+   "rows_y": 2,
+   "pitch_mm": 2.54,
+   "pin1_mm": [
+    34.29,
+    6.46
+   ],
+   "center_mm": [
+    48.26,
+    5.19
+   ],
+   "pin_field_mm": [
+    34.29,
+    3.92,
+    62.23,
+    6.46
+   ],
+   "notes": "2x12 2.54 mm expansion header (bottom edge, below U1): the remaining MCU pins and ground, mated by a 2x12 socket on the host board.",
+   "pins": [
+    {
+     "pin": "1",
+     "x_mm": 34.29,
+     "y_mm": 6.46,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "2",
+     "x_mm": 34.29,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "3",
+     "x_mm": 36.83,
+     "y_mm": 6.46,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "4",
+     "x_mm": 36.83,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "5",
+     "x_mm": 39.37,
+     "y_mm": 6.46,
+     "net": "GPIO_PC5",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.31"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "6",
+     "x_mm": 39.37,
+     "y_mm": 3.92,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "7",
+     "x_mm": 41.91,
+     "y_mm": 6.46,
+     "net": "GPIO_PB2",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.34"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "8",
+     "x_mm": 41.91,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "9",
+     "x_mm": 44.45,
+     "y_mm": 6.46,
+     "net": "GPIO_PE7",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.38"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "10",
+     "x_mm": 44.45,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "11",
+     "x_mm": 46.99,
+     "y_mm": 6.46,
+     "net": "GPIO_PE8",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.39"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "12",
+     "x_mm": 46.99,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "13",
+     "x_mm": 49.53,
+     "y_mm": 6.46,
+     "net": "GPIO_PE9",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.40"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "14",
+     "x_mm": 49.53,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "15",
+     "x_mm": 52.07,
+     "y_mm": 6.46,
+     "net": "GPIO_PE10",
+     "kind": "signal",
+     "domain": null,
+     "on_card": [
+      "U1.41"
+     ],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "16",
+     "x_mm": 52.07,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "17",
+     "x_mm": 54.61,
+     "y_mm": 6.46,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "18",
+     "x_mm": 54.61,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "19",
+     "x_mm": 57.15,
+     "y_mm": 6.46,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "20",
+     "x_mm": 57.15,
+     "y_mm": 3.92,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "21",
+     "x_mm": 59.69,
+     "y_mm": 6.46,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "22",
+     "x_mm": 59.69,
+     "y_mm": 3.92,
+     "net": "",
+     "kind": "no_connect",
+     "domain": null,
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "23",
+     "x_mm": 62.23,
+     "y_mm": 6.46,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    },
+    {
+     "pin": "24",
+     "x_mm": 62.23,
+     "y_mm": 3.92,
+     "net": "GND_CTRL",
+     "kind": "ground",
+     "domain": "CTRL_SELV",
+     "on_card": [],
+     "pad_mm": [
+      1.7,
+      1.7
+     ]
+    }
+   ]
+  }
+ ],
+ "spacing": [
+  {
+   "from": "J_ANALOG",
+   "to": "J_GPIO",
+   "pin1_dx_mm": 0.0,
+   "pin1_dy_mm": 30.48,
+   "center_dx_mm": 0.0,
+   "center_dy_mm": 30.48
+  },
+  {
+   "from": "J_ANALOG",
+   "to": "J_PWM",
+   "pin1_dx_mm": 81.28,
+   "pin1_dy_mm": -5.08,
+   "center_dx_mm": 81.28,
+   "center_dy_mm": -5.08
+  },
+  {
+   "from": "J_ANALOG",
+   "to": "J_POWER_COMMS",
+   "pin1_dx_mm": 81.28,
+   "pin1_dy_mm": 22.86,
+   "center_dx_mm": 81.28,
+   "center_dy_mm": 22.86
+  },
+  {
+   "from": "J_ANALOG",
+   "to": "J3",
+   "pin1_dx_mm": 27.94,
+   "pin1_dy_mm": -2.54,
+   "center_dx_mm": 40.64,
+   "center_dy_mm": -15.24
+  },
+  {
+   "from": "J_GPIO",
+   "to": "J_PWM",
+   "pin1_dx_mm": 81.28,
+   "pin1_dy_mm": -35.56,
+   "center_dx_mm": 81.28,
+   "center_dy_mm": -35.56
+  },
+  {
+   "from": "J_GPIO",
+   "to": "J_POWER_COMMS",
+   "pin1_dx_mm": 81.28,
+   "pin1_dy_mm": -7.62,
+   "center_dx_mm": 81.28,
+   "center_dy_mm": -7.62
+  },
+  {
+   "from": "J_GPIO",
+   "to": "J3",
+   "pin1_dx_mm": 27.94,
+   "pin1_dy_mm": -33.02,
+   "center_dx_mm": 40.64,
+   "center_dy_mm": -45.72
+  },
+  {
+   "from": "J_PWM",
+   "to": "J_POWER_COMMS",
+   "pin1_dx_mm": 0.0,
+   "pin1_dy_mm": 27.94,
+   "center_dx_mm": 0.0,
+   "center_dy_mm": 27.94
+  },
+  {
+   "from": "J_PWM",
+   "to": "J3",
+   "pin1_dx_mm": -53.34,
+   "pin1_dy_mm": 2.54,
+   "center_dx_mm": -40.64,
+   "center_dy_mm": -10.16
+  },
+  {
+   "from": "J_POWER_COMMS",
+   "to": "J3",
+   "pin1_dx_mm": -53.34,
+   "pin1_dy_mm": -25.4,
+   "center_dx_mm": -40.64,
+   "center_dy_mm": -38.1
+  }
+ ],
+ "grid": {
+  "pitch_mm": 2.54,
+  "origin": "J_ANALOG pin 1 [6.35, 9.0]",
+  "pins_off_grid": []
+ },
+ "holes": [
+  {
+   "x_mm": 18.0,
+   "y_mm": 52.0,
+   "drill_mm": 2.75,
+   "insulated": false,
+   "role": "J4 standoff (on the card's top side)",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 76.0,
+   "y_mm": 52.0,
+   "drill_mm": 2.75,
+   "insulated": false,
+   "role": "J4 standoff (on the card's top side)",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 18.0,
+   "y_mm": 29.0,
+   "drill_mm": 2.75,
+   "insulated": false,
+   "role": "J4 standoff (on the card's top side)",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 76.0,
+   "y_mm": 29.0,
+   "drill_mm": 2.75,
+   "insulated": false,
+   "role": "J4 standoff (on the card's top side)",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 4.0,
+   "y_mm": 4.0,
+   "drill_mm": 3.2,
+   "insulated": false,
+   "role": "host standoff",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 96.0,
+   "y_mm": 4.0,
+   "drill_mm": 3.2,
+   "insulated": false,
+   "role": "host standoff",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 4.0,
+   "y_mm": 96.0,
+   "drill_mm": 3.2,
+   "insulated": false,
+   "role": "host standoff",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": "GND_CTRL"
+  },
+  {
+   "x_mm": 96.0,
+   "y_mm": 96.0,
+   "drill_mm": 3.2,
+   "insulated": true,
+   "role": "host standoff",
+   "plated": true,
+   "pad_mm": 5.588,
+   "net": null
+  }
+ ],
+ "underside": [
+  {
+   "ref": "BOOT0",
+   "what": "through-hole leads",
+   "footprint": "HDR-TH_2P-P2.54_PRPC002SAAN-RC",
+   "pin_box_mm": [
+    72.23,
+    14.5,
+    74.77,
+    14.5
+   ]
+  },
+  {
+   "ref": "C33",
+   "what": "through-hole leads",
+   "footprint": "CAP-TH_BD10.0-P5.00-D1.0-FD",
+   "pin_box_mm": [
+    14.96,
+    70.0,
+    20.04,
+    70.0
+   ]
+  },
+  {
+   "ref": "C35",
+   "what": "through-hole leads",
+   "footprint": "CAP-TH_BD12.5-P5.00-D0.6-FD",
+   "pin_box_mm": [
+    52.5,
+    68.5,
+    52.5,
+    73.5
+   ]
+  },
+  {
+   "ref": "F1",
+   "what": "through-hole leads",
+   "footprint": "FUSE-TH_L9.0-W3.0-P5.10-D0.6-S1.10",
+   "pin_box_mm": [
+    5.95,
+    68.45,
+    7.05,
+    73.55
+   ]
+  },
+  {
+   "ref": "H2",
+   "what": "through-hole leads",
+   "footprint": "HDR-TH_2P-P2.54_PRPC002SAAN-RC",
+   "pin_box_mm": [
+    86.5,
+    83.23,
+    86.5,
+    85.77
+   ]
+  },
+  {
+   "ref": "J4",
+   "what": "through-hole leads",
+   "footprint": "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54",
+   "pin_box_mm": [
+    22.87,
+    50.73,
+    71.13,
+    53.27
+   ]
+  },
+  {
+   "ref": "J5",
+   "what": "through-hole leads",
+   "footprint": "IDC-TH_10P-P2.54-V-R2-C5-S2.54",
+   "pin_box_mm": [
+    69.42,
+    4.23,
+    79.58,
+    6.77
+   ]
+  },
+  {
+   "ref": "J_CAN",
+   "what": "through-hole leads",
+   "footprint": "CONN-TH_3P-P5.08_1757255",
+   "pin_box_mm": [
+    91.0,
+    73.92,
+    91.0,
+    84.08
+   ]
+  },
+  {
+   "ref": "SW1",
+   "what": "through-hole leads",
+   "footprint": "KEY-TH_4P-L6.2-W6.2-P4.50-LS6.5",
+   "pin_box_mm": [
+    17.25,
+    9.75,
+    23.75,
+    14.25
+   ]
+  },
+  {
+   "ref": "U6",
+   "what": "through-hole leads",
+   "footprint": "TO-220-5L_L10.2-W4.5-P1.70-BL",
+   "pin_box_mm": [
+    25.1,
+    91.5,
+    31.9,
+    91.5
+   ]
+  }
+ ],
+ "isolated_islands": [
+  {
+   "domain": "CAN_ISO_5KV",
+   "pour_polygons_mm": [
+    [
+     82.85,
+     64.62,
+     99.0,
+     99.0
+    ]
+   ],
+   "clearance_mm": 8.0,
+   "creepage_mm": 8.0,
+   "test_voltage_vrms": 5000,
+   "notes": "Isolated 5V/GND CAN island, top right, right of the U2/U8 5 kVrms barrier: 8 mm or more from the control pour below (south moat y 56.42-64.62) and beside it. It takes the whole corner: the M3 corner hole at (96, 96) has no net and takes a nylon standoff and nylon screw."
+  }
+ ],
+ "power": {
+  "+24V_IN": {
+   "stage": "24V_Input_Protection",
+   "role": "source",
+   "nominal_v": 24.0,
+   "operating_range_v": [
+    21.6,
+    30.0
+   ],
+   "max_current_a": 0.5,
+   "surge_clamp_max_v": 48.4
+  },
+  "3V3_DIG": {
+   "stage": "5V_to_3V3_LDO",
+   "role": "output",
+   "nominal_v": 3.3,
+   "operating_range_v": null,
+   "max_current_a": 0.6,
+   "surge_clamp_max_v": null
+  }
+ },
+ "datasheets": [
+  {
+   "part_number": "STM32G474VET6",
+   "refs": [
+    "U1"
+   ],
+   "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32g474qe.html"
+  }
+ ]
+}

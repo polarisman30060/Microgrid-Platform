@@ -1,5 +1,7 @@
 # STM32 Control Card: EasyEDA Pro Walkthrough
 
+> **Written for the old card (2026-11):** 128-pin MCU, `J1`/`J2`, 4 layers. The general EasyEDA steps still help, but the parts, pins and sizes are out of date. The finished card is described in the [pinout](./STM32_Control_Card_Pinout.md) and [mechanical](./STM32_Control_Card_Mechanical_and_Power.md) documents.
+
 Status: **Learning and preliminary placement only. Not a complete schematic, verified PCB, or authorization to order or energize a board.**
 
 We will build this in stages: schematic first, then a mechanical placement mock-up, then electrical routing after the open design decisions are resolved. EasyEDA Pro's menus can vary by version; the names below follow its [official editor FAQ](https://prodocs.easyeda.com/en/faq/editor/). This guide uses the **Pro** edition, not EasyEDA Standard.
