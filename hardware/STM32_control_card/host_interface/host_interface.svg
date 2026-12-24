@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 844" font-family="sans-serif" font-size="9">
+<rect x="10.0" y="10.0" width="800.0" height="800.0" rx="16.0" fill="#f4f6f2" stroke="#333" stroke-width="1.5"/>
+<rect x="672.8" y="18.0" width="129.20000000000005" height="275.03999999999996" fill="#fde7c8" stroke="none"/>
+<rect x="583.84" y="690.0" width="28.319999999999936" height="8.0" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="125.68" y="246.0" width="48.639999999999986" height="8.0" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="426.0" y="218.0" width="8.0" height="48.0" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="53.6" y="217.60000000000002" width="16.799999999999997" height="48.799999999999955" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="704.0" y="119.84000000000003" width="8.0" height="28.319999999999936" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="188.96" y="379.84" width="394.0799999999999" height="28.32000000000005" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="561.36" y="751.84" width="89.27999999999997" height="28.319999999999993" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="764.0" y="133.36" width="8.0" height="89.27999999999997" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="144.0" y="692.0" width="60.0" height="44.0" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<rect x="206.8" y="74.0" width="62.39999999999998" height="8.0" fill="none" stroke="#b0b0b0" stroke-dasharray="3 2"/>
+<circle cx="154.0" cy="394.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="154.0" cy="394.0" r="11.0" fill="#999"/>
+<circle cx="618.0" cy="394.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="618.0" cy="394.0" r="11.0" fill="#999"/>
+<circle cx="154.0" cy="578.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="154.0" cy="578.0" r="11.0" fill="#999"/>
+<circle cx="618.0" cy="578.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="618.0" cy="578.0" r="11.0" fill="#999"/>
+<circle cx="42.0" cy="778.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="42.0" cy="778.0" r="12.8" fill="#555"/>
+<circle cx="778.0" cy="778.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="778.0" cy="778.0" r="12.8" fill="#555"/>
+<circle cx="42.0" cy="42.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="42.0" cy="42.0" r="12.8" fill="#555"/>
+<circle cx="778.0" cy="42.0" r="22.352" fill="#e0c060" stroke="#806020"/>
+<circle cx="778.0" cy="42.0" r="12.8" fill="#555"/>
+<rect x="50.4" y="544.72" width="41.120000000000005" height="203.68" fill="none" stroke="#2050a0" stroke-width="1.2"/>
+<rect x="54.8" y="732.0" width="12" height="12" fill="#2050a0"/>
+<circle cx="81.12" cy="738.0" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="717.6800000000001" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="717.6800000000001" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="697.36" r="6" fill="#333"/>
+<circle cx="81.12" cy="697.36" r="6" fill="#333"/>
+<circle cx="60.8" cy="677.04" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="677.04" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="656.72" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="656.72" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="636.4" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="636.4" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="616.08" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="616.08" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="595.76" r="6" fill="#333"/>
+<circle cx="81.12" cy="595.76" r="6" fill="#333"/>
+<circle cx="60.8" cy="575.44" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="575.44" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="555.12" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="555.12" r="6" fill="#2050a0"/>
+<text x="93.92" y="646.56" text-anchor="start" fill="#2050a0">J_ANALOG (pin 1 6.35, 9.0)</text>
+<rect x="50.4" y="300.88" width="41.120000000000005" height="203.68000000000006" fill="none" stroke="#2050a0" stroke-width="1.2"/>
+<rect x="54.8" y="488.16" width="12" height="12" fill="#bbb"/>
+<circle cx="81.12" cy="494.16" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="473.84" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="473.84" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="453.52" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="453.52" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="433.2" r="6" fill="#333"/>
+<circle cx="81.12" cy="433.2" r="6" fill="#333"/>
+<circle cx="60.8" cy="412.88" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="412.88" r="6" fill="#bbb"/>
+<circle cx="60.8" cy="392.56" r="6" fill="#2050a0"/>
+<circle cx="81.12" cy="392.56" r="6" fill="#2050a0"/>
+<circle cx="60.8" cy="372.24" r="6" fill="#bbb"/>
+<circle cx="81.12" cy="372.24" r="6" fill="#bbb"/>
+<circle cx="60.8" cy="351.92" r="6" fill="#bbb"/>
+<circle cx="81.12" cy="351.92" r="6" fill="#bbb"/>
+<circle cx="60.8" cy="331.6" r="6" fill="#333"/>
+<circle cx="81.12" cy="331.6" r="6" fill="#333"/>
+<circle cx="60.8" cy="311.28" r="6" fill="#bbb"/>
+<circle cx="81.12" cy="311.28" r="6" fill="#bbb"/>
+<text x="93.92" y="402.72" text-anchor="start" fill="#2050a0">J_GPIO (pin 1 6.35, 39.48)</text>
+<rect x="700.64" y="585.36" width="41.12000000000005" height="203.68" fill="none" stroke="#2050a0" stroke-width="1.2"/>
+<rect x="705.04" y="772.64" width="12" height="12" fill="#2050a0"/>
+<circle cx="731.36" cy="778.64" r="6" fill="#333"/>
+<circle cx="711.04" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="738.0" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="738.0" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="717.6800000000001" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="717.6800000000001" r="6" fill="#333"/>
+<circle cx="711.04" cy="697.36" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="697.36" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="677.04" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="677.04" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="656.72" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="656.72" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="636.4" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="636.4" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="616.08" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="616.08" r="6" fill="#333"/>
+<circle cx="711.04" cy="595.76" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="595.76" r="6" fill="#333"/>
+<text x="698.24" y="687.2" text-anchor="end" fill="#2050a0">J_PWM (pin 1 87.63, 3.92)</text>
+<rect x="700.64" y="361.84000000000003" width="41.12000000000005" height="203.68" fill="none" stroke="#2050a0" stroke-width="1.2"/>
+<rect x="705.04" y="549.12" width="12" height="12" fill="#2050a0"/>
+<circle cx="731.36" cy="555.12" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="534.8" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="534.8" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="514.48" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="514.48" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="494.16" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="494.16" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="473.84" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="473.84" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="453.52" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="453.52" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="433.2" r="6" fill="#2050a0"/>
+<circle cx="731.36" cy="433.2" r="6" fill="#2050a0"/>
+<circle cx="711.04" cy="412.88" r="6" fill="#333"/>
+<circle cx="731.36" cy="412.88" r="6" fill="#c03030"/>
+<circle cx="711.04" cy="392.56" r="6" fill="#333"/>
+<circle cx="731.36" cy="392.56" r="6" fill="#333"/>
+<circle cx="711.04" cy="372.24" r="6" fill="#c03030"/>
+<circle cx="731.36" cy="372.24" r="6" fill="#c03030"/>
+<text x="698.24" y="463.68" text-anchor="end" fill="#2050a0">J_POWER_COMMS (pin 1 87.63, 31.86)</text>
+<rect x="273.92" y="747.9200000000001" width="244.32" height="41.120000000000005" fill="none" stroke="#2050a0" stroke-width="1.2"/>
+<rect x="278.32" y="752.32" width="12" height="12" fill="#bbb"/>
+<circle cx="284.32" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="304.64" cy="758.32" r="6" fill="#bbb"/>
+<circle cx="304.64" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="324.96" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="324.96" cy="778.64" r="6" fill="#333"/>
+<circle cx="345.28" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="345.28" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="365.6" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="365.6" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="385.92" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="385.92" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="406.24" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="406.24" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="426.56" cy="758.32" r="6" fill="#2050a0"/>
+<circle cx="426.56" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="446.88" cy="758.32" r="6" fill="#bbb"/>
+<circle cx="446.88" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="467.2" cy="758.32" r="6" fill="#333"/>
+<circle cx="467.2" cy="778.64" r="6" fill="#333"/>
+<circle cx="487.52" cy="758.32" r="6" fill="#bbb"/>
+<circle cx="487.52" cy="778.64" r="6" fill="#bbb"/>
+<circle cx="507.84" cy="758.32" r="6" fill="#333"/>
+<circle cx="507.84" cy="778.64" r="6" fill="#333"/>
+<text x="520.64" y="768.48" text-anchor="start" fill="#2050a0">J3 (pin 1 34.29, 6.46)</text>
+<text x="10.0" y="834.0">Top view, y up. Square = pin 1. Red power, black ground, blue signal. Gold = plated holes. Orange = isolated island. Dashed = leads under the card.</text>
+</svg>

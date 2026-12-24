@@ -6,7 +6,7 @@ Status: Working CAN ID registry and provisional timing schedule approved for imp
 ## 1. Physical & Data-Link Layer
 
 * **Protocol Standard:** Classical CAN 2.0B (`11-bit` standard identifiers used for all real-time control, telemetry, discovery, and fault traffic; `29-bit` extended frames reserved strictly for future offline firmware OTA/diagnostics).
-* **Controller Compatibility:** All STM32G474QE `FDCAN` peripherals must operate in **Classic CAN mode** (`FDCAN_FRAME_CLASSIC`) to match the Coordinator's Waveshare ESP32-S3 `TWAI` hardware (`GPIO 19` RX, `GPIO 20` TX, enabled via `CH422G EXIO5 = HIGH`).
+* **Controller Compatibility:** All STM32G474VE `FDCAN` peripherals must operate in **Classic CAN mode** (`FDCAN_FRAME_CLASSIC`) to match the Coordinator's Waveshare ESP32-S3 `TWAI` hardware (`GPIO 19` RX, `GPIO 20` TX, enabled via `CH422G EXIO5 = HIGH`).
 * **Nominal Bitrate:** `500 kbps` (galvanically isolated CAN transceivers required on all nodes; `120 Ohm` termination at both physical bus ends).
 * **Byte Order:** Little-Endian (Intel format) for all multi-byte integers.
 * **Maximum Payload:** `8 bytes` per frame.

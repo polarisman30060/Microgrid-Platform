@@ -1,15 +1,15 @@
 # STM32 Control Card Power, Isolation, Connectors, and Mechanical Design
 
-Status: Draft hardware baseline (v0.2, 2026-11-22). Both P1 power-input surge and isolated CAN supply component holds are resolved in the BOM (`LM2576HVT-5.0/NOPB` + `SMBJ30A` + `SRR1280-331K` and `ADuM6020-5BRIZ`). Final schematic capture (EasyEDA Pro), ERC/DRC, isolation creepage/clearance layout verification, and bench thermal/transient testing remain required before PCB fabrication.
+Status: Rev 2.0 (2026-12-24), matches the 100-pin, four-header, 6-layer board in EasyEDA. Physical fit checks, isolation review and bench thermal/transient testing are still required before ordering in quantity.
 
 ## 1. Power Tree and Input Protection
 
-The host power board supplies regulated, isolated **24.0 VDC** (`AUX_LOGIC_24V` / `GND_CTRL`) across `J1` pins 1–4. The control card regulates `5.0 V` and `3.3 V` locally and creates a galvanically isolated, regulated `5.0 V` domain for the CAN bus transceiver.
+The host power board supplies regulated, isolated **24.0 VDC** (`AUX_LOGIC_24V` / `GND_CTRL`) on `J_POWER_COMMS` (`+24V_IN` pins 19–20, `GND_CTRL` pins 15, 17, 18). The control card regulates `5.0 V` and `3.3 V` locally and creates a galvanically isolated, regulated `5.0 V` domain for the CAN bus transceiver.
 
 **Design Target (Resolved 2026-11-22):** At the card input, nominal voltage is `24.0 VDC` (`21.6–28.0 V` normal diode-OR'd operating window, `30.0 V` upper steady ceiling, positive surge clamped `≤ 48.4 V` by `SMBJ30A`). Pairing **`SMBJ30A`** (`V_RWM = 30.0 V`, `V_C max = 48.4 V`) with the **`60 V`-rated `LM2576HVT-5.0/NOPB`** (`63 V` abs max), `60 V` `B360A-13-F` diodes, and `63 V` `EEU-FC1J101` input capacitor establishes a **`≥ 11.6 V` guaranteed voltage margin** across worst-case TVS clamping.
 
 ```text
-J1 (+24V_IN / AUX_LOGIC_24V)
+J_POWER_COMMS 19, 20 (+24V_IN / AUX_LOGIC_24V)
   |
   +--> [MF-R050] 0.5 A PTC Fuse (60 V)
   |
@@ -46,7 +46,7 @@ Design the `5V_CTRL` buck for **1 A continuous** across `21.6–30.0 V` input an
 | Reserve for uncertainty and future card loads | 350 mA |
 | **Total buck design load** | **1 A** |
 
-Within the 400 mA 3.3 V allowance, reserve up to **100 mA for host circuitry** on `3V3_REF`; the other 300 mA is for the control card and display. At 400 mA, the LDO dissipates `(5.0 - 3.3) × 0.4 = 0.68 W` at nominal voltages; provide generous SOT-223 copper pour on `L1`/`L3` for heatsinking.
+Within the 400 mA 3.3 V allowance, reserve up to **100 mA for host circuitry** on `3V3_DIG` (`J_POWER_COMMS` pin 16); the other 300 mA is for the control card and display. At 400 mA, the LDO dissipates `(5.0 - 3.3) × 0.4 = 0.68 W` at nominal voltages; provide generous SOT-223 copper pour on `L1`/`L3` for heatsinking.
 
 **Buck Inductor Verification (`Bourns SRR1280-331K`):** Per TI's `LM2576HV` `5 V` selection chart (`H330` region for `1 A` and `40–48 V` max input), `330 µH` at `52 kHz` yields `ΔI_pp ≈ 0.255 A` and `I_pk ≈ 1.13 A` at `1 A` continuous load. Stocked DigiKey **`Bourns SRR1280-331K`** (`330 µH ±10%`, shielded `12.5×12.5×8 mm` SMD) is rated **`1.1 A` continuous / `1.4 A` saturation** (`24%` headroom above `1.13 A` peak). Verify temperature rise and startup/short-circuit behavior on the prototype bench.
 
@@ -59,7 +59,7 @@ Within the 400 mA 3.3 V allowance, reserve up to **100 mA for host circuitry** o
   - Rated **`5.0 kVrms` for 1 minute (UL 1577)** with **`8.3 mm` minimum creepage and clearance** matching `ISO1042DWVR`.
   - **Fully regulated `5.0 V ±5%` (`4.75–5.25 V`) down to `0 mA` no-load**, completely resolving the `MEJ1S0505SC` light-load overvoltage failure mode at `ISO1042`'s `2.8–4.1 mA` recessive idle current.
   - Rated **`500 mW` (`100 mA @ 5.0 V`)** output, providing ample margin over `ISO1042`'s `73.4 mA` max dominant current.
-  - Bypass both `VDDP` and `VISO` immediately at the pins with **`10 µF` (`CC0805KKX7R7BB106`) + `100 nF` (`CC0805KRX7R9BB104`)** ceramic capacitors per the ADI datasheet, and stitch a clean `≥ 8.0 mm` copper moat across all 4 layers.
+  - Bypass both `VDDP` and `VISO` immediately at the pins with **`10 µF` (`CC0805KKX7R7BB106`) + `100 nF` (`CC0805KRX7R9BB104`)** ceramic capacitors per the ADI datasheet, and stitch a clean `≥ 8.0 mm` copper moat across all 6 layers.
   - *(Note: TI `UCC33421DHAR` and `UCC12050DVER` were checked on 2026-11-22 and found non-stock / out-of-stock on DigiKey; `ADuM5020-5BRWZ` is a stocked `3 kVrms` lower-cost fallback if `5 kVrms` is not required.)*
 - **CAN Protection & Split Termination:**
   - **ESD / Surge:** `onsemi NUP2105LT1G` (`SOT-23`) placed directly at the CAN connector between `CANH`/`CANL` and `GND_CAN_ISO`.
@@ -76,20 +76,13 @@ Within the 400 mA 3.3 V allowance, reserve up to **100 mA for host circuitry** o
   - **HSE:** `24.000 MHz` `5.0 × 3.2 mm` 4-SMD crystal (`ECS-240-8-30B-CKM`, `8 pF` load, `30 Ω` ESR; `gm_crit ≈ 0.33 mA/V` vs `1.5 mA/V` max in DS12288 Table 41) with two `10 pF` `0805` NP0 load capacitors (`CC0805JRNPO9BN100`) placed immediately next to `PF0`/`PF1`.
   - **LSE:** `32.768 kHz` wide-lead `4-SOJ` crystal (`ECS-.327-6-17X-TR`, `6 pF` load, `50 kΩ` ESR; `gm_crit ≈ 0.54 µA/V`) with two `6.8 pF` `0805` NP0 load capacitors (`CC0805CRNPO9BN6R8`) on `PC14`/`PC15`.
 - **Decoupling (Per DS12288 Rev 6 Figure 16):**
-  - `8× 100 nF` (`CC0805KRX7R9BB104`, `0805` X7R) — one directly adjacent to each `VDD`/`VSS` pin pair (plus LCD, CAN, keypad debounce, and NRST)
+  - `8× 100 nF` (5 `VDD` pins, `VBAT` and spares) (`CC0805KRX7R9BB104`, `0805` X7R) — at least one near each `VDD`/`VSS` pin pair (plus LCD, CAN, keypad debounce, and NRST)
   - `1× 4.7 µF` (`CC0805KKX7R7BB475`, `0805` X7R) bulk cap near `VDD`
   - `1× 10 nF` (`CC0805KRX7R9BB103`) + `1× 1 µF` (`CC0805KKX7R9BB105`) on `VDDA`/`VSSA`
-  - `1× 100 nF` + `1× 1 µF` on `VREF+` (pins 43–44) to `VSSA`
+  - `1× 100 nF` (`C38`) on `VREF+` (pin 36); it shares `3V3_ANA` and its `1 µF` with `VDDA` (pin 37)
   - `1× 100 nF` on `VBAT` (pin 6)
-- **Debug (`J5` SWD Header):**
-  - **1×6 `2.54 mm` header (`PRPC006SAAN-RC`)**, proposed pinout below; check the actual debugger and cable pinout before connecting:
-    1. `VDD_TARGET` (`3V3_DIG` sense — do NOT power the board from pin 1 without a Schottky isolator)
-    2. `SWCLK` (`PA14`)
-    3. `GND` (`GND_CTRL`)
-    4. `SWDIO` (`PA13`)
-    5. `NRST` (`PG10-NRST`)
-    6. `SWO` (`PB3`, `JTDO-TRACESWO` AF0 — optional `100 Ω` series damping)
-- **Passives Package Standard:** Use **`0805` (2012 metric)** resistors, capacitors, and LEDs everywhere possible (minimum `0603` only where pin density around LQFP128 requires it) so the entire card can be comfortably hand-soldered with standard tweezers and a chisel/bevel iron tip.
+- **Debug (`J5` SWD header):** 2×5 keyed `2.54 mm` box header (`SBH11-PBPC-D05-ST-BK`) in Arm Cortex 10-pin order: 1 `3V3_DIG` (reference only), 2 `SWDIO`, 3 `GND`, 4 `SWCLK`, 5 `GND`, 6 `SWO`, 7–8 NC, 9 `GND`, 10 `NRST`.
+- **Passives Package Standard:** Use **`0805` (2012 metric)** resistors, capacitors, and LEDs everywhere possible (minimum `0603` only where pin density around the MCU requires it) so the entire card can be comfortably hand-soldered with standard tweezers and a chisel/bevel iron tip.
 
 ---
 
@@ -97,29 +90,32 @@ Within the 400 mA 3.3 V allowance, reserve up to **100 mA for host circuitry** o
 
 Because the card will be largely hand-soldered and plugged onto multiple host power boards, all board-to-board connections use **standard `2.54 mm` (`0.100"`) pitch headers**:
 
-- **Host Connectors (`J1` and `J2`):**
-  - Control Card uses **two `2×20` (`40-pin`) keyed shrouded male box headers** (**Sullins `SBH11-PBPC-D20-ST-BK`**) mounted on the **bottom side** facing down into the host board.
-  - Host Power Boards use matching **two `2×20` (`40-pin`) keyed female board-to-board sockets** (**Sullins `SFH11-PBPC-D20-ST-BK`**).
-  - **Polarization / Anti-Reversal:** The shrouded box wall and center polarization slot on `SBH11`/`SFH11` mechanically prevent off-by-one row/column shifts and reversed insertion. Placing `J1` (Analog/Power) and `J2` (Fast PWM/Fault/Sync) on opposite parallel edges of the card keeps switching `dV/dt` away from ADC lines and gives mechanical stability.
-- **Expansion Header (`J3`):**
-  - **One `2×12` (`24-pin`) `2.54 mm` header** (`PRPC012DAAN-RC`) exposing the 19 remaining unallocated MCU pins + 5 `GND_CTRL` pins (populate top-side or bottom-side as needed per host).
+- **Host headers:** four `2×10` `2.54 mm` male headers on the **bottom side**, facing the host board. They are not keyed. The left and right columns sit at different heights and the four M3 corner holes fix the card's orientation; check it before applying power.
+
+  | Header | Pin 1 position (mm, from the bottom-left corner, seen from the top) | Side |
+  | --- | --- | --- |
+  | `J_ANALOG` | 6.35, 9.00 | Left |
+  | `J_GPIO` | 6.35, 39.48 | Left |
+  | `J_PWM` | 87.63, 3.92 | Right |
+  | `J_POWER_COMMS` | 87.63, 31.86 | Right |
+
+- **`J3` spares:** one `2×12` `2.54 mm` header (`PRPC012DAAN-RC`) on the bottom side, pin 1 at (34.29, 6.46) mm, with 6 spare GPIOs and grounds.
+- Exact pin positions for a host board: [`host_interface/HOST_INTERFACE.md`](./host_interface/HOST_INTERFACE.md).
 - **Waveshare 1.3-inch LCD HAT Mounting (`J4`):**
   - Mounted on the **top side** of the control card via one **`2×20` (`40-pin`) `2.54 mm` unshrouded male pin header** (**Sullins `PRPC020DAAN-RC`**) plugging directly into the HAT's underside 40-pin Raspberry Pi socket.
   - **Mechanical Support:** Include **4× M2.5 mounting holes** aligned to the Waveshare HAT (`65.0 × 30.2 mm` outline; verify exact hole pitch — nominally `58.0 × 23.0 mm` RPi Zero pattern — with physical calipers on the HAT before Gerber release). Secure the HAT with **4× `11 mm` M2.5 hex standoffs** (**Würth `970110151`**) and **8× `M2.5 × 6 mm` pan-head nylon screws** (**Essentra `50M025045P006`**) so button/joystick presses never flex the solder joints.
-- **PCB Stackup & Target Dimensions:**
-  - **4-Layer FR-4** (`1.6 mm`, `1 oz` copper):
-    - `L1 (Top)`: Signal + `3V3_DIG` / `24V` local pours + LCD HAT & MCU
-    - `L2 (Inner 1)`: Solid `GND_CTRL` reference plane (with ≥8 mm keep-out moat under CAN isolation barrier)
-    - `L3 (Inner 2)`: Power plane (`3V3_DIG`, `3V3_ANA`, `5V_CTRL`) + `GND_CTRL`
-    - `L4 (Bottom)`: Signal + Host headers `J1`/`J2`
-  - **Suggested Card Outline:** ~`95 mm × 70 mm` (wide enough for the `65 × 30.2 mm` LCD HAT in the center, `J1`/`J2` along left/right edges, `CAN` terminal + isolation moat on top/end edge away from `J1`/`J2`, and `SWD` + `Reset` accessible even with the HAT mounted).
+- **Decoupling distances:** the nearest `100 nF` or bulk capacitor is 4–7 mm from each `VDD` pin, 9.7 mm from `VBAT` and 8.4 mm from `VREF+` (`C38`; `C12`, `1 µF`, is 4.2 mm away). The spacing leaves room for hand soldering. Check supply noise during bring-up.
+- **PCB stackup and outline (as built in EasyEDA):**
+  - **6-layer FR-4**, `100 × 100 mm`: signal, solid `GND_CTRL`, signal, signal, solid `GND_CTRL`, signal. No copper crosses the CAN isolation gap on any layer, and a 1.5 mm milled slot runs through it under both isolators. The closest copper across the barrier is `7.1 mm`, between the `ADuM6020` pads; check that against the insulation standard you need.
+  - HAT holes (`2.75 mm`, M2.5): (18, 52), (76, 52), (18, 29), (76, 29) mm.
+  - Corner holes (`3.2 mm`, M3): 4 mm in from each corner. The one at (96, 96) is on the isolated CAN side: use insulating hardware there.
 
 ---
 
 ## 5. Hand-Soldering Assembly Order Recommendation
 
-1. Solder `STM32G474QET6` (`LQFP128`, `0.4 mm` pitch) first using tack-and-drag with plenty of no-clean gel flux and solder wick. Inspect all 128 pins under magnification for bridges before installing tall parts.
+1. Solder `STM32G474VET6` (`LQFP100`, `0.5 mm` pitch) first using tack-and-drag with plenty of no-clean gel flux and solder wick. Inspect all 100 pins under magnification for bridges before installing tall parts.
 2. Solder SMD power, CAN, and clock ICs (`TLV76133DCYR`, `ISO1042DWVR`, `ADuM6020-5BRIZ`, `B360A-13-F`, `SMBJ30A`, `NUP2105LT1G`, `SRR1280-331K`, `ECS-240-8-30B-CKM`, `ECS-.327-6-17X-TR`, `BLM21AG601SN1D`) and `0805` passives/LEDs.
 3. Solder through-hole power & interface parts (`MF-R050`, `LM2576HVT-5.0/NOPB`, `EEU-FC1J101`, `EEU-FC1E102`, `1729131` CAN terminal, `B3F-1000` reset button, `J5` SWD header, `J_TERM` / `BOOT0` jumpers).
-4. **Power-On Smoke Test (Before mounting LCD HAT or plugging onto Host):** Apply bench `24 VDC` (current-limited to `100 mA`) to `J1` pins 1/3, verify `+5V_CTRL = 5.0 V`, `+3V3_DIG = 3.3 V`, `+5V_CAN_ISO = 5.0 V`, and flash a blink/CAN test over `SWD`.
-5. Solder bottom-side host headers `J1`/`J2` (using a mating host socket or jig to keep pins perpendicular) and top-side `J4` LCD header, then bolt the Waveshare HAT onto the M2.5 standoffs.
+4. **Power-On Smoke Test (Before mounting LCD HAT or plugging onto Host):** Apply bench `24 VDC` (current-limited to `100 mA`) to `J_POWER_COMMS` pin 19 (+) and pin 17 (−), verify `+5V_CTRL = 5.0 V`, `+3V3_DIG = 3.3 V`, `+5V_CAN_ISO = 5.0 V`, and flash a blink/CAN test over `SWD`.
+5. Solder bottom-side host headers (using a mating host socket or jig to keep pins perpendicular) and top-side `J4` LCD header, then bolt the Waveshare HAT onto the M2.5 standoffs.

@@ -6,7 +6,7 @@ Status: Rev 0.1 Mechanical & Thermal Baseline (2026-11-22) — Companion to [`Bo
 
 ## 1. Physical Envelope & 4-Zone Top-Down Layout (`~360 mm × 320 mm`)
 
-All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded aluminum heatsink** (`250 mm × 300 mm` baseplate), flanked by the Magnetics/`C_r` deck and the elevated 2-layer `< 1 A` signal PCB carrying the plugged-in `STM32G474QET6` control card.
+All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded aluminum heatsink** (`250 mm × 300 mm` baseplate), flanked by the Magnetics/`C_r` deck and the elevated 2-layer `< 1 A` signal PCB carrying the plugged-in `STM32G474VET6` control card.
 
 ```text
   <============================== ~360 mm (Width) ==============================>
@@ -30,7 +30,7 @@ All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded al
   |                               |  [Cr2: 4x1.5uF]   |       60mF/Rail Bank    |  |
   +-------------------------------+-------------------+-------------------------+  |
   |  ZONE 4: 2-LAYER 1oz SIGNAL & GATE-DRIVE PCB (Mounted on 20mm Standoffs)    |  |
-  |  [J1/J2 -> STM32 Control Card + Waveshare 1.3" LCD] | [4x UCC21520 + Bias]  |  |
+  |  [4x 2x10 -> STM32 Control Card + Waveshare 1.3" LCD] | [4x UCC21520 + Bias]  |  |
   |  [3x AMC1311] | [Fault Latch] | [Q_ISOL / Disch Drivers] | [AUX 24V In]     |  v
   +-----------------------------------------------------------------------------+
 ```
@@ -60,7 +60,7 @@ All `12×` SOT-227 power modules mount flat onto **one wide grounded extruded al
   $$R_{\text{th,hs}} \le \frac{25\,^\circ\text{C}}{187\text{ W}} = \mathbf{0.134\,^\circ\text{C/W}}$$
   - Select an extruded or bonded-fin aluminum heatsink **`~250 mm wide × 300 mm long × 40–50 mm fin height`** (typical forced-air `R_th ≈ 0.08–0.11 °C/W` at `3–4 m/s` air velocity), mounted with a simple sheet-metal shroud so all fan airflow passes strictly through the fins and over the `U93` magnetics deck.
 - **Fan Sizing (`2× 120 mm` `24 VDC` PWM, e.g., `Delta AFB1224VH` / `Sunon MEC0382V1`):**
-  - Combined `~120–160 CFM` (`2× 60–80 CFM`) driven by `FAN_PWM` (`TIM4_CH1`, `J1:30`) with tachometer monitored on `FAN_TACH` (`J1:31`).
+  - Combined `~120–160 CFM` (`2× 60–80 CFM`) driven by `FAN_PWM` (`TIM4_CH1`, `J_POWER_COMMS:1`) with tachometer monitored on `FAN_TACH` (`J_POWER_COMMS:2`).
   - Bulk air temperature rise across `300 W` at `120 CFM`: $\Delta T_{\text{air}} = \frac{1.76 \times 300}{120} = \mathbf{4.4\,^\circ\text{C}}$ (only `8.8 °C` even if one fan fails!).
 
 ---

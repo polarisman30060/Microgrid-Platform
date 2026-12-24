@@ -34,13 +34,13 @@ Directions are relative to the control card. A logical measurement is not necess
 
 CAN, display/keypad, SWD, and card power are common functions, not additional inverter host I/O. Synchronization and power-stage signals must be assessed alongside them when allocating pins.
 
-The identified analog measurements total **6–7** for the `120 V` variant and **8–9** for the `240 V` variant (well within the 16 ADC channels on `J1`).
+The identified analog measurements total **6–7** for the `120 V` variant and **8–9** for the `240 V` variant (well within the 16 ADC channels on `J_ANALOG`).
 
 ## Preliminary Resource Comparison
 
-The STM32G474QET6 datasheet Table 12 shows the candidate HRTIM pairs `PA8/PA9` (`A`) and `PA10/PA11` (`B`) for the half-bridge leg commands (with `PB12/PB13` (`C`) spare). One pair serves the `120 V` single-leg half-bridge variant and two pairs serve the `240 V` two-leg split-phase variant. These pins do not overlap CAN, SPI display, SWD, or the common fault input.
+The STM32G474VET6 datasheet Table 12 shows the candidate HRTIM pairs `PA8/PA9` (`A`) and `PA10/PA11` (`B`) for the half-bridge leg commands (with `PB12/PB13` (`C`) spare). One pair serves the `120 V` single-leg half-bridge variant and two pairs serve the `240 V` two-leg split-phase variant. These pins do not overlap CAN, SPI display, SWD, or the common fault input.
 
-The datasheet also lists `HRTIM1_SCIN` on `PB2` (LQFP128 pin 41) and `PB6` (pin 121), and `HRTIM1_SCOUT` on `PB1` (pin 40) and `PB3` (pin 118). `PB2` is ADC-capable, and `PB3` is `JTDO-TRACESWO` (`SWO`); the draft [control-card master pinout](./STM32_Control_Card_Pinout.md) assigns `PB1` (`AF13`) to `HRTIM1_SCOUT` and `PB6` (`AF12`) to `HRTIM1_SCIN` so `PB3` remains dedicated to `SWO` on the debug header.
+The datasheet also lists `HRTIM1_SCIN` on `PB2` (LQFP100 pin 34) and `PB6` (pin 93), and `HRTIM1_SCOUT` on `PB1` (pin 33) and `PB3` (pin 90). `PB2` is ADC-capable, and `PB3` is `JTDO-TRACESWO` (`SWO`); the draft [control-card master pinout](./STM32_Control_Card_Pinout.md) assigns `PB1` (`AF13`) to `HRTIM1_SCOUT` and `PB6` (`AF12`) to `HRTIM1_SCIN` so `PB3` remains dedicated to `SWO` on the debug header.
 
 The [STM32G4 reference manual](../../docs/datasheet/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), RM0440 Rev 9, section 28.3.19, pages 970-972, describes an HRTIM-generated sync output and an external rising-edge sync input that can start or reset enabled HRTIM counters. The SCOUT pulse is 16 HRTIM clock cycles, not an automatically generated 10 microseconds as in the existing inverter baseline. Its available event sources and pulse width, the 60 Hz waveform reference, and the receiving circuitry must be evaluated together; a different timer or pulse conditioning may be needed. Timer synchronization alone does not establish zero-cross alignment of the AC waveform.
 

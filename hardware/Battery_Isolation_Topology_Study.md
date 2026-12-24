@@ -34,7 +34,7 @@ Total voltage conversion ratio range across both ports:
 | **Fit for `1.62:1` Voltage Span** | **Excellent** — fixed `f_sw` (`60–80 kHz`), EPS/DPS modulation preserves ZVS across wide voltage ratio | **Poor** — `1.62:1` span demands wide `f_sw` swing (`> 2:1`), high circulating current at extremes, complex bidir. SR | Moderate — primary voltage spikes on current-fed turn-off require active clamp or lossy snubbers | Excellent |
 | **Magnetics Complexity** | **Simple** — 1 HF transformer (`1:2`) + 1 small AC transfer inductor `L_k` (no giant DC-biased toroid!) | Complex — symmetric `L_r1`, `C_r1`, `L_r2`, `C_r2`, tight tolerance sensitivity | 1 HF transformer + 1 large DC input inductor (`65 A` DC bias) | 1 large DC-biased Kool Mµ toroid (`37 µH / 69 A`) |
 | **Power Semiconductors** | 8 MOSFETs (`4× 100 V` + `4× 150 V`) + 4 dual drivers | 8 MOSFETs + 4 dual drivers + dual high-current film cap banks | 4–6 MOSFETs + active clamp FET/cap | 4 MOSFETs (`150 V`) + 2 dual drivers |
-| **STM32 Control Card Fit** | **8 `HRTIM1` outputs** (`CHA1/2..CHD1/2` — **already on `J2:1..12`!**) | 8 `HRTIM1` outputs (tight real-time SR sensing needed) | 4–6 `HRTIM1` outputs | 4 `HRTIM1` outputs |
+| **STM32 Control Card Fit** | **8 `HRTIM1` outputs** (`CHA1/2..CHD1/2` — **already on `J_PWM:13, 14, 15, 16, 3, 4, 5, 6`!**) | 8 `HRTIM1` outputs (tight real-time SR sensing needed) | 4–6 `HRTIM1` outputs | 4 `HRTIM1` outputs |
 | **Short-Circuit & Soft-Start** | **Native** — series `L_k` + HF xfmr block DC; ramp `φ` from `0°` | Good (frequency foldback), harder startup in reverse | Needs startup pre-charge / clamp control | Body-diode fault path exists |
 | **Estimated Efficiency (`2.5 kW`)** | **`95.5–97.0%`** | `96.5–97.5%` (only near `48 V` nom; drops at `40 V`/`58 V`) | `93–95%` | `96–97%` |
 
@@ -47,7 +47,7 @@ Total voltage conversion ratio range across both ports:
 ### Why DAB Wins Decisively for This Microgrid
 1. **Natural `1:2` Ratio Match:** Nominal `48 V ↔ 96 V` sits right at unity voltage conversion ratio (`M = n·V_bus / V_bat = 1.0`), minimizing reactive circulating current and achieving ZVS across the majority of the `40–58.4 V` LiFePO4 / Lead-Acid operating band.
 2. **Instantaneous Charge ↔ Discharge Reversal:** In `DEGRADED_AUTONOMOUS` droop mode, a Battery Node must smoothly swing from absorbing Solar excess (`CHARGING`) to supporting a step load (`DISCHARGING`) in milliseconds. In a DAB, transferred power is simply `P = (n · V_bat · V_bus / (2 · f_sw · L_k)) · d(1 − |d|)`, where `d = φ / π` smoothly crosses zero from `-d` to `+d` with zero hardware relay or mode-switch discontinuity.
-3. **Zero STM32 Control Card Changes:** Uses `HRTIM1` `CHA1/2`, `CHB1/2` (48 V pack full-bridge) and `CHC1/2`, `CHD1/2` (96 V bus full-bridge) — the exact same 8 `J2:1..12` PWM pins used by the Boost FB-LLC module!
+3. **Zero STM32 Control Card Changes:** Uses `HRTIM1` `CHA1/2`, `CHB1/2` (48 V pack full-bridge) and `CHC1/2`, `CHD1/2` (96 V bus full-bridge) — the exact same 8 `J_PWM:13, 14, 15, 16, 3, 4, 5, 6` PWM pins used by the Boost FB-LLC module!
 4. **Inherent Isolation & Fault Blocking:** Completely isolates the `48 V` battery pack and DALY BMS from grounded `LV_BUS-` (`PE`), eliminates the `B-` bypass hazard, and provides natural DC short-circuit blocking when gates disable.
 
 ---
@@ -65,8 +65,8 @@ Total voltage conversion ratio range across both ports:
 | **Isolated Gate Drivers (`4×` dual)** | `4× TI UCC21520` (`5.7 kVrms`, `4 A / 6 A`) | 2 on pack side (`CHA1/2`, `CHB1/2`), 2 on 96 V bus side (`CHC1/2`, `CHD1/2`), shared `GATE_EN` |
 | **Modulation Strategy** | Single-Phase-Shift (`SPS`) at medium/high load; Extended/Dual Phase-Shift (`EPS`/`DPS`) at light load & extreme `V_bat` (`40 V` / `58.4 V`) | Eliminates light-load hard switching and minimizes reactive circulating current |
 | **DC Blocking Capacitor (Optional)** | High-current `10–20 µF` film cap in series with transformer primary | Guarantees zero flux walking / transformer saturation from tiny gate-drive timing asymmetry |
-| **Current & Voltage Sensing** | `I_tank` (high-bandwidth Hall/CT on `L_k` for peak OC & flux-balance), `I_bat`, `I_96`, `V_bat` (`AMC1311`), `V_96` (`AMC1311`), `T_hs` | **6–7 ADC channels** (`J1:9..15`), all galvanically isolated from `GND_CTRL` |
-| **Hardware Faults** | `HRTIM1_FLT1` (`J2:19`): `I_tank` OC, `I_bat`/`I_96` OC, bridge OV/driver fault; `HRTIM1_FLT3` (`J2:20`): magnetics snap-disc / E-Stop | Asynchronous `< 1 µs` gate shutdown of all 8 MOSFETs |
+| **Current & Voltage Sensing** | `I_tank` (high-bandwidth Hall/CT on `L_k` for peak OC & flux-balance), `I_bat`, `I_96`, `V_bat` (`AMC1311`), `V_96` (`AMC1311`), `T_hs` | **6–7 ADC channels** (`J_ANALOG:14, 13, 12, 11, 10, 9, 8`), all galvanically isolated from `GND_CTRL` |
+| **Hardware Faults** | `HRTIM1_FLT1` (`J_PWM:17`): `I_tank` OC, `I_bat`/`I_96` OC, bridge OV/driver fault; `HRTIM1_FLT3` (`J_GPIO:2`): magnetics snap-disc / E-Stop | Asynchronous `< 1 µs` gate shutdown of all 8 MOSFETs |
 | **Pack-Side & Bus-Side Disconnects** | DALY BMS + Class-T pack fuse on `48 V` side; standardized `Q_PRE` + `Q_ISOL` (`24 VDC`) + DC fuse on `96 V` side | Full dual-sided isolation and pre-charge (`ΔV ≤ 1.5 V`) |
 
 ---

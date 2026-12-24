@@ -71,7 +71,7 @@ Because high-power modules are never hot-swapped, cold system energization execu
 - **Black-Start Wake:** Operator activates Battery 0 (or any healthy Battery Node). Its internal isolated `48 V → 24.0 VDC` supply energizes `AUX_LOGIC_24V` via Ideal-Diode OR (all other healthy Battery Nodes join seamlessly in parallel).
 
 #### Stage 1 — `STARTUP` (Control Brains Boot; High Power Still Locked Out)
-- `AUX_LOGIC_24V` boots the ESP32-S3 Coordinator, all `STM32G474QET6` Control Cards (via `1–3 A` per-tap fuses/eFuses), isolated CAN transceivers (`ISO1042DWV`), and Waveshare LCDs. **`AUX_COIL_24V` remains `0 V`**.
+- `AUX_LOGIC_24V` boots the ESP32-S3 Coordinator, all `STM32G474VET6` Control Cards (via `1–3 A` per-tap fuses/eFuses), isolated CAN transceivers (`ISO1042DWV`), and Waveshare LCDs. **`AUX_COIL_24V` remains `0 V`**.
 - **Pre-Re-Arm `ESTOP_OK` (`HRTIM1_FLT3`) Rule:** While a module is in `STARTUP` or `READY` prior to operator Safety Re-Arm, `ESTOP_OK = LOW` (`AUX_COIL_24V = 0 V`) is treated as **"Safety Interlock Disarmed (Waiting for Re-Arm)"**—it inhibits contactor/PWM commands without latching a permanent `LOCKOUT` on boot.
 - **Local Self-Tests:** Every STM32 sets `PWR_CR3.UCPD1_DBDIS = 1`, verifies `HRTIM1` outputs OFF (`10 kΩ` pull-downs) and `GATE_EN = LOW`, confirms all contactor mirror feedbacks (`CONT_FB1..3`) read `OPEN` (welded-contact pre-flight check), confirms buses read `< 5 V`, verifies DALY BMS / sensor health, brings up `500 kbps` Classic CAN, and transitions to `READY` (`0x02`).
 - Coordinator sets `CH422G EXIO5 = HIGH`, starts TWAI CAN, loads commissioned topology (`Required`/`Optional`/`Ignored`), broadcasts `COORD_HEARTBEAT` (`0x100`, `100 ms`, all enable flags `0`), and enters `DISCOVERY`.
@@ -94,7 +94,7 @@ Because high-power modules are never hot-swapped, cold system energization execu
 
 #### Stage 5 — `BUS_PRECHARGE` Step B: Isolated `400 VDC` (`±200 V`) Split-Bus Soft-Start (`0 V → ±200 V`, `~2 s`)
 - Coordinator sets `Allow HV 400V Boost = 1`. Boost `Q_ISOL` contactors are already closed (Stage 4).
-- Coordinator sends `Action = 0x02` (`Target = 400.00 V` [`8000`]): Boost 0 energizes the centralized `±200 V` `NC` discharge relays **OPEN** (`CONT_CMD3` on `AUX_COIL_24V`), clears its hardware fault latch (`GPIO_PF4`), releases `GATE_EN`, and runs **`SoftStart_PSM`** (`f_sw = 150 kHz`, `φ: 160° → 0°`, `5–8 A` DC output limit) to ramp `+200.0 V` and `-200.0 V` (`60 mF`/rail) symmetrically in `~1.5–2.5 s` while verifying `dV/dt` and `|V_HV+ − |V_HV-|| ≤ 10 V`, then transitions seamlessly into **`Normal_PFM`** / `Burst_LightLoad`.
+- Coordinator sends `Action = 0x02` (`Target = 400.00 V` [`8000`]): Boost 0 energizes the centralized `±200 V` `NC` discharge relays **OPEN** (`CONT_CMD3` on `AUX_COIL_24V`), clears its hardware fault latch (`FAULT_LATCH_RST`), releases `GATE_EN`, and runs **`SoftStart_PSM`** (`f_sw = 150 kHz`, `φ: 160° → 0°`, `5–8 A` DC output limit) to ramp `+200.0 V` and `-200.0 V` (`60 mF`/rail) symmetrically in `~1.5–2.5 s` while verifying `dV/dt` and `|V_HV+ − |V_HV-|| ≤ 10 V`, then transitions seamlessly into **`Normal_PFM`** / `Burst_LightLoad`.
 - Secondary Boosts (`Boost 1..N`, `Q_ISOL` already closed in Stage 4) enter standby/parallel sharing on input-current tokens (passive SiC secondary diodes block reverse back-feed). Coordinator verifies `380.0 V ≤ V_400 ≤ 415.0 V` and `Split_Rail_Balance_OK = 1`.
 
 #### Stage 6 — `RUNNING` (Staggered AC Inverter Enable & Source Dispatch)

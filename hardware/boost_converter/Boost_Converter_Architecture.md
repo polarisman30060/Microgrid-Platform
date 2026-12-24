@@ -9,7 +9,7 @@ Status: Rev 0.3 Hand-Buildable SOT-227 + Busbar Baseline (2026-11-22) — Analyt
 This module is engineered specifically to be **hand-built and hand-wound** without needing heavy-copper multi-layer power PCBs or fragile fine-strand factory Litz wire:
 
 1. **100% SOT-227 Silicon + M4 Bolted Copper Busbars:** All `12×` power semiconductor modules (`8×` primary MOSFETs + `4×` dual secondary SiC Schottky rectifiers) use baseplate-isolated **SOT-227 (miniBLOC)** packages bolted flat to **one grounded aluminum heatsink** (no sil-pads needed). All main currents (`96 V` input → `Q1–Q8` → screw-lug `C_r` → `L_r` → `T1/T2` → `D1–D8` → `±200 V` output) travel exclusively on **M4/M6 copper busbars and crimped ring lugs**.
-2. **Simple `1 oz` 2-Layer Signal & Gate-Drive PCB (`< 1 A`):** The PCB carries **zero high-power traces**—only `J1`/`J2` STM32 control-card sockets, `UCC21520DW` gate drivers (wired via short **twisted pairs** to each SOT-227's dedicated **Gate (`G`) and Kelvin Source (`KS`)** screw terminals), `AMC1311` voltage isolators, CT/Hall sensor conditioning, `< 300 ns` hardware fault latch, and `24 V` contactor drivers.
+2. **Simple `1 oz` 2-Layer Signal & Gate-Drive PCB (`< 1 A`):** The PCB carries **zero high-power traces**—only the four host headers STM32 control-card sockets, `UCC21520DW` gate drivers (wired via short **twisted pairs** to each SOT-227's dedicated **Gate (`G`) and Kelvin Source (`KS`)** screw terminals), `AMC1311` voltage isolators, CT/Hall sensor conditioning, `< 300 ns` hardware fault latch, and `24 V` contactor drivers.
 3. **Forgiving `45.0 kHz` Resonant Tank (`±15–20%` Fudge Factor):** Lowering `f_r` from `65 kHz` to **`45.0 kHz`** (`38–65 kHz` normal band; still well above `20 kHz` audible range) raises `L_r` to **`2.08 µH`** so busbar strays and hand-wound transformer leakage (`~0.8–1.3 µH`) simply become part of `L_r`, dialed in precisely with a small external gapped inductor and a `$30` LCR meter.
 4. **Easy DIY `26 AWG` Wire + Giant `TDK U93/76/30` Ferrite Cores:** At `45 kHz`, copper skin depth is **`0.311 mm`**, larger than standard **`26 AWG`** wire radius (`0.202 mm`). You can twist tough `26 AWG` magnet-wire bundles with a cordless drill and wind them easily inside the giant `1,520 mm²` window (`11%` fill!) of a **`TDK U93/76/30` (`N87`)** U-core pair with huge `≥ 8 mm` Kapton/Nomex insulation margins.
 
@@ -119,10 +119,10 @@ Per `5 kW` phase (`N_p : N_s1 : N_s2 = 6 : 13 : 13`, `C_r = 6.00 µF`, `L_r = 2.
 
 ## 6. 2-Layer Signal & Gate-Drive PCB Subcircuits (`< 1 A` Total — Easy EasyEDA Pro)
 
-All high power stays off the PCB. The 2-layer `1 oz` host signal board connects to `J1`/`J2` of the common STM32 Control Card and contains five clean low-current blocks:
+All high power stays off the PCB. The 2-layer `1 oz` host signal board connects to the four host headers of the common STM32 Control Card and contains five clean low-current blocks:
 
 1. **Isolated Gate-Drive Block (`4× TI UCC21520DW` + `8×` `2 W` Isolated `+12 V / -2 V` Bias Bricks):**
-   - Each `UCC21520DW` drives one half-bridge leg (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`, `Q7/Q8`) with built-in hardware shoot-through interlock and `10 kΩ` pull-downs on all 8 PWM inputs (`J2:1..12`).
+   - Each `UCC21520DW` drives one half-bridge leg (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`, `Q7/Q8`) with built-in hardware shoot-through interlock and `10 kΩ` pull-downs on all 8 PWM inputs (`J_PWM:13, 14, 15, 16, 3, 4, 5, 6`).
    - Use **`R_g,on = 4.7 Ω`**, **`R_g,off = 2.2 Ω`** (parallel antiparallel Schottky `BAT54`/`1N5819`), `18 V` bidirectional TVS across `G–KS`, and a `10 kΩ` `G–KS` bleed resistor.
    - Route each gate output to its SOT-227 via a **short (`< 10 cm`) `20 AWG` tightly twisted pair** landed on the **`G` and `KS` (Kelvin Source)** M4 studs!
    - Bipolar **`+12.3 V / -2.7 V`** (one `15 V` isolated brick per switch, `Murata NXJ2S2415MC`, split by a `2.7 V` Zener about the Kelvin source) completely prevents parasitic Miller false turn-on on SOT-227 MOSFETs.
@@ -132,16 +132,16 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
      - `96 V` bus `LEM HO 150-S` overcurrent output or comparator (`> 175 A`)
      - `V_HV+ > 218 V` or `|V_HV-| > 218 V` hardware OV comparators (off `AMC1311` outputs)
      - Gate-driver `UVLO` faults
-   - Drives a hardware **`SN74LVC1G74` D-flip-flop latch** whose output simultaneously asserts **`HRTIM1_FLT1` (`PA12`, `J2:19`)** AND pulls all four **`UCC21520` `DISABLE` pins HIGH directly in hardware** (`< 200 ns` shutdown even if the STM32 is frozen or unplugged!). Resettable ONLY by MCU pulse on **`GPIO_PF4` (`J2:32`)**.
-   - Series string of `T1`/`T2`/`L_r1`/`L_r2` `NC` thermal snap discs + opto-isolated `ESTOP_OK` (`AUX_COIL_24V`) drives **`HRTIM1_FLT3` (`PB10`, `J2:20`)** and the hardware latch.
+   - Drives a hardware **`SN74LVC1G74` D-flip-flop latch** whose output simultaneously asserts **`HRTIM1_FLT1` (`PA12`, `J_PWM:17`)** AND pulls all four **`UCC21520` `DISABLE` pins HIGH directly in hardware** (`< 200 ns` shutdown even if the STM32 is frozen or unplugged!). Resettable ONLY by MCU pulse on **`FAULT_LATCH_RST` (`J_GPIO:11`)**.
+   - Series string of `T1`/`T2`/`L_r1`/`L_r2` `NC` thermal snap discs + opto-isolated `ESTOP_OK` (`AUX_COIL_24V`) drives **`HRTIM1_FLT3` (`PB10`, `J_GPIO:2`)** and the hardware latch.
 3. **Isolated Voltage Conditioning (`3× TI AMC1311BDWV`):**
-   - Flying twisted pairs from `LV_BUS+`/`LV_BUS-`, `HV+`/`HV_MID`, and `HV-`/`HV_MID` enter three high-impedance resistive dividers (`≥ 4` series `1206` MELF/thick-film resistors per HV leg for `> 1 kV` voltage rating + `≥ 8 mm` PCB creepage slot under each `AMC1311`) scaled to `0–2.0 V`, buffered by `TLV271` diff-to-SE op-amps into `J1:9..11` (`AIN_01..03`).
+   - Flying twisted pairs from `LV_BUS+`/`LV_BUS-`, `HV+`/`HV_MID`, and `HV-`/`HV_MID` enter three high-impedance resistive dividers (`≥ 4` series `1206` MELF/thick-film resistors per HV leg for `> 1 kV` voltage rating + `≥ 8 mm` PCB creepage slot under each `AMC1311`) scaled to `0–2.0 V`, buffered by `TLV271` diff-to-SE op-amps into `J_ANALOG:14, 13, 12` (`AIN_01..03`).
 4. **Current Sensing (`2×` Thru-Hole HF CTs + `2×` Busbar Hall Sensors):**
-   - **`I_res_Ph1`, `I_res_Ph2`:** Pass each phase's AC copper bar or Litz lead through a **`1:100` or `1:200` toroidal HF CT** (e.g., `Vacuumschmelze` / `Coilcraft CS1100L` / `Pulse PA1005.100`, `100 A+` window) → burden resistor on PCB → precision full-wave peak/RMS rectifier to `J1:14..15` (`AIN_06..07`) + fast window comparator to the hardware fault latch.
-   - **`I_96`, `I_400`:** Panel/busbar-mount Hall sensors (e.g., `LEM HO 150-S` / `HO 50-S` or `ACS37002` busbar carrier) → `J1:12..13` (`AIN_04..05`).
+   - **`I_res_Ph1`, `I_res_Ph2`:** Pass each phase's AC copper bar or Litz lead through a **`1:100` or `1:200` toroidal HF CT** (e.g., `Vacuumschmelze` / `Coilcraft CS1100L` / `Pulse PA1005.100`, `100 A+` window) → burden resistor on PCB → precision full-wave peak/RMS rectifier to `J_ANALOG:9, 8` (`AIN_06..07`) + fast window comparator to the hardware fault latch.
+   - **`I_96`, `I_400`:** Panel/busbar-mount Hall sensors (e.g., `LEM HO 150-S` / `HO 50-S` or `ACS37002` busbar carrier) → `J_ANALOG:11, 10` (`AIN_04..05`).
 5. **Auxiliary Power & Contactor Drivers:**
-   - `AUX_LOGIC_24V` enters through a `2 A` fast fuse/eFuse → feeds `J1:1..4` (STM32 Control Card) + local `12 V` / `5 V` gate-bias & op-amp regulators.
-   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of the `Q_ISOL`, local input-bank discharge relay and `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD1..3` (`J1:32..34`) with `MUR120` flyback diodes and `CONT_FB1..3` (`J1:35..37`) mirror inputs. `CONT_CMD1` / `CONT_FB1` (`J1:32`, `J1:35`, formerly `Q_PRE`) now drive and read back the local input-bank discharge relay (§8.1 rule 3).
+   - `AUX_LOGIC_24V` enters through a `2 A` fast fuse/eFuse → feeds `J_POWER_COMMS:19, 20, 17, 18` (STM32 Control Card) + local `12 V` / `5 V` gate-bias & op-amp regulators.
+   - `AUX_COIL_24V` (from E-Stop Safety Relay) feeds opto-isolated `ESTOP_OK` and the high-side of the `Q_ISOL`, local input-bank discharge relay and `±200 V` `NC` discharge relay coils, switched on the low side by `NVD5117PL` DPAK MOSFETs driven by `CONT_CMD1..3` (`J_POWER_COMMS:7, 11, 3`) with `MUR120` flyback diodes and `CONT_FB1..3` (`J_POWER_COMMS:12, 13, 14`) mirror inputs. `CONT_CMD1` / `CONT_FB1` (`J_POWER_COMMS:7`, `J_POWER_COMMS:12`, formerly `Q_PRE`) now drive and read back the local input-bank discharge relay (§8.1 rule 3).
 
 ---
 
@@ -159,11 +159,11 @@ All high power stays off the PCB. The 2-layer `1 oz` host signal board connects 
 | **Copper Busbars & Insulation** | Lot | `1/8" × 1"` (`C110`) Copper Bar + `0.5 mm` Nomex/G10 sheet | `80 mm²` cross-section (`> 200 A` rated), M4/M6 hardware | Zero high power on PCB |
 | **Input/Output Fuses & Contactors** | Lot | `JJN-200` + `TE EV200AAANA` + `2× FWP-50A14FA` (no pre-charge contactor) | Hermetically sealed DC contactors; `50 A / 700 V` aR fuses | **Never fuse `HV_MID`** |
 | **Isolated Sensors** | 3 + 2 + 2 | `3× AMC1311BDWVR`, `2× LEM HO 150-S / HO 50-S`, `2× TDK B64290L0048X087` | `5 kVrms` voltage + `5 V` stocked busbar Hall + `35.5 mm` `1:200` CT | `200 T` pass-through CT handles `> 200 A` effortlessly |
-| **Control Card Sockets** | 2 | `Sullins SFH11-PBPC-D20-ST-BK` (`S9200-ND`) | Mates with common `STM32G474QET6` control card `J1`/`J2` | Verified 100% compatible with zero card changes |
+| **Control Card Sockets** | 4 | 2x10 `2.54 mm` female, e.g. Sullins `PPTC102LFBN-RC` (candidate) | Mates with the four host headers of the common `STM32G474VET6` control card | Confirm mating height and fit on physical parts |
 
 ---
 
-## 8. Digital Control (`STM32G474QET6` `HRTIM1`) & Bench Bring-Up
+## 8. Digital Control (`STM32G474VET6` `HRTIM1`) & Bench Bring-Up
 
 - **`HRTIM1` Timing (`184 ps` res):** Master Timer sets `PER = T_sw` (`f_sw` clamped strictly inside **`[28 kHz, 120 kHz]`**). `Timer A` (`0°`), `Timer B` (`180° − φ₁`), `Timer C` (`90°`), `Timer D` (`270° − φ₂`), `300 ns` dead-time (generous for SOT-227), `UCPD1_DBDIS = 1` at boot.
 - **Outer Loop (`3–5 Hz` PI):** Damped by the centralized `60 mF/rail` split bank (`1.1 V pp` `120 Hz` ripple), completely immune to `120 Hz` oscillation.

@@ -20,7 +20,7 @@ Replacing the earlier `30 V 50 kHz` AC bus eliminates unsynchronized multi-batte
                          |
                          +---> [Per-Tap Fuse / eFuse (1-3 A)] ---> AUX_LOGIC_24V (UN-INTERRUPTIBLE)
                          |       * ESP32-S3 Coordinator & HMI
-                         |       * All STM32G474QET6 Control Cards (+ local optional 24V:24V iso brick)
+                         |       * All STM32G474VET6 Control Cards (+ local optional 24V:24V iso brick)
                          |       * Isolated CAN transceivers & telemetry sensors
                          |       * NEVER broken by E-Stop or local module faults
                          |
@@ -31,7 +31,7 @@ Replacing the earlier `30 V 50 kHz` AC bus eliminates unsynchronized multi-batte
                                  +---> [Per-Tap Fuse / eFuse] ---> All 24 VDC Contactor Coils (Q_PRE, Q_ISOL, AC/DC)
                                  +---> 400V (±200V) Fail-Safe NC Discharge Relay Coils (energized OPEN)
                                  +---> Generator Fuel / Ignition Solenoid Interlock
-                                 +---> Opto-Isolated ESTOP_OK -> HRTIM1_FLT3 (J2:20) on every power module
+                                 +---> Opto-Isolated ESTOP_OK -> HRTIM1_FLT3 (J_GPIO:2) on every power module
                                  +---> NEC 690.12 Rooftop Solar Rapid Shutdown 24V Keep-Alive Rail
 ```
 
@@ -42,7 +42,7 @@ Replacing the earlier `30 V 50 kHz` AC bus eliminates unsynchronized multi-batte
 | **Nominal Voltage** | `24.0 VDC` (`22.8 – 25.2 VDC` normal, `< 30 V` transient clamp) | Directly matches `24 VDC` industrial contactors and safely bounds the STM32 Control Card buck input (`P1` hold). |
 | **Source Per Battery Node** | Galvanically isolated `48 V → 24.0 VDC` (`≥ 2.5 kVrms`, `150–250 W`) with `~0.3–0.5 V` output droop + Ideal-Diode OR (`LM74700` / Schottky) + output fuse | Seamless `0 ms` parallel sharing & failover across up to 5 Battery Nodes with zero clock/phase synchronization or circulating current. |
 | **Per-Tap Short Protection** | Fast-acting fuse or active current-limited eFuse (`1 A` Coordinator/Display; `2–3 A` per power module; `0.5 A` per Solar Gateway/tap) | A dead short on any single module tap trips locally in microseconds without collapsing `AUX_LOGIC_24V` for the rest of the microgrid. |
-| **Optional Per-Card Isolation** | Host board may add a compact `24 V → 24 V` isolated DC-DC (`10–15 W`) ahead of `J1:1..4` | Keeps every module's `GND_CTRL` isolated from `AUX_GND` for zero inter-cabinet ground loops and safe isolated oscilloscope probing (power-stage sensors/drivers/CAN remain isolated either way). |
+| **Optional Per-Card Isolation** | Host board may add a compact `24 V → 24 V` isolated DC-DC (`10–15 W`) ahead of `J_POWER_COMMS:19, 20, 17, 18` | Keeps every module's `GND_CTRL` isolated from `AUX_GND` for zero inter-cabinet ground loops and safe isolated oscilloscope probing (power-stage sensors/drivers/CAN remain isolated either way). |
 | **Black-Start Rule** | At least one healthy Battery Node energizes `AUX_LOGIC_24V` directly from its `48 V` pack without requiring `96 VDC` or `400 VDC` bus presence. | Preserves full Black-Start capability; local faults never disable `AUX_LOGIC_24V`. |
 
 ---
@@ -103,7 +103,7 @@ Large bulk capacitor banks sized for slow voltage-regulation loops store substan
 ### 4.2 Deterministic E-Stop Response & Cold-Start `ESTOP_OK` Distinction
 - **Cold-Start (`STARTUP` / `READY`) Pre-Re-Arm Behavior:** On initial Black Start, `AUX_LOGIC_24V` powers the Coordinator and STM32 cards while `AUX_COIL_24V` is still `0 V` (until the operator presses **Manual Safety Re-Arm**). Firmware must treat `ESTOP_OK = LOW` (`HRTIM1_FLT3`) in `STARTUP`/`READY` as **"Safety Interlock Disarmed (Waiting for Re-Arm)"**—inhibiting contactor closures and PWM without falsely latching `LOCKOUT` on boot.
 - **Active-State (`BUS_PRECHARGE` / `RUNNING`) E-Stop Timeline:**
-  1. **`t < 1 µs`:** Loss of `AUX_COIL_24V` drops opto-isolated `ESTOP_OK` on every module's `HRTIM1_FLT3` (`J2:20`) → immediate asynchronous hardware PWM kill on Boost FB-LLC, Battery DAB, Inverters, Generator, and Utility-Tie.
+  1. **`t < 1 µs`:** Loss of `AUX_COIL_24V` drops opto-isolated `ESTOP_OK` on every module's `HRTIM1_FLT3` (`J_GPIO:2`) → immediate asynchronous hardware PWM kill on Boost FB-LLC, Battery DAB, Inverters, Generator, and Utility-Tie.
   2. **`t ≈ 10–25 ms`:** Every `Q_ISOL`, `Q_PRE`, AC output contactor, 2-pole HV DC disconnect, and Generator fuel/ignition solenoid drops OPEN by spring force.
   3. **`t ≈ 25 ms – 3 s`:** Fail-safe `NC` discharge relays close across `C_top` (`+200 V`), `C_bot` (`-200 V`), and `C_96` → bus voltages collapse below `< 48 VDC`.
   4. **Rooftop Solar Rapid Shutdown (NEC 690.12):** Loss of the `AUX_COIL_24V` rapid-shutdown keep-alive wire opens every roof-mounted per-panel Solar MPPT's `96 V` output stage immediately, bleeding the rooftop DC homerun conductors below **`< 30 VDC` within seconds** (well inside NEC 690.12's `30 s / ≤ 30 V` outside-array-boundary rule), while individual panels remain `≤ 80 V` (`~36–48 V` `V_oc`) inside the array boundary.
@@ -121,7 +121,7 @@ Recorded here so future engineering sessions preserve the exact rationale behind
 | **Center-Tapped Full-Bridge SiC Rectifier (`6:13:13`, `45 kHz`)** | Magnetically clamps `+200 V` and `-200 V` equal with zero DC transformer core bias, uses `100%` SOT-227 + M4 copper busbars (zero high-power PCB traces), gives `±15–20%` DIY winding/parasitic fudge factor on `TDK U93/76/30` (`26 AWG` bundles), and passes `15 kW` surge at `91.2 V`. | [`../hardware/boost_converter/Simulations/fbllc_verify.py`](../hardware/boost_converter/Simulations/fbllc_verify.py) |
 | **Inverter Half-Bridge (`1-leg 120V` / `2-leg 240V`)** | Prevents dead-shorting a switched Neutral leg when `HV_MID` is bonded to `PE`; cuts switch count in half; uses 2-pole `HV+`/`HV-` DC disconnect and line-only AC disconnect (`L1`/`L2`). | [`../hardware/Inverter_Modules_Hardware.md`](../hardware/Inverter_Modules_Hardware.md) |
 | **Two-Stage Isolated Utility-Tie (`PFC + LLC/PSFB`)** | Prevents Utility Neutral (`PE`) from shorting into negative-grounded `LV_BUS-` (`PE`) on negative AC half-cycles. | [`../hardware/Utility_Tie_Hardware.md`](../hardware/Utility_Tie_Hardware.md) |
-| **2.5 kW Isolated Bidirectional DAB Battery** | Prevents accidental `B-` to `PE` faults on a battery rack from bypassing COTS DALY BMS low-side (`B-`/`P-`) protection FETs under grounded `LV_BUS-`; uses `8` `HRTIM1` pins already on `J2`. | [`../hardware/Battery_Isolation_Topology_Study.md`](../hardware/Battery_Isolation_Topology_Study.md) |
+| **2.5 kW Isolated Bidirectional DAB Battery** | Prevents accidental `B-` to `PE` faults on a battery rack from bypassing COTS DALY BMS low-side (`B-`/`P-`) protection FETs under grounded `LV_BUS-`; uses `8` `HRTIM1` pins already on `J_PWM`. | [`../hardware/Battery_Isolation_Topology_Study.md`](../hardware/Battery_Isolation_Topology_Study.md) |
 | **Split Diode-OR'd `24 VDC` Auxiliary Bus** | Replaces `30 V 50 kHz` AC lifeline—eliminates unsynchronized multi-battery AC shorting, single-tap collapse, and `50 kHz` roof harness EMI; bounds Control Card `24 V` input (`22.8–25.2 V`). | Section 1 above |
 | **Ultra-Stiff Bulk Banks (`60 mF`/rail `±200 V`; `330 mF` `96 V`)** | Enables ultra-slow `3–5 Hz` outer loops through `10 kW` transients, absorbs `15 kW` Solar load-dump with zero dump-load resistor, and eliminates giant pre-charge resistors via lossless Battery DAB cold soft-start. | [`Bus_Capacitance_Droop_and_Transient_Spec.md`](./Bus_Capacitance_Droop_and_Transient_Spec.md) |
 | **Dual-Gated `NC` Discharge Relays + Cold-Start `ESTOP_OK`** | Keeps buses at `0 V` in `READY`, discharges `< 48 V` in `~2 s` on software `STOP` or hardware E-Stop (`0 W` running loss), and prevents false `LOCKOUT` on cold boot before operator presses Safety Re-Arm. | [`../architecture/System_State_MAchine.md`](../architecture/System_State_MAchine.md) |
