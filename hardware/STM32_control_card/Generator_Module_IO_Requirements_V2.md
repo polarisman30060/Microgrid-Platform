@@ -10,12 +10,12 @@ This table is the source for V2 signals. The Generator column in the pinout's §
 | :--- | :--- | :--- | :--- | :--- |
 | LLC bridge leg A | Out | `PWM_A1`, `PWM_A2` | `J_PWM:13,14` | 10 kΩ pull-downs on the host |
 | LLC bridge leg B | Out | `PWM_B1`, `PWM_B2` | `J_PWM:15,16` | 10 kΩ pull-downs on the host |
-| Hardware trip | In | `FLT1_TRIP` | `J_PWM:17` | Tank current > 70 A peak, input > 320 V, output > 108 V, driver faults |
+| Hardware trip | In | `FLT1_TRIP` | `J_PWM:17` | **Low = tripped** (the Boost uses high). Tank current ~70 A peak, input ~320 V, output ~108 V, driver and sensor faults |
 | E-Stop and thermal discs | In | `FLT3_AUX` | `J_GPIO:2` | Loss of `AUX_COIL_24V`, transformer and inductor discs |
 | Gate enable | Out | `GATE_EN` | `J_PWM:19` | Off by default |
 | Fault latch reset | Out | `FAULT_LATCH_RST` | `J_GPIO:11` | As on the Boost |
 | Speed sensors 1 and 2 | In | `ENG_RPM_CAP`, `ENG_CAP2` | `J_GPIO:9,6` | 6 pulses per turn; level-shift from 24 V. `TIM3` is 16-bit: firmware must count timer overflows at low speed |
-| Ignition permit | Out | `ENG_IGN_EN` | `J_GPIO:3` | Off = engine stopped |
+| Ignition permit | Out | `ENG_IGN_EN` | `J_GPIO:3` | Off = engine stopped. Drives an off-board relay |
 | Throttle, optional | Out | `ENG_PWM1` | `J_GPIO:5` | |
 | Starter | Out | `ENG_STRT_EN` | `J_GPIO:12` | Not used: the engine has a pull cord. Leave unconnected |
 | Input voltage | In | `AIN_01` | `J_ANALOG:14` | Isolated |
@@ -33,6 +33,8 @@ This table is the source for V2 signals. The Generator column in the pinout's §
 
 **Totals:** 4 of 12 HRTIM outputs, 11 of 16 analog inputs, 2 hardware trips, 3 commands with 3 feedbacks.
 
+Circuits and scaling: [generator signal board](../generator_converter/Signal_Board/README.md).
+
 ## Boundaries
 
 - No generator, coil-sensor or `96 V` conductor connects directly to the card.
@@ -41,5 +43,4 @@ This table is the source for V2 signals. The Generator column in the pinout's §
 
 ## Open items
 
-- The coil sensors' isolated front end.
 - Fuel level and oil sensing for the chosen engine. `AIN_12–16` are free.

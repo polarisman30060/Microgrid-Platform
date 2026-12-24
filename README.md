@@ -42,6 +42,8 @@ The Coordinator firmware transmits its normal heartbeat and parses Battery 0 ide
   - [2-layer signal & gate-drive PCB schematic spec](hardware/boost_converter/Boost_Converter_Signal_PCB_Schematic.md)
   - [DIY transformer (`U93/76/30`) & resonant inductor (`E55`) build guide](hardware/boost_converter/Boost_Converter_Magnetics_Build_Guide.md)
   - [Boost converter DigiKey-sourced BOM (Qty 1 & Qty 10)](hardware/boost_converter/Boost_Converter_BOM.md)
+- [5 kW generator converter (Version 2) architecture & design](hardware/generator_converter/Generator_Converter_Architecture.md)
+  - [Generator signal board: circuit, trips and scaling](hardware/generator_converter/Signal_Board/README.md)
 - [Battery galvanic isolation & DAB topology study](hardware/Battery_Isolation_Topology_Study.md)
 - [Software design constraints](docs/Software_Design_Constraints.md)
 - [Coordinator CAN implementation guide](docs/Coordinator_CAN_Implementation.md)

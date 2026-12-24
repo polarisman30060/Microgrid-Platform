@@ -23,6 +23,7 @@ Version 1 ([`Generator_Module_Hardware.md`](./Generator_Module_Hardware.md), 24 
 - **Generator:** ~231 VDC at 3600 rpm and 5 kW after the rectifier; 480 Hz at 3600 rpm.
 - **Converter:** 5 kW rated, following a current request from the Coordinator.
 - **Control:** the common control card, with no card changes. Signals: [`Generator_Module_IO_Requirements_V2.md`](./STM32_control_card/Generator_Module_IO_Requirements_V2.md).
+- **Signal board** (gate drives, sensing, trips, coil drivers): [`Signal_Board`](./generator_converter/Signal_Board/README.md).
 - **Node behaviour and CAN:** [`Generator_Node_V2.md`](../architecture/nodes/Generator_Node_V2.md).
 
 ## Power path

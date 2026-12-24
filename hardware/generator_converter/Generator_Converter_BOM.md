@@ -1,6 +1,6 @@
 # 5 kW Generator Converter: Bill of Materials
 
-Status: Rev 0.1 draft (2026-12-24). **Do not order from this yet.** See the last section.
+Status: Rev 0.2 draft (2026-12-24). **Do not order from this yet.** See the last section.
 
 "Boost" means the part is already in [`Boost_Converter_BOM.md`](../boost_converter/Boost_Converter_BOM.md); prices are copied from there (checked 2026-11-22). Blank prices have not been checked.
 
@@ -34,18 +34,26 @@ Status: Rev 0.1 draft (2026-12-24). **Do not order from this yet.** See the last
 
 | Function | Part | Qty | Unit USD | Source and status |
 | :--- | :--- | ---: | ---: | :--- |
-| Isolated gate drivers | TI `UCC21520DWR` | 2 | 4.76 | Boost |
-| Gate bias supplies | Murata `NXJ2S2415MC-R7` | 4 | 6.32 | Boost. Confirm its isolation suits 275 VDC working |
-| Voltage sensing | TI `AMC1311BDWVR` | 3 | 5.90 | Boost |
-| Sensing bias supplies | Recom `R1SX-0505/H-R` | 3 | 5.38 | Boost |
+| Isolated gate drivers | TI `UCC21750DWR` | 4 | | New. Shorted-switch detection |
+| Gate supplies, +15/−5 V | Murata `MGJ2D241505SC` | 4 | | New. 5.2 kVDC; confirm safety rating for 275 VDC working |
+| Isolated voltage and coil sensing | TI `AMC3311DWER` | 6 | | New. Isolated supply built in |
+| Coil sensor references | `LM4040A25`, 2.5 V, 0.1% | 3 | | New |
+| Op-amps | TI `OPA2376AIDR` | 4 | 2.76 | Boost |
 | Comparators | TI `TLV3502AIDR` | 2 | 5.15 | Boost |
 | Fault latch | TI `SN74LVC1G74DCUR` | 1 | 0.63 | Boost |
-| Bus current | LEM `HO 150-S` | 1 | 20.12 | Boost |
-| Input current | LEM `HO 50-S` | 1 | 19.99 | Boost |
-| Tank current transformer core | TDK `B64290L0048X087` | 1 | 6.52 | Boost |
-| Coil temperature, isolated | Three PT1000 channels | 1 | | Circuit to design |
-| Coil and valve drivers | onsemi `NVD5117PLT4G` | 3 | 4.15 | Boost |
+| Gate-enable AND gate | TI `SN74LVC1G11DBVR` | 1 | | New |
+| Coil gate buffer | TI `SN74AHCT125` | 1 | | New |
+| Coil drivers | onsemi `NTD5C688NL`, N-channel, 60 V | 4 | | New. The Boost's `NVD5117PL` is P-channel and does not suit |
+| Optocouplers | Vishay `SFH615A-3` | 3 | 0.83 | Boost |
+| Shorted-switch sense diodes | `STTH112U`, 1200 V | 4 | | New |
+| 5 V supply | Traco `TSR 1-2450` | 1 | | New |
+| 3.3 V supply | TI `TLV76133DCYR` | 1 | | As on the control card |
+| Bus current | LEM `HO 100-S-0100` | 1 | | New. Better resolution at 50 A than the Boost's 150 A type |
+| Input current | LEM `HO 50-S-0100` | 1 | 19.99 | Boost |
+| Tank current transformer core | TDK `B64290L0048X087` | 1 | 6.52 | Boost. 200 turns |
 | Card sockets, 2×10 | Sullins `PPTC102LFBN-RC` (candidate) | 4 | | Boost. One each for `J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`; confirm the mating height |
+
+Resistors, capacitors, small diodes and terminals are in [`Signal_Board/signal_board_netlist.py`](./Signal_Board/signal_board_netlist.py).
 
 Heatsink, copper bar, wire and insulation follow the Boost's list, for about 250 W of loss including the input bridge.
 
@@ -53,4 +61,4 @@ Heatsink, copper bar, wire and insulation follow the Boost's list, for about 250
 
 1. Measure the test coil (affects transformer turns, not the cores).
 2. Read the ratings marked "confirm" from the makers' datasheets.
-3. Finish the signal-board schematic, which may change the third table.
+3. Draw the signal-board schematic from its checked [netlist](./Signal_Board/README.md).

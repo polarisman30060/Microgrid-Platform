@@ -135,7 +135,7 @@ Pins are the host headers of control card Rev 2.1 ([pinout](../STM32_control_car
 | Fuel valve command / feedback | `CONT_CMD3` / `CONT_FB3` | `J_POWER_COMMS:3,14` |
 | Heatsink fan | `FAN_PWM`, `FAN_TACH` | `J_POWER_COMMS:1,2` |
 
-This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The host board copies the Boost's driver, `AMC1311`, comparator and latch circuits. Every PWM, enable and command line needs its 10 kΩ pull-down. The coil sensors sit against live windings, so they need an isolated front end.
+This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The [signal board](./Signal_Board/README.md) holds the drivers, isolated sensing, trips and coil drivers. Every PWM, enable and command line has its 10 kΩ pull-down there, and each coil sensor has its own isolated channel.
 
 ---
 
@@ -145,7 +145,7 @@ This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The host board copies 
 - **The engine shutdown stays hard-wired.** The separate speed relay (4000 rpm), both stop buttons and the coil and duct temperature trips must stop the engine with no help from this card. Add the system's `AUX_COIL_24V` to that loop.
 - **Generator side floats.** One earth fault there trips nothing by itself, so an insulation monitor or equivalent is needed. An electrician should choose it.
 - **Losing the bus** (`Q_ISOL` or fuse opens): in simulation the output levelled off at 104–105 V, so the **108 V trip does not fire**. Firmware must stop the gates when bus current falls to near zero while current is commanded, or when module and bus voltages differ by more than 3 V.
-- **A shorted main switch also shorts `C_IN`** through its partner. The generator's fuses do not limit that discharge. Fit fast desaturation or shoot-through detection, and enclose the bridge.
+- **A shorted main switch also shorts `C_IN`** through its partner. The generator's fuses do not limit that discharge. The [signal board](./Signal_Board/README.md) detects this at the gate drivers. Enclose the bridge.
 
 ### Simulated faults at 5 kW (70 A and 108 V trips, 1 µs total delay)
 
