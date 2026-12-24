@@ -40,8 +40,11 @@ CARD = headers()
 USED = set('''PWM_A1 PWM_A2 PWM_B1 PWM_B2 FLT1_TRIP FLT3_AUX GATE_EN FAULT_LATCH_RST ENG_RPM_CAP ENG_CAP2 ENG_IGN_EN ENG_PWM1
  CONT_CMD1 CONT_CMD2 CONT_CMD3 CONT_FB1 CONT_FB2 CONT_FB3 FAN_PWM FAN_TACH'''.split()) | {f'AIN_{i:02d}' for i in range(1, 12)}
 RENAME = {'+24V_IN': V24, 'GND_CTRL': G}
+# The card's plugs are on its underside, so a socket's own numbering is their mirror image: socket contact 1 meets
+# card pin 2, contact 2 meets card pin 1, and so on. The pin numbers below are the SOCKET's.
+MATE = lambda n: n + 1 if n % 2 else n - 1
 for ref, pins in CARD.items():
-    part(ref, '2x10 2.54 mm socket', {n: RENAME.get(s, s if s in USED else NC) for n, s in pins.items()})
+    part(ref, '2x10 2.54 mm socket', {n: RENAME.get(pins[MATE(n)], pins[MATE(n)] if pins[MATE(n)] in USED else NC) for n in sorted(pins)})
 
 # ---------------------------------------------------------------- 2. power
 block = '2 Power'
@@ -182,6 +185,14 @@ for r, p in P.items():
     for k, n in p['pins'].items():
         if n != NC: nets.setdefault(n, []).append((r, k))
 for n, l in nets.items(): ok(len({r for r, _ in l}) > 1 or n == 'OA_SPARE', f'net {n} has one part: {l}')
+HOST = json.load(open(os.path.join(os.path.dirname(PINOUT), 'host_interface', 'host_interface.json'), encoding='utf-8'))
+for c in HOST['connectors']:
+    if c['ref'] not in P: continue
+    x0, y0 = c['pin1_mm']      # socket turned 90 degrees: odd contacts in the right column, rows upwards
+    at = {(round(x0 + (2.54 if n % 2 else 0), 2), round(y0 + 2.54 * ((n - 1) // 2), 2)): P[c['ref']]['pins'][str(n)] for n in range(1, 21)}
+    for q in c['pins']:
+        got = at.get((q['x_mm'], q['y_mm'])); want = RENAME.get(q['net'], q['net'])
+        ok(got == want or (got == NC and want not in USED | {V24, G}), f"{c['ref']} card pin {q['pin']} ({want}) meets a contact wired to {got}")
 for s in USED: ok(s in nets and any(r in CARD for r, _ in nets[s]), f'{s} not on a card header')
 # every command from the card is held off without the card
 for s in ('PWM_A1', 'PWM_A2', 'PWM_B1', 'PWM_B2', 'GATE_EN', 'FAULT_LATCH_RST', 'CONT_CMD1', 'CONT_CMD2', 'CONT_CMD3', 'ENG_IGN_EN', 'ENG_PWM1', 'FAN_PWM'):

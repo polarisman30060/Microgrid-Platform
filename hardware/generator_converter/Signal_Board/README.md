@@ -79,6 +79,7 @@ There are 10. The script checks that only the isolators join them.
 ## Parts to get right
 
 - **Gate supply brick:** buy Murata `MGJ2D241505SC` (LCSC `C22409301`). YLPTEC and EVISUN sell copies under the same number; the shock protection depends on this part's insulation. EasyEDA has no Murata entry, so the schematic uses the EVISUN symbol with the Murata footprint and order number.
+- **Control card sockets:** the card's plugs are on its underside, so socket contact 1 meets card pin 2, contact 2 meets card pin 1, and so on. The schematic uses the socket's numbers; the script checks each contact's position against the card.
 - **`HO-S` current sensor connector:** 1 = +5 V, 2 = 0 V, 3 = output, 4 = reference (open), 5 = overcurrent flag (open). From LEM's drawing, datasheet version 7, page 16.
 - **`BAT54A`:** use onsemi `BAT54ALT1G`. Some library symbols for this number show the diodes the wrong way round.
 - **Terminals above 250 V** (`J_VIN`, `J_G1`–`J_G4`): 7.62 mm Phoenix `GMKDS 3`, not the 5.08 mm type used elsewhere.

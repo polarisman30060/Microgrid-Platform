@@ -10,38 +10,38 @@
     "4": "NC",
     "5": "GND_CTRL",
     "6": "GND_CTRL",
-    "7": "AIN_08",
-    "8": "AIN_07",
-    "9": "AIN_06",
-    "10": "AIN_05",
-    "11": "AIN_04",
-    "12": "AIN_03",
-    "13": "AIN_02",
-    "14": "AIN_01",
+    "7": "AIN_07",
+    "8": "AIN_08",
+    "9": "AIN_05",
+    "10": "AIN_06",
+    "11": "AIN_03",
+    "12": "AIN_04",
+    "13": "AIN_01",
+    "14": "AIN_02",
     "15": "GND_CTRL",
     "16": "GND_CTRL",
-    "17": "NC",
-    "18": "AIN_11",
-    "19": "AIN_10",
-    "20": "AIN_09"
+    "17": "AIN_11",
+    "18": "NC",
+    "19": "AIN_09",
+    "20": "AIN_10"
    }
   },
   "J_GPIO": {
    "value": "2x10 2.54 mm socket",
    "block": "1 Control card headers",
    "pins": {
-    "1": "NC",
-    "2": "FLT3_AUX",
-    "3": "ENG_IGN_EN",
-    "4": "NC",
-    "5": "ENG_PWM1",
-    "6": "ENG_CAP2",
+    "1": "FLT3_AUX",
+    "2": "NC",
+    "3": "NC",
+    "4": "ENG_IGN_EN",
+    "5": "ENG_CAP2",
+    "6": "ENG_PWM1",
     "7": "GND_CTRL",
     "8": "GND_CTRL",
-    "9": "ENG_RPM_CAP",
-    "10": "NC",
-    "11": "FAULT_LATCH_RST",
-    "12": "NC",
+    "9": "NC",
+    "10": "ENG_RPM_CAP",
+    "11": "NC",
+    "12": "FAULT_LATCH_RST",
     "13": "NC",
     "14": "NC",
     "15": "NC",
@@ -56,48 +56,48 @@
    "value": "2x10 2.54 mm socket",
    "block": "1 Control card headers",
    "pins": {
-    "1": "NC",
-    "2": "GND_CTRL",
+    "1": "GND_CTRL",
+    "2": "NC",
     "3": "NC",
     "4": "NC",
     "5": "NC",
     "6": "NC",
-    "7": "NC",
-    "8": "GND_CTRL",
+    "7": "GND_CTRL",
+    "8": "NC",
     "9": "NC",
     "10": "NC",
     "11": "NC",
     "12": "NC",
-    "13": "PWM_A1",
-    "14": "PWM_A2",
-    "15": "PWM_B1",
-    "16": "PWM_B2",
-    "17": "FLT1_TRIP",
-    "18": "GND_CTRL",
-    "19": "GATE_EN",
-    "20": "GND_CTRL"
+    "13": "PWM_A2",
+    "14": "PWM_A1",
+    "15": "PWM_B2",
+    "16": "PWM_B1",
+    "17": "GND_CTRL",
+    "18": "FLT1_TRIP",
+    "19": "GND_CTRL",
+    "20": "GATE_EN"
    }
   },
   "J_POWER_COMMS": {
    "value": "2x10 2.54 mm socket",
    "block": "1 Control card headers",
    "pins": {
-    "1": "FAN_PWM",
-    "2": "FAN_TACH",
-    "3": "CONT_CMD3",
-    "4": "NC",
+    "1": "FAN_TACH",
+    "2": "FAN_PWM",
+    "3": "NC",
+    "4": "CONT_CMD3",
     "5": "NC",
     "6": "NC",
-    "7": "CONT_CMD1",
-    "8": "NC",
+    "7": "NC",
+    "8": "CONT_CMD1",
     "9": "NC",
     "10": "NC",
-    "11": "CONT_CMD2",
-    "12": "CONT_FB1",
-    "13": "CONT_FB2",
-    "14": "CONT_FB3",
-    "15": "GND_CTRL",
-    "16": "NC",
+    "11": "CONT_FB1",
+    "12": "CONT_CMD2",
+    "13": "CONT_FB3",
+    "14": "CONT_FB2",
+    "15": "NC",
+    "16": "GND_CTRL",
     "17": "GND_CTRL",
     "18": "GND_CTRL",
     "19": "24V_LOGIC",
@@ -3782,59 +3782,59 @@
    "J_THR.2"
   ],
   "AIN_01": [
-   "J_ANALOG.14",
+   "J_ANALOG.13",
    "R69.2",
    "C81.1"
   ],
   "AIN_02": [
-   "J_ANALOG.13",
+   "J_ANALOG.14",
    "R74.2",
    "C84.1"
   ],
   "AIN_03": [
-   "J_ANALOG.12",
+   "J_ANALOG.11",
    "R79.2",
    "C87.1"
   ],
   "AIN_04": [
-   "J_ANALOG.11",
+   "J_ANALOG.12",
    "R104.2",
    "R105.1",
    "C125.1"
   ],
   "AIN_05": [
-   "J_ANALOG.10",
+   "J_ANALOG.9",
    "R106.2",
    "R107.1",
    "C127.1"
   ],
   "AIN_06": [
-   "J_ANALOG.9",
+   "J_ANALOG.10",
    "R116.2",
    "C132.1"
   ],
   "AIN_07": [
-   "J_ANALOG.8",
+   "J_ANALOG.7",
    "R126.2",
    "C139.1"
   ],
   "AIN_08": [
-   "J_ANALOG.7",
+   "J_ANALOG.8",
    "R128.2",
    "C140.1"
   ],
   "AIN_09": [
-   "J_ANALOG.20",
+   "J_ANALOG.19",
    "R87.2",
    "C99.1"
   ],
   "AIN_10": [
-   "J_ANALOG.19",
+   "J_ANALOG.20",
    "R95.2",
    "C111.1"
   ],
   "AIN_11": [
-   "J_ANALOG.18",
+   "J_ANALOG.17",
    "R103.2",
    "C123.1"
   ],
@@ -3909,34 +3909,34 @@
    "J_TC.2"
   ],
   "CONT_CMD1": [
-   "J_POWER_COMMS.7",
+   "J_POWER_COMMS.8",
    "U_BUF.2",
    "R131.1"
   ],
   "CONT_CMD2": [
-   "J_POWER_COMMS.11",
+   "J_POWER_COMMS.12",
    "U_BUF.5",
    "R134.1"
   ],
   "CONT_CMD3": [
-   "J_POWER_COMMS.3",
+   "J_POWER_COMMS.4",
    "U_BUF.9",
    "R137.1"
   ],
   "CONT_FB1": [
-   "J_POWER_COMMS.12",
+   "J_POWER_COMMS.11",
    "R145.2",
    "R146.1",
    "C145.1"
   ],
   "CONT_FB2": [
-   "J_POWER_COMMS.13",
+   "J_POWER_COMMS.14",
    "R149.2",
    "R150.1",
    "C147.1"
   ],
   "CONT_FB3": [
-   "J_POWER_COMMS.14",
+   "J_POWER_COMMS.13",
    "R153.2",
    "R154.1",
    "C149.1"
@@ -3968,23 +3968,23 @@
    "D20.K"
   ],
   "ENG_CAP2": [
-   "J_GPIO.6",
+   "J_GPIO.5",
    "U_SPD2.4",
    "R158.2",
    "C151.1"
   ],
   "ENG_IGN_EN": [
-   "J_GPIO.3",
+   "J_GPIO.4",
    "U_BUF.12",
    "R140.1"
   ],
   "ENG_PWM1": [
-   "J_GPIO.5",
+   "J_GPIO.6",
    "R162.1",
    "R163.1"
   ],
   "ENG_RPM_CAP": [
-   "J_GPIO.9",
+   "J_GPIO.10",
    "U_SPD1.4",
    "R156.2",
    "C150.1"
@@ -3994,7 +3994,7 @@
    "U_EST.1"
   ],
   "FAN_PWM": [
-   "J_POWER_COMMS.1",
+   "J_POWER_COMMS.2",
    "Q_FAN.G",
    "R159.1"
   ],
@@ -4003,12 +4003,12 @@
    "Q_FAN.D"
   ],
   "FAN_TACH": [
-   "J_POWER_COMMS.2",
+   "J_POWER_COMMS.1",
    "R161.2",
    "C152.1"
   ],
   "FAULT_LATCH_RST": [
-   "J_GPIO.11",
+   "J_GPIO.12",
    "R46.1",
    "R47.1"
   ],
@@ -4048,19 +4048,19 @@
    "R153.1"
   ],
   "FLT1_TRIP": [
-   "J_PWM.17",
+   "J_PWM.18",
    "R48.2",
    "R49.1"
   ],
   "FLT3_AUX": [
-   "J_GPIO.2",
+   "J_GPIO.1",
    "U_AND.6",
    "U_EST.3",
    "R130.1",
    "C142.1"
   ],
   "GATE_EN": [
-   "J_PWM.19",
+   "J_PWM.20",
    "U_AND.1",
    "R51.1"
   ],
@@ -4101,11 +4101,11 @@
    "J_GPIO.8",
    "J_GPIO.17",
    "J_GPIO.18",
-   "J_PWM.2",
-   "J_PWM.8",
-   "J_PWM.18",
-   "J_PWM.20",
-   "J_POWER_COMMS.15",
+   "J_PWM.1",
+   "J_PWM.7",
+   "J_PWM.17",
+   "J_PWM.19",
+   "J_POWER_COMMS.16",
    "J_POWER_COMMS.17",
    "J_POWER_COMMS.18",
    "J_AUX.2",
@@ -4480,22 +4480,22 @@
    "U_OA4.7"
   ],
   "PWM_A1": [
-   "J_PWM.13",
+   "J_PWM.14",
    "R2.1",
    "R14.1"
   ],
   "PWM_A2": [
-   "J_PWM.14",
+   "J_PWM.13",
    "R4.1",
    "R12.1"
   ],
   "PWM_B1": [
-   "J_PWM.15",
+   "J_PWM.16",
    "R22.1",
    "R34.1"
   ],
   "PWM_B2": [
-   "J_PWM.16",
+   "J_PWM.15",
    "R24.1",
    "R32.1"
   ],
