@@ -1,6 +1,6 @@
 # Microgrid Platform — Engineering Punchlist ("Digital Punchcard")
 
-Last Updated: 2026-12-09  
+Last Updated: 2026-12-24  
 Status: Living tracking document for open architectural, electrical, hardware, protocol, and firmware gaps across the repository.
 
 Use this list to pick the next high-impact item, verify exit criteria, and check items off as decisions are finalized and verified.
@@ -97,10 +97,17 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 ## Open Items Added 2026-12-09
 
 - [x] **Update control-card docs for the new connector scheme (2026-12-24)** — pinout, BOM, mechanical, module I/O and boost documents now use `J_ANALOG`, `J_GPIO`, `J_PWM` and `J_POWER_COMMS`, and the 100-pin MCU.
-- [ ] **Generator V2 documents still use the old pins** — they are on the unmerged branch `claude/generator-converter-llc` and refer to `J1:`/`J2:` and `GPIO_PF4`. Update them when the generator converter card starts.
-- [ ] **Decide pre-charge for Battery, Generator, Utility-Tie and Solar** — Boost has no pre-charge (cold-bus close only). The other modules' docs still list `Q_PRE`; decide whether they keep it, match voltage instead (Battery DAB can), or follow the Boost cold-bus rule.
+- [x] **Generator V2 documents moved to the new pins (2026-12-24)** — signal list, converter design and parts list now use the Rev 2.1 host headers and `FAULT_LATCH_RST`.
+- [ ] **Decide pre-charge for Battery, Utility-Tie and Solar** — Boost has no pre-charge (cold-bus close only), and the Generator needs none (its converter matches the bus, 2026-12-24). The other modules' docs still list `Q_PRE`; decide whether they keep it, match voltage instead (Battery DAB can), or follow the Boost cold-bus rule.
 - [ ] **Select the `NC` discharge relays and resistors** — `±200 V` rails (`25 Ω`, relay must make `8 A` at `200 VDC`), `96 V` bank (`8.2 Ω`, `12.2 A` at `100 VDC`), and each Boost's local input bank (`10 Ω`, `10 A` at `100 VDC`); all with mirror contacts. Confirm each resistor's short-time overload rating.
 - [ ] **Boost signal PCB open items** — push-pull `TLV3502` outputs cannot share a wired-OR fault line; `GATE_EN` / latch DIS gating needs an OR gate + inverter; comparator and op-amp counts in the BOM are short; the `R1SX-0505/H` AMC1311 bias module is only `3 kVDC` (below the reinforced barrier); the `24 V → 5 V` buck is not chosen. The PCB is about `260 × 150 mm` once the control card's footprint is included.
+- [ ] **Boost coil driver part is wrong** — `NVD5117PL` is a P-channel MOSFET, but the Boost signal PCB and `Hardware_Standards_and_Control_Power.md` use it as a low-side (N-channel) switch. The listed alternative `IRLR2905` or the generator board's `NTD5C688NL` suit; check gate drive at 3.3 V.
+- [ ] **Contact feedback current** — the `EV200` mirror contact is listed with a `100 mA` minimum, but the Boost reads it at about `0.3 mA`. Raise the current or cross-check with the voltage sensors.
+- [x] **Generator confirmed (2026-12-24)** — 5 kW permanent-magnet axial-flux ([Version 2](../hardware/Generator_Module_Hardware_V2.md)). The 24 V truck alternator design is replaced; shared documents updated.
+- [x] **Simulators match the pull-cord generator (2026-12-24)** — PC app and Nucleo image: start permit, operator pulls the cord, bus current follows the Coordinator. The 60 s permit limit is a placeholder.
+- [ ] **Decide the generator start-permit time limit** — see [Generator Node V2](../architecture/nodes/Generator_Node_V2.md), Open Questions.
+- [x] **Outdated files removed (2026-12-24)** — Version 1 generator documents, the old control card handoff and its layout walkthrough. Older designs return only as new revisions ([rule](./Documentation_Standards.md)).
+- [ ] **Generator signal board** — schematic and PCB drawn in EasyEDA ([Signal_Board](../hardware/generator_converter/Signal_Board/README.md)); next is a review of both, including the isolation spacing, before ordering.
 - [ ] **Align the PC and Nucleo simulators with the 2026-12-09 protocol changes** — Boost action `0x01` must reject unless the bus is cold, `0x03` must keep `Q_ISOL` closed, and the balancing token is a `96 V` input-current target sent after each `50 ms` telemetry round.
 
 ## Completed Items (2026-12-09)

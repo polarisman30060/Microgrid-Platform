@@ -86,6 +86,22 @@ class ModulePanel:
             text="Apply",
             command=lambda: self.app._apply_node_state(self.node_key, self.state_var.get()),
         ).grid(row=0, column=7, sticky="w")
+        self.cord_button: ttk.Button | None = None
+        if self.profile.key == "generator":
+            self.cord_button = ttk.Button(
+                controls,
+                text="Pull Starter Cord",
+                command=lambda: self.app._pull_generator_cord(self.node_key),
+                state="disabled",
+            )
+            self.cord_button.grid(row=1, column=0, columnspan=2, sticky="w", pady=(8, 0))
+            ttk.Label(
+                controls,
+                text=(
+                    "The operator starts the engine by hand after the Coordinator's start "
+                    "permit (action 0x06)."
+                ),
+            ).grid(row=1, column=2, columnspan=6, sticky="w", pady=(8, 0))
 
         self.coordinator_label = ttk.Label(container, text="Coordinator: no heartbeat received")
         self.coordinator_label.grid(row=1, column=0, sticky="w", pady=(6, 8))
@@ -489,6 +505,12 @@ class ModulePanel:
         self.status_label.configure(text=f"{status} - {self.node.state_name}")
         if self.state_combo.focus_get() is not self.state_combo:
             self.state_var.set(self.node.state_name)
+
+        if self.cord_button is not None:
+            permitted = self._get_field_value("generator_mode") == "Start Permitted"
+            self.cord_button.configure(
+                state="normal" if self.node.running and permitted else "disabled"
+            )
 
         for field in self.profile.fields:
             value = self._get_field_value(field.key)

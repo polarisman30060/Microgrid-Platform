@@ -45,9 +45,37 @@ COMMAND_ACTIONS = (
     (0x03, "Disable power stage / standby"),
     (0x04, "Remote software breaker trip"),
     (0x05, "Reset software breaker / latched fault"),
-    (0x06, "Generator crank / start sequence"),
+    (0x06, "Generator start permit (operator pulls cord)"),
     (0x07, "Generator cooldown / stop sequence"),
 )
+
+# 5 kW permanent-magnet axial-flux generator with a pull-cord petrol engine
+# (hardware/Generator_Module_Hardware_V2.md). Speeds and times are illustrative.
+GENERATOR_POWER_LIMITS_W = ((1800, 1800.0), (2800, 3500.0), (3600, 5000.0))
+GENERATOR_ENGINE_LIMIT_W = 2000.0  # the 212 cc engine fitted first
+GENERATOR_TAPER_START_V = 100.8
+GENERATOR_TAPER_END_V = 102.5
+GENERATOR_NO_LOAD_RPM = 1800
+GENERATOR_RUN_RPM = 2800
+GENERATOR_START_PERMIT_MS = 60_000  # simulator value: the real limit is not decided yet
+GENERATOR_WARMUP_MS = 1000
+GENERATOR_COOLDOWN_MS = 1000
+
+
+def generator_current_limit_a(requested_a: float, engine_rpm: float, bus_voltage_v: float) -> float:
+    """Bus current the generator may deliver: the smallest limit that applies, never negative."""
+    points = GENERATOR_POWER_LIMITS_W
+    if requested_a <= 0 or bus_voltage_v <= 0 or engine_rpm < points[0][0]:
+        return 0.0
+    power_w = points[-1][1]
+    for (rpm_a, power_a), (rpm_b, power_b) in zip(points, points[1:]):
+        if engine_rpm < rpm_b:
+            power_w = power_a + (power_b - power_a) * (engine_rpm - rpm_a) / (rpm_b - rpm_a)
+            break
+    limit_a = min(power_w, GENERATOR_ENGINE_LIMIT_W) / bus_voltage_v
+    taper = (GENERATOR_TAPER_END_V - bus_voltage_v) / (GENERATOR_TAPER_END_V - GENERATOR_TAPER_START_V)
+    limit_a *= max(0.0, min(1.0, taper))
+    return round(min(requested_a, limit_a), 1)
 
 
 @dataclass(frozen=True)
@@ -283,14 +311,14 @@ GENERATOR_PROFILE = ModuleProfile(
     supported_actions=(0, 3, 5, 6, 7),
     fields=(
         _field("bus_output_voltage_v", "96 V bus output voltage", "V", "uint16, 0.05 V/bit", 96.0, minimum=0, maximum=3276.75),
-        _field("bus_current_a", "Bus current", "A", "int16, 0.1 A/bit", 0.0, minimum=-3276.8, maximum=3276.7),
+        _field("bus_current_a", "Bus current", "A", "int16, 0.1 A/bit; calculated while generating", 0.0, minimum=0, maximum=3276.7),
         _field("engine_rpm", "Engine speed", "RPM", "uint16, 1 RPM/bit", 0, "int", 0, 65535),
-        _field("alternator_temperature_c", "Alternator/converter temperature", "C", "int8, 1 C/bit", 38, "int", -128, 127),
-        _field("generator_mode", "Generator mode", "", "byte 7 bits 0-2", "Standby", "choice", choices=(("Standby", 0), ("Cranking", 1), ("Warmup", 2), ("Generating", 3), ("Cooldown", 4), ("Fault", 5))),
+        _field("generator_temperature_c", "Generator/converter temperature", "C", "int8, 1 C/bit", 38, "int", -128, 127),
+        _field("generator_mode", "Generator mode", "", "byte 7 bits 0-2", "Standby", "choice", choices=(("Standby", 0), ("Start Permitted", 1), ("Warmup", 2), ("Generating", 3), ("Cooldown", 4), ("Fault", 5))),
         _field("main_contactor_closed", "Main contactor closed", "", "byte 7 bit 3", False, "bool"),
         _field("low_oil_pressure", "Low oil pressure alarm", "", "byte 7 bit 4", False, "bool"),
         _field("low_fuel_warning", "Low fuel warning", "", "byte 7 bit 5", False, "bool"),
-        _field("crank_timeout", "Crank timeout/start fail", "", "byte 7 bit 6", False, "bool"),
+        _field("start_fail", "Start permit timeout/start fail", "", "byte 7 bit 6", False, "bool"),
     ),
 )
 
@@ -438,6 +466,7 @@ class ModuleNode:
         self._output_connected = False
         self._power_stage_enabled = False
         self._generator_transition_deadline_ms: int | None = None
+        self._generator_requested_current_a = 0.0
 
     @property
     def state_name(self) -> str:
@@ -489,7 +518,7 @@ class ModuleNode:
         self.fault_summary = 1
         self._power_stage_enabled = False
         if self.profile.key == "generator":
-            self.telemetry["generator_mode"] = "Fault"
+            self._stop_generator("Fault")
         if self.profile.key == "inverter":
             self.telemetry["breaker_status"] = "Locked Out" if lockout else "Open"
 
@@ -500,7 +529,8 @@ class ModuleNode:
             self._power_stage_enabled = False
             self._output_connected = False
             if self.profile.key == "generator":
-                self.telemetry["generator_mode"] = "Standby"
+                self._stop_generator("Standby")
+                self.telemetry["start_fail"] = False
             if self.profile.key == "inverter":
                 self.telemetry["breaker_status"] = "Open"
 
@@ -520,7 +550,7 @@ class ModuleNode:
             if self.local_state in (2, 3):
                 self.local_state = 4
             if self.profile.key == "generator" and self.telemetry["generator_mode"] in (
-                "Cranking",
+                "Start Permitted",
                 "Warmup",
                 "Generating",
             ):
@@ -537,7 +567,7 @@ class ModuleNode:
             events.append(f"{self.profile.label} Coordinator heartbeat restored.")
 
         if self.profile.key == "generator":
-            self._update_generator(now_ms)
+            events.extend(self._update_generator(now_ms))
         return events
 
     @property
@@ -614,6 +644,10 @@ class ModuleNode:
             if self.profile.ack_bad_crc and self.profile.ack_id is not None:
                 responses.append(self._ack_frame(action, ACK_REJECTED_CRC, now_ms))
             return responses, events
+
+        if self.profile.key == "generator":
+            self._generator_requested_current_a = max(0.0, self.last_control[2] * 0.1)
+            self._update_generator_current()
 
         if action == 0:
             self.last_command = (action, ACK_ACCEPTED)
@@ -700,11 +734,11 @@ class ModuleNode:
         if action == 6 and self.profile.key == "generator":
             if self.telemetry["generator_mode"] not in ("Standby", "Cooldown"):
                 return ACK_REJECTED_INVALID_STATE
-            self.telemetry["generator_mode"] = "Cranking"
-            self.telemetry["engine_rpm"] = 300
-            self.telemetry["bus_current_a"] = -5.0
+            # Fuel and ignition on. The engine turns only when an operator pulls the cord.
+            self._stop_generator("Start Permitted")
+            self.telemetry["start_fail"] = False
             self.local_state = 1
-            self._generator_transition_deadline_ms = now_ms + 1000
+            self._generator_transition_deadline_ms = now_ms + GENERATOR_START_PERMIT_MS
             return ACK_ACCEPTED
 
         if action == 7 and self.profile.key == "generator":
@@ -713,44 +747,76 @@ class ModuleNode:
 
         return ACK_REJECTED_INVALID_STATE
 
-    def _begin_generator_cooldown(self, now_ms: int) -> None:
-        if self.profile.key != "generator":
-            return
-        self.telemetry["generator_mode"] = "Cooldown"
-        self.telemetry["engine_rpm"] = 1200
+    def pull_cord(self, now_ms: int) -> bool:
+        """The operator starts the engine by hand. It only fires while the start permit is active."""
+        if (
+            self.profile.key != "generator"
+            or not self.running
+            or self.telemetry["generator_mode"] != "Start Permitted"
+        ):
+            return False
+        self.telemetry["generator_mode"] = "Warmup"
+        self.telemetry["engine_rpm"] = GENERATOR_NO_LOAD_RPM
+        self._generator_transition_deadline_ms = now_ms + GENERATOR_WARMUP_MS
+        return True
+
+    def _stop_generator(self, mode: str) -> None:
+        """Engine stopped, contactor open and no current, in the given mode."""
+        self.telemetry["generator_mode"] = mode
+        self.telemetry["engine_rpm"] = 0
         self.telemetry["bus_current_a"] = 0.0
         self.telemetry["main_contactor_closed"] = False
         self._output_connected = False
         self._power_stage_enabled = False
-        self._generator_transition_deadline_ms = now_ms + 1000
+        self._generator_transition_deadline_ms = None
 
-    def _update_generator(self, now_ms: int) -> None:
+    def _begin_generator_cooldown(self, now_ms: int) -> None:
+        if self.profile.key != "generator":
+            return
+        mode = self.telemetry["generator_mode"]
+        if mode in ("Cooldown", "Fault"):
+            return
+        if mode in ("Standby", "Start Permitted"):
+            # The engine never ran, so there is nothing to cool down.
+            self._stop_generator("Standby")
+            self.local_state = 4 if self._coordinator_timeout_latched else 2
+            return
+        self._stop_generator("Cooldown")
+        self.telemetry["engine_rpm"] = GENERATOR_NO_LOAD_RPM
+        self._generator_transition_deadline_ms = now_ms + GENERATOR_COOLDOWN_MS
+
+    def _update_generator_current(self) -> None:
+        if self.telemetry["generator_mode"] == "Generating":
+            self.telemetry["bus_current_a"] = generator_current_limit_a(
+                self._generator_requested_current_a,
+                float(self.telemetry["engine_rpm"]),
+                float(self.telemetry["bus_output_voltage_v"]),
+            )
+
+    def _update_generator(self, now_ms: int) -> list[str]:
+        self._update_generator_current()
         deadline = self._generator_transition_deadline_ms
         if deadline is None or now_ms < deadline:
-            return
+            return []
 
         mode = self.telemetry["generator_mode"]
-        if mode == "Cranking":
-            self.telemetry["generator_mode"] = "Warmup"
-            self.telemetry["engine_rpm"] = 1200
-            self.telemetry["bus_current_a"] = 0.0
-            self._generator_transition_deadline_ms = now_ms + 1000
-        elif mode == "Warmup":
+        if mode == "Start Permitted":
+            self.inject_fault()
+            self.telemetry["start_fail"] = True
+            return [f"{self.profile.label} start permit expired: nobody started the engine."]
+        if mode == "Warmup":
             self.telemetry["generator_mode"] = "Generating"
-            self.telemetry["engine_rpm"] = 1800
-            self.telemetry["bus_current_a"] = 10.0
+            self.telemetry["engine_rpm"] = GENERATOR_RUN_RPM
             self.telemetry["main_contactor_closed"] = True
             self._output_connected = True
             self._power_stage_enabled = True
             self.local_state = 4 if self._coordinator_timeout_latched else 3
             self._generator_transition_deadline_ms = None
+            self._update_generator_current()
         elif mode == "Cooldown":
-            self.telemetry["generator_mode"] = "Standby"
-            self.telemetry["engine_rpm"] = 0
-            self.telemetry["bus_current_a"] = 0.0
-            self.telemetry["main_contactor_closed"] = False
+            self._stop_generator("Standby")
             self.local_state = 4 if self._coordinator_timeout_latched else 2
-            self._generator_transition_deadline_ms = None
+        return []
 
     def _set_if_present(self, key: str, value: object) -> None:
         if key in self.telemetry:
@@ -813,11 +879,11 @@ class ModuleNode:
             status |= int(bool(values["main_contactor_closed"])) << 3
             status |= int(bool(values["low_oil_pressure"])) << 4
             status |= int(bool(values["low_fuel_warning"])) << 5
-            status |= int(bool(values["crank_timeout"])) << 6
+            status |= int(bool(values["start_fail"])) << 6
             data = _u16(float(values["bus_output_voltage_v"]) * 20)
             data += _i16(float(values["bus_current_a"]) * 10)
             data += _u16(int(values["engine_rpm"]))
-            data += _i8(int(values["alternator_temperature_c"]))
+            data += _i8(int(values["generator_temperature_c"]))
             data += bytes((status,))
         elif self.profile.key == "grid_interface":
             status = 0

@@ -115,7 +115,6 @@ Mount the HAT solidly to the card using a verified connector and mechanical supp
 - The [control-card master pinout](./STM32_Control_Card_Pinout.md) defines the 100-pin `STM32G474VET6` allocation, Waveshare HAT mapping, and `2.54 mm` host headers (`J_ANALOG`, `J_GPIO`, `J_PWM`, `J_POWER_COMMS`, `J3`).
 - The [power, isolation, and mechanical baseline](./STM32_Control_Card_Mechanical_and_Power.md) defines the 24 V-to-5 V/3.3 V power tree, isolated CAN circuit, `2.54 mm` connector hardware, and hand-soldering notes.
 - The [control-card BOM](./STM32_Control_Card_BOM.md) records selected parts, DigiKey supplier links, and dated prices.
-- The [EasyEDA Pro walkthrough](./EasyEDA_Pro_Layout_Walkthrough.md) is a learning guide written for the old card and the checks required before fabrication.
 - Local component datasheet copies are stored in the shared [datasheet directory](../../docs/datasheet/); PDFs are not included in Git. See its [README](../../docs/datasheet/README.md) for sources. Verify revisions and errata before final design decisions.
 - [STM32G474 datasheet](../../docs/datasheet/stm32g474qe.pdf), DS12288 Rev 6, and [STM32G4 reference manual](../../docs/datasheet/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), RM0440 Rev 9, cover the MCU pinout and peripherals.
 

@@ -16,7 +16,7 @@ Every main-bus `EMERGENCY_FAULT` frame carries a 16-bit `Fault_Bitmask` along wi
 | **0** | `0x0001` | Hardware Overcurrent (`HRTIM_FLT`) | `LOCKOUT` | Phase/inductor OC comparator trip, gate-driver desat/fault, inverter hard short-circuit |
 | **1** | `0x0002` | Bus Overvoltage (`96 V` or `400 V`) | `FAULT` / `LOCKOUT` | `96 V` bus `> 108.0 V`, `400 V` bus `> 435.0 V` (`±217.5 V`), load-dump transient trip |
 | **2** | `0x0004` | Bus Undervoltage (`96 V` or `400 V`) | `FAULT` | `96 V` bus `< 84.0 V`, `400 V` bus `< 360.0 V` (`±180.0 V`), brownout under load |
-| **3** | `0x0008` | Over-Temperature Shutdown | `FAULT` | Heatsink, MOSFET, alternator, battery pack, or inductor snap-disc overtemp |
+| **3** | `0x0008` | Over-Temperature Shutdown | `FAULT` | Heatsink, MOSFET, generator coil, battery pack, or inductor snap-disc overtemp |
 | **4** | `0x0010` | Contactor Weld / Mirror Feedback Mismatch | `LOCKOUT` | `Q_PRE` or `Q_ISOL` auxiliary feedback disagrees with commanded state; precharge timeout |
 | **5** | `0x0020` | BMS Critical Cell Alarm / Reverse Current | `LOCKOUT` | DALY BMS cell OV/UV/OT/OC cutoff, BMS comms lost while active, Solar/Gen reverse current |
 | **6** | `0x0040` | Isolation / Ground Fault / Utility Anti-Islanding | `LOCKOUT` | DC/AC ground-fault leakage trip, utility voltage/frequency out-of-window, anti-islanding trip |

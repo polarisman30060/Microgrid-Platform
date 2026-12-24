@@ -104,10 +104,11 @@ The provisional command schedule is event/on-change based for ordinary nodes. Ac
   * `0x03` = Disable Power Stage / Standby (Open `Q_ISOL`). **Boost: gates off only, `Q_ISOL` stays closed** (decided 2026-12-09), so the module stays on the bus and can resume when commanded; a Boost opens `Q_ISOL` only on loss of `AUX_COIL_24V`, an input-side fault, or a service shutdown with the system in `SHUTDOWN`, and then rejoins only at the next cold start.
   * `0x04` = Remote Software Breaker Trip (Inverter / DC Out)
   * `0x05` = Reset Software Breaker / Latched Fault
-  * `0x06` = Generator Crank / Start Sequence
+  * `0x06` = Generator Start Permit (2026-12-24). Turns fuel and ignition on; an operator then pulls the cord. It does not crank the engine. The Coordinator sends it only after an operator confirms at the system
   * `0x07` = Generator Cooldown & Stop Sequence
 * **Bytes 1–2 (`uint16`):** `Target_Voltage_Setpoint` (`0.05 V/bit`; e.g., `1920` = `96.00 V`, `8000` = `400.00 V`)
 * **Bytes 3–4 (`int16`):** `Current_Limit_Or_Balance_Token` (`0.1 A/bit`). For Battery/Grid/Solar, carries max charge/import/curtailment current. For Inverters, a proposed `20 ms` current-sharing target; meaning and payload semantics remain to be validated.
+  * **Generator (defined 2026-12-24):** maximum bus current this module may deliver, zero or positive. The module may deliver less, to protect the engine, generator or bus voltage.
   * **Boost (defined 2026-12-09):** an **absolute target for this module's `96 V` input current** (`Total_Input_Current` in `TELEM_BOOST_FAST`), sent only to **Secondary** Boosts while paralleled. The Coordinator computes it as the sum of `Total_Input_Current` over all `RUNNING` Boosts divided by the number of them, then caps any module reporting `Thermal Derating` (heartbeat warning bit 0) at its derated limit and spreads the remainder over the others. The **Primary** Boost regulates `V_400` and carries whatever the Secondaries do not; it ignores this field. Input current is used because it is already in the fast telemetry and its sensor (`LEM HO 150-S`) has the better resolution; with near-identical module efficiency, equal input current means equal output power.
 * **Bytes 5–6 (`int16`):** `Max_Discharge_Or_Secondary_Limit` (`0.1 A/bit`; max discharge current for Battery, or reactive/secondary trim)
 * **Byte 7:** `CRC8` (SAE J1850 polynomial `0x1D` over Bytes `0–6`)
@@ -226,15 +227,15 @@ This identifier is used only on the Solar gateway's isolated child segment. `Sol
 ### 3.8 `0x410 + Instance` — `TELEM_GENERATOR` (DLC: 8, `500 ms` Periodic)
 
 * **Bytes 0–1 (`uint16`):** `Bus_Output_Voltage` (`0.05 V/bit`)
-* **Bytes 2–3 (`int16`):** `Bus_Current` (`0.1 A/bit`; positive = generating to `96V` bus, negative = cranking draw)
+* **Bytes 2–3 (`int16`):** `Bus_Current` (`0.1 A/bit`; generating to `96V` bus; never negative)
 * **Bytes 4–5 (`uint16`):** `Engine_RPM` (`1 RPM/bit`)
-* **Byte 6 (`int8`):** `Alternator_Converter_Temp_C` (`1 °C/bit`, signed)
+* **Byte 6 (`int8`):** `Generator_Converter_Temp_C` (`1 °C/bit`, signed)
 * **Byte 7:** `Generator_Mode_And_Alarms`
-  * Bits `0–2`: Operating Mode (`0`=Standby, `1`=Cranking, `2`=Warmup, `3`=Generating, `4`=Cooldown, `5`=Fault)
+  * Bits `0–2`: Operating Mode (`0`=Standby, `1`=Start Permitted, waiting for the engine, `2`=Warmup, `3`=Generating, `4`=Cooldown, `5`=Fault)
   * Bit 3: Main Contactor `Q_ISOL` Closed
   * Bit 4: Low Oil Pressure Alarm
   * Bit 5: Low Fuel Warning
-  * Bit 6: Crank Timeout / Start Fail
+  * Bit 6: Start Permit Timeout / Start Fail
 
 ---
 

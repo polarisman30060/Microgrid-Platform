@@ -68,7 +68,12 @@
 #define SIMULATED_AUX_SUPPLY_MV 30000U
 #define SIMULATED_FIRMWARE_BUILD_ID 0x0001U
 #define SIMULATED_ENCLOSURE_TEMPERATURE_C 35
-#define GENERATOR_CRANKING_MS 1000U
+/* 5 kW axial-flux generator, pull-cord engine. Speeds and times are illustrative;
+ * the real start-permit time limit is not decided yet. */
+#define GENERATOR_START_PERMIT_MS 60000U
+#define GENERATOR_NO_LOAD_RPM 1800U
+#define GENERATOR_RUN_RPM 2800U
+#define GENERATOR_MAX_CURRENT_DECIAMPS 208 /* 2 kW engine limit at 96 V */
 #define GENERATOR_WARMUP_MS 1000U
 #define GENERATOR_COOLDOWN_MS 1000U
 
@@ -97,6 +102,8 @@
 
 #define STATUS_LED_GPIO GPIOA
 #define STATUS_LED_PIN GPIO_PIN_5
+#define PULL_CORD_BUTTON_GPIO GPIOC /* blue user button B1, high when pressed */
+#define PULL_CORD_BUTTON_PIN GPIO_PIN_13
 
 typedef enum {
     NODE_STATE_OFF = 0,
@@ -110,7 +117,7 @@ typedef enum {
 
 typedef enum {
     GENERATOR_STANDBY = 0,
-    GENERATOR_CRANKING = 1,
+    GENERATOR_START_PERMITTED = 1, /* fuel and ignition on, waiting for the operator */
     GENERATOR_WARMUP = 2,
     GENERATOR_GENERATING = 3,
     GENERATOR_COOLDOWN = 4,
@@ -139,6 +146,7 @@ static uint32_t s_next_node_heartbeat_ms;
 static uint32_t s_bus_recovery_deadline_ms;
 #if SIM_NODE_TYPE == 4
 static uint32_t s_generator_transition_deadline_ms;
+static bool s_generator_start_fail;
 #endif
 static bool s_coordinator_timed_out;
 static bool s_bus_recovery_pending;
@@ -348,20 +356,22 @@ static void Send_Module_Telemetry(void)
     uint16_t engine_rpm = 0U;
     uint8_t status = s_generator_mode;
 
-    if (s_generator_mode == GENERATOR_CRANKING) {
-        bus_current_0p1a = -50;
-        engine_rpm = 300U;
-    } else if (s_generator_mode == GENERATOR_WARMUP) {
-        engine_rpm = 1200U;
+    if (s_generator_mode == GENERATOR_WARMUP) {
+        engine_rpm = GENERATOR_NO_LOAD_RPM;
     } else if (s_generator_mode == GENERATOR_GENERATING) {
-        int16_t current_limit = s_charge_or_import_limit_deciamps;
-        bus_current_0p1a = current_limit > 0 && current_limit < 100
-                               ? current_limit
-                               : 100;
-        engine_rpm = 1800U;
+        int16_t requested = s_charge_or_import_limit_deciamps;
+        if (requested > 0) {
+            bus_current_0p1a = requested < GENERATOR_MAX_CURRENT_DECIAMPS
+                                   ? requested
+                                   : GENERATOR_MAX_CURRENT_DECIAMPS;
+        }
+        engine_rpm = GENERATOR_RUN_RPM;
         status |= 1U << 3;
     } else if (s_generator_mode == GENERATOR_COOLDOWN) {
-        engine_rpm = 1200U;
+        engine_rpm = GENERATOR_NO_LOAD_RPM;
+    }
+    if (s_generator_start_fail) {
+        status |= 1U << 6;
     }
     Write_U16_LE(&data[0], 1920U);
     Write_I16_LE(&data[2], bus_current_0p1a);
@@ -435,6 +445,22 @@ static void Send_Command_Ack(uint8_t action, uint8_t status)
     Send_Can_Frame(CAN_ID_COMMAND_ACK, data);
 }
 
+#if SIM_NODE_TYPE == 4
+/* Cool down a running engine. One that never started has nothing to cool down. */
+static void Stop_Generator(uint32_t now)
+{
+    if (s_generator_mode == GENERATOR_START_PERMITTED) {
+        s_generator_mode = GENERATOR_STANDBY;
+    } else if (s_generator_mode == GENERATOR_WARMUP ||
+               s_generator_mode == GENERATOR_GENERATING) {
+        s_generator_mode = GENERATOR_COOLDOWN;
+        s_generator_transition_deadline_ms = now + GENERATOR_COOLDOWN_MS;
+    }
+    s_output_connected = false;
+    s_power_stage_enabled = false;
+}
+#endif
+
 static uint8_t Apply_Control_Action(uint8_t action, uint32_t now)
 {
     if (s_node_state == NODE_STATE_LOCKOUT && action != 0x05U) {
@@ -448,24 +474,27 @@ static uint8_t Apply_Control_Action(uint8_t action, uint32_t now)
             s_generator_mode != GENERATOR_COOLDOWN) {
             return 0x01U;
         }
-        s_generator_mode = GENERATOR_CRANKING;
-        s_generator_transition_deadline_ms = now + GENERATOR_CRANKING_MS;
+        s_generator_mode = GENERATOR_START_PERMITTED;
+        s_generator_start_fail = false;
+        s_generator_transition_deadline_ms = now + GENERATOR_START_PERMIT_MS;
         s_node_state = NODE_STATE_STARTUP;
         s_output_connected = false;
         s_power_stage_enabled = false;
         return 0x00U;
     case 0x07U:
     case 0x03U:
-        if (s_generator_mode == GENERATOR_CRANKING ||
-            s_generator_mode == GENERATOR_WARMUP ||
-            s_generator_mode == GENERATOR_GENERATING) {
-            s_generator_mode = GENERATOR_COOLDOWN;
-            s_generator_transition_deadline_ms = now + GENERATOR_COOLDOWN_MS;
+        Stop_Generator(now);
+        if (s_generator_mode == GENERATOR_STANDBY) {
+            s_node_state = s_coordinator_timed_out
+                               ? NODE_STATE_DEGRADED_AUTONOMOUS
+                               : NODE_STATE_READY;
         }
-        s_power_stage_enabled = false;
         return 0x00U;
     case 0x05U:
         s_generator_mode = GENERATOR_STANDBY;
+        s_generator_start_fail = false;
+        s_output_connected = false;
+        s_power_stage_enabled = false;
         s_node_state = s_coordinator_timed_out
                            ? NODE_STATE_DEGRADED_AUTONOMOUS
                            : NODE_STATE_READY;
@@ -618,11 +647,9 @@ static void Update_Coordinator_Watchdog(uint32_t now)
         s_coordinator_timed_out = true;
         s_state_before_degraded = s_node_state;
 #if SIM_NODE_TYPE == 4
-        if (s_generator_mode == GENERATOR_CRANKING ||
-            s_generator_mode == GENERATOR_WARMUP ||
-            s_generator_mode == GENERATOR_GENERATING) {
-            s_generator_mode = GENERATOR_COOLDOWN;
-            s_generator_transition_deadline_ms = now + GENERATOR_COOLDOWN_MS;
+        Stop_Generator(now);
+        if (s_node_state == NODE_STATE_STARTUP || s_node_state == NODE_STATE_RUNNING) {
+            s_state_before_degraded = NODE_STATE_READY; /* it does not restart by itself */
         }
 #elif SIM_NODE_TYPE == 5
         s_power_stage_enabled = false;
@@ -638,10 +665,21 @@ static void Update_Coordinator_Watchdog(uint32_t now)
 static void Update_Generator_State(uint32_t now)
 {
 #if SIM_NODE_TYPE == 4
-    if (s_generator_mode == GENERATOR_CRANKING &&
-        Time_Reached(now, s_generator_transition_deadline_ms)) {
+    static bool s_button_was_pressed;
+    bool pressed = HAL_GPIO_ReadPin(PULL_CORD_BUTTON_GPIO, PULL_CORD_BUTTON_PIN) == GPIO_PIN_SET;
+    bool cord_pulled = pressed && !s_button_was_pressed;
+    s_button_was_pressed = pressed;
+
+    if (s_generator_mode == GENERATOR_START_PERMITTED && cord_pulled) {
         s_generator_mode = GENERATOR_WARMUP;
         s_generator_transition_deadline_ms = now + GENERATOR_WARMUP_MS;
+        Console_Print("Cord pulled: simulated engine started.\r\n");
+    } else if (s_generator_mode == GENERATOR_START_PERMITTED &&
+               Time_Reached(now, s_generator_transition_deadline_ms)) {
+        s_generator_mode = GENERATOR_FAULT;
+        s_generator_start_fail = true;
+        s_node_state = NODE_STATE_FAULT;
+        Console_Print("Start permit expired: nobody started the engine.\r\n");
     } else if (s_generator_mode == GENERATOR_WARMUP &&
                Time_Reached(now, s_generator_transition_deadline_ms)) {
         s_generator_mode = GENERATOR_GENERATING;
@@ -869,6 +907,14 @@ static void MX_GPIO_Init(void)
     gpio.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(STATUS_LED_GPIO, &gpio);
     HAL_GPIO_WritePin(STATUS_LED_GPIO, STATUS_LED_PIN, GPIO_PIN_RESET);
+
+#if SIM_NODE_TYPE == 4
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    gpio.Pin = PULL_CORD_BUTTON_PIN;
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_PULLDOWN;
+    HAL_GPIO_Init(PULL_CORD_BUTTON_GPIO, &gpio);
+#endif
 }
 
 static void MX_USART2_UART_Init(void)

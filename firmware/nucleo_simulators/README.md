@@ -26,10 +26,14 @@ pio run -d firmware\nucleo_simulators\inverter
 
 Upload only the selected image by adding `-t upload` to its build command. Each project uses a unique default serial number.
 
+## Generator start
+
+The Generator image waits for an operator, because the engine has a pull cord. After the start permit (action `0x06`), press the blue user button `B1` to "pull the cord". After 60 s without a press it reports a start failure. Its bus current follows the commanded limit, up to 20.8 A (2 kW).
+
 ## Protocol status and safety
 
 All projects use the working ID registry and provisional timing in [`../../protocol/CAN_Messages_Definitions.md`](../../protocol/CAN_Messages_Definitions.md). Boost 0 has been reopened; these are experimental communications peers, not approved production firmware or conformance fixtures. Their fixed telemetry values and state transitions are illustrative placeholders, not hardware ratings or validated electrical models.
 
 The main-bus registry assignments are unique for the configured quotas. Solar MPPT children use IDs only on a gateway-local segment; Solar gateway routing/aggregation payloads and physical gateway hardware are not implemented. The Display is not included because it has no standalone telemetry/command contract, and the Coordinator has its own ESP32-S3 firmware.
 
-All projects target the ST Nucleo-G474RE. Use an external **galvanically isolated CAN transceiver**; the MCU FDCAN peripheral is not a CANH/CANL transceiver. Use an isolated communications bench with termination at both physical ends. Never connect these simulators to energized power equipment. The firmware configures no ADC, PWM, contactor, or power-stage outputs.
+All projects target the ST Nucleo-G474RE. Use an external **galvanically isolated CAN transceiver**; the MCU FDCAN peripheral is not a CANH/CANL transceiver. Use an isolated communications bench with termination at both physical ends. Never connect these simulators to energized power equipment. The firmware configures no ADC, PWM, contactor, or power-stage outputs; the Generator image also reads the board's user button.

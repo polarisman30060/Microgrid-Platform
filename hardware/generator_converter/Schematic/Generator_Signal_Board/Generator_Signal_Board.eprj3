@@ -1,0 +1,213 @@
+{
+  "name": "Generator_Signal_Board",
+  "owner_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "creator_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "created_at": "2026-12-24 14:06:47",
+  "updated_at": "2026-12-24 14:06:47",
+  "modifier_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "7422063bd6f01f39": {
+        "uuid": "7422063bd6f01f39",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "eca47ec9bc07fc00": {
+        "uuid": "eca47ec9bc07fc00",
+        "name": "Schematic1",
+        "board": "7422063bd6f01f39",
+        "source": "",
+        "version": "1798143684900",
+        "updateTime": 1798143684900
+      }
+    },
+    "sheets": {
+      "dcc7c492bc4fbfff": {
+        "uuid": "dcc7c492bc4fbfff",
+        "title": "1 Control card headers + power",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798143684900",
+        "updateTime": 1798143684900
+      },
+      "13bfee19364be750": {
+        "uuid": "13bfee19364be750",
+        "title": "2 Gate drive Q1",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798143113455",
+        "updateTime": 1798143113455
+      },
+      "97a2eb516d1b381b": {
+        "uuid": "97a2eb516d1b381b",
+        "title": "3 Gate drive Q2",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798143114257",
+        "updateTime": 1798143114257
+      },
+      "95dbc8e151e6c9a1": {
+        "uuid": "95dbc8e151e6c9a1",
+        "title": "4 Gate drive Q3",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798143115058",
+        "updateTime": 1798143115058
+      },
+      "b34d919d7d07b556": {
+        "uuid": "b34d919d7d07b556",
+        "title": "5 Gate drive Q4",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798143115856",
+        "updateTime": 1798143115856
+      },
+      "ce5f8ced15cae7a4": {
+        "uuid": "ce5f8ced15cae7a4",
+        "title": "6 Trip logic + NTCs",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798143116661",
+        "updateTime": 1798143116661
+      },
+      "e4403d5bcc2f6264": {
+        "uuid": "e4403d5bcc2f6264",
+        "title": "7 Currents + comparators",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798143117493",
+        "updateTime": 1798143117493
+      },
+      "8967cc9e8cf6f5e2": {
+        "uuid": "8967cc9e8cf6f5e2",
+        "title": "8 Input + module voltage",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798143118330",
+        "updateTime": 1798143118330
+      },
+      "b13a9db94d1509d0": {
+        "uuid": "b13a9db94d1509d0",
+        "title": "9 Bus voltage + op amps",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798143119130",
+        "updateTime": 1798143119130
+      },
+      "1609fd23f99c6bd0": {
+        "uuid": "1609fd23f99c6bd0",
+        "title": "10 Coil temperatures A + B",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798143119930",
+        "updateTime": 1798143119930
+      },
+      "211447c7883fb54b": {
+        "uuid": "211447c7883fb54b",
+        "title": "11 Coil temp C + feedback",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798143120730",
+        "updateTime": 1798143120730
+      },
+      "44d0940556742da2": {
+        "uuid": "44d0940556742da2",
+        "title": "12 Safety chain + fan",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798143121529",
+        "updateTime": 1798143121529
+      },
+      "f517a8e8e5597513": {
+        "uuid": "f517a8e8e5597513",
+        "title": "13 Coil drivers",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 13,
+        "source": "",
+        "version": "1798143122295",
+        "updateTime": 1798143122295
+      },
+      "5507c4163cd6a8ab": {
+        "uuid": "5507c4163cd6a8ab",
+        "title": "14 Engine speed",
+        "schematic_uuid": "eca47ec9bc07fc00",
+        "zIndex": 14,
+        "source": "",
+        "version": "1798143123156",
+        "updateTime": 1798143123156
+      }
+    },
+    "pcbs": {
+      "183eb030ec94b712": {
+        "uuid": "183eb030ec94b712",
+        "title": "PCB1",
+        "board": "7422063bd6f01f39",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798147330763",
+        "updateTime": 1798147330763
+      }
+    },
+    "panels": {
+      "6718fa0f94d53a8a": {
+        "uuid": "6718fa0f94d53a8a",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "5eefa1b064334308bf1ec93bd3e8ecfe"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "d8b2c36af3442ccf",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "default_sheet": "d8b2c36af3442ccf"
+}

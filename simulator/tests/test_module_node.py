@@ -10,15 +10,18 @@ from microgrid_simulator.module_node import (
     SOLAR_PROFILE,
     ACK_ACCEPTED,
     ACK_REJECTED_CRC,
+    GENERATOR_START_PERMIT_MS,
     ModuleNode,
+    generator_current_limit_a,
     validate_telemetry_value,
 )
 from microgrid_simulator.battery_node import BatteryNode
 from microgrid_simulator.protocol import CanFrame, crc8_sae_j1850
 
 
-def command(profile, action, crc_valid=True):
-    data = bytes((action,)) + bytes(6)
+def command(profile, action, crc_valid=True, current_a=0.0):
+    data = bytes((action,)) + bytes(2)
+    data += round(current_a * 10).to_bytes(2, "little", signed=True) + bytes(2)
     crc = crc8_sae_j1850(data)
     if not crc_valid:
         crc ^= 0xFF
@@ -122,24 +125,108 @@ class ModuleNodeTests(unittest.TestCase):
         self.assertEqual(solar_responses[0].data[1], ACK_REJECTED_CRC)
         self.assertEqual(boost_responses, [])
 
-    def test_generator_start_advances_through_warmup_to_generating(self):
+    def _permitted_generator(self):
         node = ModuleNode(GENERATOR_PROFILE)
         node.start(0)
-        heartbeat = CanFrame(0x100, bytes(8))
-        node.handle_frame(heartbeat, 0)
-
+        node.handle_frame(CanFrame(0x100, bytes(8)), 0)
         responses, _ = node.handle_frame(command(GENERATOR_PROFILE, 6), 0)
         self.assertEqual(responses[0].data[1], ACK_ACCEPTED)
-        self.assertEqual(node.get_telemetry_value("generator_mode"), "Cranking")
+        return node
 
-        node.handle_frame(heartbeat, 500)
-        node.update(1000)
+    def _generating(self, current_a):
+        node = self._permitted_generator()
+        self.assertTrue(node.pull_cord(100))
+        node.handle_frame(CanFrame(0x100, bytes(8)), 1000)
+        node.update(1100)
+        node.handle_frame(command(GENERATOR_PROFILE, 0, current_a=current_a), 1200)
+        return node
+
+    def test_generator_start_permit_waits_for_the_operator(self):
+        node = self._permitted_generator()
+        for now in range(400, 20_000, 400):
+            node.handle_frame(CanFrame(0x100, bytes(8)), now)
+            node.update(now)
+        self.assertEqual(node.get_telemetry_value("generator_mode"), "Start Permitted")
+        self.assertEqual(node.get_telemetry_value("engine_rpm"), 0)
+        self.assertEqual(node.get_telemetry_value("bus_current_a"), 0.0)
+
+    def test_generator_runs_after_the_cord_is_pulled(self):
+        node = self._permitted_generator()
+        self.assertTrue(node.pull_cord(100))
         self.assertEqual(node.get_telemetry_value("generator_mode"), "Warmup")
+        self.assertEqual(node.get_telemetry_value("bus_current_a"), 0.0)
 
-        node.handle_frame(heartbeat, 1500)
-        node.update(2000)
+        node.handle_frame(CanFrame(0x100, bytes(8)), 1000)
+        node.update(1100)
         self.assertEqual(node.get_telemetry_value("generator_mode"), "Generating")
+        self.assertTrue(node.get_telemetry_value("main_contactor_closed"))
         self.assertEqual(node.local_state, 3)
+
+    def test_generator_cord_does_nothing_without_a_permit(self):
+        node = ModuleNode(GENERATOR_PROFILE)
+        node.start(0)
+        self.assertFalse(node.pull_cord(0))
+        self.assertEqual(node.get_telemetry_value("engine_rpm"), 0)
+
+    def test_generator_start_permit_expires_to_a_fault(self):
+        node = self._permitted_generator()
+        node.handle_frame(CanFrame(0x100, bytes(8)), GENERATOR_START_PERMIT_MS)
+        node.update(GENERATOR_START_PERMIT_MS)
+        self.assertEqual(node.local_state, 5)
+        self.assertFalse(node.pull_cord(GENERATOR_START_PERMIT_MS))
+        frame = node._telemetry_frame(0)
+        self.assertEqual(frame.data[7], 5 | 1 << 6)
+
+        node.handle_frame(command(GENERATOR_PROFILE, 5), GENERATOR_START_PERMIT_MS)
+        self.assertEqual(node.get_telemetry_value("generator_mode"), "Standby")
+        self.assertFalse(node.get_telemetry_value("start_fail"))
+
+    def test_generator_current_follows_the_coordinator_and_is_never_negative(self):
+        node = self._generating(12.5)
+        self.assertEqual(node.get_telemetry_value("bus_current_a"), 12.5)
+        # Mode 3 plus Q_ISOL, 96.00 V, 12.5 A, 2800 RPM
+        self.assertEqual(node._telemetry_frame(0).data, bytes.fromhex("80 07 7D 00 F0 0A 26 0B"))
+        for requested, expected in ((50.0, 20.8), (0.0, 0.0), (-10.0, 0.0)):
+            node.handle_frame(command(GENERATOR_PROFILE, 0, current_a=requested), 1300)
+            self.assertEqual(node.get_telemetry_value("bus_current_a"), expected)
+
+        node.handle_frame(command(GENERATOR_PROFILE, 0, False, current_a=9.0), 1400)
+        self.assertEqual(node.get_telemetry_value("bus_current_a"), 0.0)
+
+    def test_generator_current_limits(self):
+        self.assertEqual(generator_current_limit_a(50, 1799, 96.0), 0.0)
+        self.assertEqual(generator_current_limit_a(50, 1800, 96.0), 18.8)  # generator, 1.8 kW
+        self.assertEqual(generator_current_limit_a(50, 3600, 96.0), 20.8)  # engine, 2 kW
+        self.assertEqual(generator_current_limit_a(50, 3600, 100.8), 19.8)
+        self.assertEqual(generator_current_limit_a(50, 3600, 101.65), 9.8)  # half way down the taper
+        self.assertEqual(generator_current_limit_a(50, 3600, 102.5), 0.0)
+
+    def test_generator_stop_and_coordinator_loss(self):
+        node = self._permitted_generator()
+        node.handle_frame(command(GENERATOR_PROFILE, 7), 100)
+        self.assertEqual(node.get_telemetry_value("generator_mode"), "Standby")
+
+        node = self._permitted_generator()
+        node.update(600)
+        self.assertEqual(node.get_telemetry_value("generator_mode"), "Standby")
+        self.assertFalse(node.pull_cord(601))
+
+        node = self._generating(10.0)
+        node.update(1700)
+        self.assertEqual(node.get_telemetry_value("generator_mode"), "Cooldown")
+        self.assertEqual(node.get_telemetry_value("bus_current_a"), 0.0)
+        self.assertFalse(node.get_telemetry_value("main_contactor_closed"))
+        node.update(2700)
+        self.assertEqual(node.get_telemetry_value("engine_rpm"), 0)
+
+    def test_generator_fault_stops_the_engine(self):
+        node = self._generating(10.0)
+        node.inject_fault()
+        node.handle_frame(command(GENERATOR_PROFILE, 7), 1300)
+        self.assertEqual(node.get_telemetry_value("generator_mode"), "Fault")
+        self.assertEqual(node.get_telemetry_value("engine_rpm"), 0)
+        self.assertEqual(node.get_telemetry_value("bus_current_a"), 0.0)
+        self.assertFalse(node.get_telemetry_value("main_contactor_closed"))
 
     def test_solar_child_accepts_gateway_forwarded_coordinator_heartbeat(self):
         node = ModuleNode(SOLAR_PROFILE)

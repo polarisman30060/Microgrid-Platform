@@ -291,6 +291,15 @@ class SimulatorApp:
             )
         self._update_panels()
 
+    def _pull_generator_cord(self, key: str) -> None:
+        node = self.nodes[key]
+        if isinstance(node, ModuleNode) and node.pull_cord(self._now_ms()):
+            message = "cord pulled: engine started."
+        else:
+            message = "cord pulled, but the engine did not fire: no start permit."
+        self._log_event("EVENT", f"{self.profiles[key].label} {message}")
+        self._update_panels()
+
     def _apply_node_state(self, key: str, state_name: str) -> None:
         state_by_name = {name: state for state, name in NODE_STATE_NAMES.items()}
         state = state_by_name.get(state_name)
@@ -315,9 +324,7 @@ class SimulatorApp:
                 node._power_stage_enabled = state in (3, 4)
                 node._output_connected = state in (3, 4)
                 if key == "generator" and state in (0, 1, 2):
-                    node.telemetry["generator_mode"] = "Standby"
-                    node.telemetry["engine_rpm"] = 0
-                    node.telemetry["main_contactor_closed"] = False
+                    node._stop_generator("Standby")
                 if state in (0, 1, 2):
                     for field_name in (
                         "main_contactor_closed",

@@ -156,14 +156,16 @@ The inputs cover all five ADCs, so split-rail, tank, bridge and 3-phase signals 
 
 | Interface Group | Boost (2-Ph FB-LLC) | Inverter (`120 V` / `240 V` Half-Br) | Generator | Battery (Isol. DAB) | Utility-Tie (PFC + Isol. DC-DC) |
 | --- | --- | --- | --- | --- | --- |
-| **HRTIM PWM (`J_PWM`)** | `CHA1/2, CHB1/2` (Ph1) + `CHC1/2, CHD1/2` (Ph2) (**8**) | `CHA1/2` (120 V) / `CHA1/2, CHB1/2` (240 V) (**2 / 4**, `CHC1/2` spare) | `CHA1/2..CHC1/2` (3-ph) + `CHD1/2, CHE1/2` (buck-boost) + `CHF1` (field) (**11**) | `CHA1/2, CHB1/2` (48 V) + `CHC1/2, CHD1/2` (96 V) (**8**) | `CHA1, CHB1` (PFC) + `CHC1/2, CHD1/2` (Isol. DC-DC) (**6**) |
-| **Fault Trip (`J_PWM:17 / J_GPIO:2`)** | `FLT1` (Tank OC + HV OV + drv) + `FLT3` (Mag snap-disc / E-Stop) | `FLT1` (drv + OC + GFCI) | `FLT1` (OC + driver) | `FLT1` (`I_tank`/port OC + drv) + `FLT3` (Mag snap-disc) | `FLT1` (PFC/Stg2 OC + 400V OV) + `FLT3` (Mag snap-disc) |
+| **HRTIM PWM (`J_PWM`)** | `CHA1/2, CHB1/2` (Ph1) + `CHC1/2, CHD1/2` (Ph2) (**8**) | `CHA1/2` (120 V) / `CHA1/2, CHB1/2` (240 V) (**2 / 4**, `CHC1/2` spare) | `CHA1/2, CHB1/2` (LLC bridge) (**4**) | `CHA1/2, CHB1/2` (48 V) + `CHC1/2, CHD1/2` (96 V) (**8**) | `CHA1, CHB1` (PFC) + `CHC1/2, CHD1/2` (Isol. DC-DC) (**6**) |
+| **Fault Trip (`J_PWM:17 / J_GPIO:2`)** | `FLT1` (Tank OC + HV OV + drv) + `FLT3` (Mag snap-disc / E-Stop) | `FLT1` (drv + OC + GFCI) | `FLT1` (tank OC + input/output OV + drv; **low = tripped**) + `FLT3` (E-Stop + thermal discs) | `FLT1` (`I_tank`/port OC + drv) + `FLT3` (Mag snap-disc) | `FLT1` (PFC/Stg2 OC + 400V OV) + `FLT3` (Mag snap-disc) |
 | **Sync (`J_PWM:1, 7`)** | Unused | `SCOUT` / `SCIN` (2) | Unused | Unused | Unused |
 | **Gate Enable (`J_PWM:19`)** | `GATE_EN` (1) | `GATE_EN` (1) | `GATE_EN` (1) | `GATE_EN` (1) | `GATE_EN` (1) |
-| **Analog (`J_ANALOG`)** | 9–10 (`V_96`, `V_HV+`, `V_HV-`, `I_96`, `I_400`, `2× I_res`, `T_hs`, `T_mag`, opt `I_mid`) | 6–7 (120 V) / 8–9 (240 V) (`V_HV±`, `V_ac`, `I_ac`, `I_gfci`, `T_hs`) | 13 (`V_24`, `V_96`, `3× V_ph`, `3× I_ph`, `I_bb`, `I_fld`, `T_hs`, `T_cool`, `P_oil`) | 6–7 (`I_tank`, `I_bat`, `I_96`, `V_bat`, `V_96`, `T_hs`, opt `T_mag`) | 9–10 (`V_ac`, `I_ac`, `2× I_pfc`, `V_400`, `V_96`, `I_96`, `I_tank`, `T_hs`, opt `T_mag`) |
-| **Contactors (`J_POWER_COMMS:7, 11, 3, 12, 13, 14`)** | 3 cmd + 3 fb (`Q_PRE`, `Q_ISOL`, active bleed / HV disc) | 3 cmd + 2 fb (AC line, 2-pole DC, Precharge) | 2 cmd + 2 fb (Precharge, Main) | 2 cmd + 2 fb (Precharge, Main) | 3 cmd + 3 fb (AC, Precharge, Main) |
+| **Analog (`J_ANALOG`)** | 9–10 (`V_96`, `V_HV+`, `V_HV-`, `I_96`, `I_400`, `2× I_res`, `T_hs`, `T_mag`, opt `I_mid`) | 6–7 (120 V) / 8–9 (240 V) (`V_HV±`, `V_ac`, `I_ac`, `I_gfci`, `T_hs`) | 11 (`V_in`, `2× V_96`, `I_96`, `I_in`, `I_tank`, `T_hs`, `T_xfmr`, `3× T_coil`) | 6–7 (`I_tank`, `I_bat`, `I_96`, `V_bat`, `V_96`, `T_hs`, opt `T_mag`) | 9–10 (`V_ac`, `I_ac`, `2× I_pfc`, `V_400`, `V_96`, `I_96`, `I_tank`, `T_hs`, opt `T_mag`) |
+| **Contactors (`J_POWER_COMMS:7, 11, 3, 12, 13, 14`)** | 3 cmd + 3 fb (`Q_PRE`, `Q_ISOL`, active bleed / HV disc) | 3 cmd + 2 fb (AC line, 2-pole DC, Precharge) | 3 cmd + 3 fb (blower, `Q_ISOL`, fuel valve) | 2 cmd + 2 fb (Precharge, Main) | 3 cmd + 3 fb (AC, Precharge, Main) |
 | **Fan (`J_POWER_COMMS:1, 2`)** | `FAN_PWM` + `FAN_TACH` | `FAN_PWM` + `FAN_TACH` | `FAN_PWM` + `FAN_TACH` | `FAN_PWM` + `FAN_TACH` | `FAN_PWM` + `FAN_TACH` |
-| **BMS / Engine** | — | — | `ENG_PWM1..2`, `ENG_RPM_CAP`, `ENG_IGN_EN`, `ENG_STRT_EN` | `USART2` (`BMS_TX/RX/DE`) | — |
+| **BMS / Engine** | — | — | `ENG_RPM_CAP`, `ENG_CAP2`, `ENG_IGN_EN`, opt `ENG_PWM1` (throttle) | `USART2` (`BMS_TX/RX/DE`) | — |
+
+The Generator column is the 5 kW axial-flux generator (Version 2). Its signal list is [`Generator_Module_IO_Requirements_V2.md`](./Generator_Module_IO_Requirements_V2.md).
 
 ---
 
