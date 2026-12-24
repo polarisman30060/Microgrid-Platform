@@ -120,6 +120,59 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | Isolating barrier | 0.5 mm Nomex between + and − bars, 8 mm past the copper | 1 | |
 | Heat-shrink, cable ties, wire markers | High-temperature | Set | |
 
+## 9. Enclosure, mounts and engine brackets
+
+Sizes in mm, from the [3D model](https://claude.ai/artifact/Lmi3vuCMfAyCZ9tM7RBiBo). Positions and hole sizes: [`Genset_Enclosure_Layout.md`](./Genset_Enclosure_Layout.md). About 31.5 kg before wiring, so allow 35–40 kg and **two people to lift**. Cut each hole to the part you receive.
+
+Isolator, stop buttons, plugs, fans and valve appear here for their size and place. Buy them once.
+
+### Box and mounts
+
+| Part | Size | Material | Qty | Made or bought | Fasteners |
+|---|---|---|---:|---|---|
+| Enclosure with lid | 508 x 406 x 254 (20 x 16 x 10 in), about 1.9 wall, NEMA 4 / IP65, hinged lid, tool-operated latches | Painted steel | 1 | Bought, then cut | - |
+| Back panel | 432 x 330 x 3, with a 76 x 46 lead opening | Painted steel | 1 | Bought with the box, then cut | 4 M8 flange nuts on the box's studs |
+| Cradle | Side tubes: 2 off 50 x 30 x 4, 294 long. Cross tubes: 2 off 30 x 30 x 4, 220 long. Welded, 280 wide overall | Mild steel, painted | 1 | Made: saw, drill, weld | - |
+| Cradle strap | 60 x 20 x 6, two 9 mm holes 29.5 apart | Steel | 4 | Made: saw, drill | Each: 1 M8 x 30 through the end plate, 1 M8 x 50 through the cross tube, locking nuts |
+| Rubber mount | 40 dia x 30, M8 female both ends, captive (fail-safe), about 10 kg each | Rubber and steel | 4 | Bought | Each: 1 M8 x 60 from below, 1 M8 x 16 from inside |
+| Load plate | 36 x 36 x 3, one 9 mm hole | Steel | 4 | Made: saw, drill | With the M8 x 16 |
+| Lead duct | 80 x 50 outside, 4 wall, 51.5 long, flange 106 x 68 x 5 | ABS, flame-retardant if possible | 1 | Printed | 4 M5 x 16 with nuts |
+| Lead duct seal | 82 x 52 ring, 22 thick before trimming to the rim | Silicone sponge | 1 | Cut by hand | Glued to the duct |
+| Heat shield | 480 x 236 x 1.5, stands 25 off the engine side | Aluminium 6061 | 1 | Laser-cut | 4 M5 x 25 hex spacers, 8 M5 x 10 |
+| Earth strap | 16 mm2 tinned braid, about 110 long, M6 lugs | Copper | 1 | Bought | M6 x 10 to the front end plate, M6 x 16 and nut through the box floor |
+| Earth leads | 6 mm2, for lid, panel, shelf, heatsink, cradle, rim | Copper | 6 | Bought | M5 or M6 lugs on bare metal |
+| Breather drain plug | M12, lowest floor corner | - | 1 | Bought | - |
+
+**End plates changed:** the old M5 holes in the top edge are gone. Each plate has two new 9 mm holes and wider, lower shoulders. Plates already cut to the old drawing do not fit the cradle.
+
+### Outside of the box
+
+| Part | Size or type | Qty | Where | Fasteners |
+|---|---|---:|---|---|
+| Heatsink | 300 x 250 x 45 aluminium, 10 base, fins vertical, 0.13 C/W or better with fans | 1 | Left side, closing a 276 x 212 opening on a foam gasket | 12 M5 x 10 from inside |
+| Fan plate | 300 x 190 x 2 aluminium, two 114 openings, laser-cut | 1 | On the fin tips | Small screws into the fins |
+| Fan with guard | 120 x 120 x 25, 24 V, speed output, splash-proof | 2 | Fan plate, blowing in | Fan screws |
+| Emergency stop | 22 mm latching, two forced-open contacts, IP65 | 2 | Rear, and right side toward the rear | Own nut |
+| Reset button | 22 mm illuminated, 24 V, IP65 | 1 | Rear, beside the stop | Own nut |
+| DC isolator | Lockable, 2-pole, at least 400 V DC and 32 A | 1 | Rear | Own screws |
+| 96 V plug | 2-pole, locking, 100 A, 16 mm2, with interlock pins (TE HVA 1200 class) | 1 | Rear | Own screws |
+| CAN plug | M12 A-coded 5-pin: 1 CAN 0 V, 2 permit +24 V, 3 permit return, 4 CAN H, 5 CAN L, shield to shell | 1 | Rear | Own nut |
+| Cable gland | M20, IP68 | 6 | Floor, engine edge | Own nut |
+
+Glands, left to right seen from above with the engine at the bottom: throttle servo, fuel valve, ignition cut-off, speed sensor 1, speed sensor 2, blower with both 60 C air switches. The PT1000 sensors and the 100 C coil heat switches come up with the coil leads, through the duct.
+
+### On the engine
+
+| Part | Size | Qty | Made or bought | Fasteners |
+|---|---|---:|---|---|
+| Throttle servo | 40 x 20 x 38, 6 V, waterproof, metal gears, 20 kg-cm | 1 | Bought | Own screws |
+| Servo bracket | 70 x 60 x 3 aluminium | 1 | Laser-cut | 2 M6 x 12 |
+| Spring link to governor arm | M3 rod, ball ends, compression spring, 85 long | 1 | Bought | - |
+| Fuel valve | 24 V DC, normally closed, 1/4 in hose | 1 | Bought | 2 M5 x 8 |
+
+The servo, bracket and arm positions are rough: the engine is a stand-in. Make a card template on the real engine.
+
+The wiring also needs one more emergency stop, away from the machine: see [`Genset_Enclosure_Layout.md`](./Genset_Enclosure_Layout.md#before-buying-or-cutting).
 
 ## Before ordering
 
@@ -128,3 +181,4 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 3. **After an engineer has reviewed the board:** the signal board and its parts.
 4. **After the electrician has checked them:** isolator, breaker, insulation monitor, 96 V plug and shutdown parts.
 5. Read every rating marked "confirm" in the maker's datasheet.
+6. **Measure the real engine first.** The 3D model uses a simple stand-in with no fuel tank or muffler.

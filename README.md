@@ -49,6 +49,7 @@ The Coordinator firmware transmits its normal heartbeat and parses Battery 0 ide
   - [Parts list](hardware/generator_converter/Generator_Converter_BOM.md)
   - [Build guide: signal board](hardware/generator_converter/Signal_Board/Assembly_Guide.md)
   - [Build guide: enclosure and wiring](hardware/generator_converter/Genset_Enclosure_and_Wiring_Guide.md)
+  - [Enclosure layout and openings](hardware/generator_converter/Genset_Enclosure_Layout.md)
   - [Generator signal board: circuit, trips and scaling](hardware/generator_converter/Signal_Board/README.md)
   - [Signal board EasyEDA Pro project](hardware/generator_converter/Schematic/Generator_Signal_Board/)
 - [Battery galvanic isolation & DAB topology study](hardware/Battery_Isolation_Topology_Study.md)

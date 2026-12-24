@@ -1,16 +1,16 @@
 # Integrated Genset: Enclosure, Wiring and First Run
 
-Status: Rev 0.1 draft (2026-12-24). **Nothing has been built yet.** Do this after the [transformer, inductor and power stage](./Generator_Converter_Build_Guide.md) and the [signal board](./Signal_Board/Assembly_Guide.md). Connections: [`Genset_Integration.md`](./Genset_Integration.md). Parts and sizes: [BOM](./Generator_Converter_BOM.md), Section 9.
+Status: Rev 0.1 draft (2026-12-24). **Nothing has been built yet.** Do this after the [transformer, inductor and power stage](./Generator_Converter_Build_Guide.md) and the [signal board](./Signal_Board/Assembly_Guide.md). Connections: [`Genset_Integration.md`](./Genset_Integration.md). Parts: [BOM](./Generator_Converter_BOM.md), Section 9. Positions and hole sizes: [`Genset_Enclosure_Layout.md`](./Genset_Enclosure_Layout.md).
 
 > **This can kill.** The generator side is live whenever the shaft turns, and the capacitors stay charged after it stops. Have an electrician do or check the wiring, and an engineer check the finished unit before its first run.
 
 ## 1. Prepare the box
 
-1. Mark every opening from the 3D model, with the lid and panel removed. Double-check left and right: the heatsink side, the operator side (rear) and the engine side are all different.
+1. Mark every opening from the [layout](./Genset_Enclosure_Layout.md) and the [3D model](https://claude.ai/artifact/Lmi3vuCMfAyCZ9tM7RBiBo), with the lid and panel removed. Double-check left and right: the heatsink side, the operator side (rear) and the engine side are all different.
 2. Cut the heatsink opening, the floor opening for the generator leads, and the holes for glands, buttons, plugs and the isolator handle.
 3. File every edge smooth. Paint cut steel, but leave bare metal under each earth stud.
 4. Weld and paint the cradle, then fit it to the generator's end plates with its rubber mounts.
-5. Fit the box to the mounts, empty. Check that the lid opens fully and nothing touches the engine, blower or ducts.
+5. Fit the box to the mounts, empty. The finished box weighs 35–40 kg: **two people to lift**. Check that the lid opens fully and nothing touches the engine, blower or ducts.
 
 ## 2. Fit the panel on the bench
 
