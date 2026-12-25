@@ -1,0 +1,107 @@
+Qty A,Qty B,Value,Manufacturer,Manufacturer part,LCSC part,Stock and price,Designators
+4,4,2x10 2.54 mm socket,XFCN,PM254V-12-20-H85,C46595987,unchecked,J_ANALOG J_GPIO J_PWM J_POWER_COMMS
+1,1,"24 V logic in, 2-way 5.08 mm",Phoenix Contact,1715721,C480516,unchecked,J_AUX
+1,1,"3 A fuse, holder",Littelfuse,0154003.DR,C206912,unchecked,F1
+2,2,SMBJ28A,,SMBJ28A,C151845,unchecked,D1 D40
+1,1,22uF 50V,PANASONIC,EEEFK1H220P,C128458,unchecked,C1
+9,13,100nF 50V,SAMSUNG,CL21B104KBCNNNC,C1711,unchecked,C2 C13 C15 C23 C25 C33 C35 C43 C45 C53 C55 C63 C65
+1,1,Traco TSR 1-2450,,TSR 1-2450,C9900016002,unchecked,U1
+1,1,22uF 10V,SAMSUNG,CL31A226KAHNNNE,C12891,unchecked,C3
+45,56,100nF,SAMSUNG,CL21B104KBCNNNC,C1711,unchecked,C4 C6 C11 C21 C31 C41 C51 C61 C68 C69 C70 C71 C72 C73 C74 C75 C76 C80 C81 C91 C92 C102 C103 C113 C114 C124 C125 C135 C136 C143 C147 C148 C158 C159 C166 C169 C172 C178 C181 C193 C194 C195 C197 C198 C199 C200 C203 C206 C208 C209 C210 C212 C214 C215 C216 C220
+1,1,TI TLV76133 3.3 V LDO,TI,TLV76133DCYR,C7527500,unchecked,U2
+4,4,10uF 10V,,CL21A106KAYNNNE,C2980800,unchecked,C5 C176 C211 C213
+1,1,LED green,KENTO,KT-0805G,C2297,unchecked,D2
+14,18,1k,YAGEO,RC0805FR-071KL,C95781,unchecked,R1 R11 R21 R31 R41 R51 R61 R68 R72 R159 R162 R165 R177 R201 R204 R207 R209 R240
+4,6,Murata MGJ2D241505SC,muRata,MGJ2D241505SC,C22409301,unchecked,PS1 PS2 PS3 PS4 PS5 PS6
+4,6,4.7uF 50V,SAMSUNG,CL31B475KBHNNNE,C51205,unchecked,C7 C17 C27 C37 C47 C57
+11,15,47,YAGEO,RC0805FR-0747RL,C114541,unchecked,R2 R4 R12 R14 R22 R24 R32 R34 R42 R44 R52 R54 R74 R210 R212
+33,40,10k,YAGEO,RC0805FR-0710KL,C84376,unchecked,R3 R5 R10 R13 R15 R20 R23 R25 R30 R33 R35 R40 R43 R45 R50 R53 R55 R60 R62 R63 R64 R69 R71 R73 R75 R169 R176 R179 R198 R205 R211 R216 R217 R219 R220 R222 R223 R225 R238 R239
+8,12,100pF,SAMSUNG,CL21C101JBANNNC,C1790,unchecked,C8 C9 C18 C19 C28 C29 C38 C39 C48 C49 C58 C59
+4,6,TI UCC21750DW,TI,UCC21750DWR,C5216339,unchecked,U_GD1 U_GD2 U_GD3 U_GD4 U_GD5 U_GD6
+17,23,1uF,SAMSUNG,CL21B105KBFNNNE,C28323,unchecked,C10 C20 C30 C40 C50 C60 C78 C83 C89 C94 C100 C105 C111 C116 C122 C127 C133 C138 C145 C150 C156 C161 C175
+8,12,10uF 35V,muRata,GRM31CR6YA106KA12L,C162491,unchecked,C12 C14 C22 C24 C32 C34 C42 C44 C52 C54 C62 C64
+8,12,10 2512,YAGEO,RC2512FK-0710RL,C137032,unchecked,R6 R8 R16 R18 R26 R28 R36 R38 R46 R48 R56 R58
+8,12,4.7 2512,YAGEO,RC2512FK-074R7L,C878096,unchecked,R7 R9 R17 R19 R27 R29 R37 R39 R47 R49 R57 R59
+4,6,SMBJ18CA (bidirectional),元基,SMBJ18CA,C127557,unchecked,D3 D7 D11 D15 D19 D23
+4,6,33pF C0G,,as value / to choose,,unchecked,C16 C26 C36 C46 C56 C66
+6,8,BAT54,Doeshare,BAT54,C2931736,unchecked,D4 D8 D12 D16 D20 D24 D27 D28
+4,6,"MMSZ4682 2.7 V zener, reversed",,as value / to choose,,unchecked,D5 D9 D13 D17 D21 D25
+4,6,STTH112U 1200 V,ST,STTH112U,C56792,unchecked,D6 D10 D14 D18 D22 D26
+4,6,"Gate, 3-way 7.62 mm 500 V (G, KS, D)",Phoenix Contact,1731734,C480591,unchecked,J_G1 J_G2 J_G3 J_G4 J_G5 J_G6
+1,1,4.7k,YAGEO,RC0805FR-074K7L,C60816,unchecked,R65
+1,1,470,YAGEO,RC0805FR-07470RL,C114564,unchecked,R66
+1,1,1.5nF C0G,SAMSUNG,CL21C152JBFNNNE,C159768,unchecked,C67
+1,1,47k,YAGEO,RC0805FR-0747KL,C126351,unchecked,R67
+1,1,TI SN74LVC1G74DCU,TI,SN74LVC1G74DCUR,C70285,unchecked,U_LATCH
+10,12,100,YAGEO,RC0805FR-07100RL,C105577,unchecked,R70 R86 R96 R106 R116 R126 R136 R146 R156 R218 R221 R224
+1,1,LED red,KENTO,KT-0805R,C2295,unchecked,D29
+1,1,TI SN74LVC1G11DBV,TI,SN74LVC1G11DBVR,C22046,unchecked,U_AND
+1,1,TI SN74LVC1G00DBV,,as value / to choose,,unchecked,U_COIL
+4,4,100k,YAGEO,RC0805FR-07100KL,C96346,unchecked,R76 R228 R232 R236
+5,6,TI OPA2376AID,TI,OPA2376AIDRG4,C2060615,unchecked,U_OA1 U_OA2 U_OA3 U_OA5 U_OA6 U_OA4
+6,8,TI AMC3330DWE,,as value / to choose,,unchecked,U_VP U_VN U_VPB U_VNB U_V1 U_V1L U_V2 U_V2L
+22,30,1nF,SAMSUNG,CL21C102JBCNNNC,C1791,unchecked,C77 C79 C82 C88 C90 C93 C99 C101 C104 C110 C112 C115 C121 C123 C126 C132 C134 C137 C144 C146 C149 C155 C157 C160 C168 C171 C174 C182 C202 C205
+24,32,30.9k 0.1% 1206,,as value / to choose,,unchecked,R77 R78 R79 R80 R87 R88 R89 R90 R97 R98 R99 R100 R107 R108 R109 R110 R117 R118 R119 R120 R127 R128 R129 R130 R137 R138 R139 R140 R147 R148 R149 R150
+6,8,499 0.1%,,as value / to choose,,unchecked,R81 R91 R101 R111 R121 R131 R141 R151
+13,18,10nF C0G,SAMSUNG,CL21C103JBFNNNE,C27071,unchecked,C84 C87 C95 C98 C106 C109 C117 C120 C128 C131 C139 C142 C151 C154 C162 C165 C196 C207
+21,21,10.0k 0.1%,YAGEO,RT0805BRD0710KL,C110775,unchecked,R82 R84 R92 R94 R102 R104 R112 R114 R166 R167 R181 R183 R185 R187 R188 R191 R192 R195 R196 R206 R208
+12,16,15.0k 0.1%,YAGEO,RT0805BRD0715KL,C728642,unchecked,R83 R85 R93 R95 R103 R105 R113 R115 R123 R125 R133 R135 R143 R145 R153 R155
+14,18,100pF C0G,SAMSUNG,CL21C101JBANNNC,C1790,unchecked,C85 C86 C96 C97 C107 C108 C118 C119 C129 C130 C140 C141 C152 C153 C163 C164 C179 C180
+4,8,20.0k 0.1%,,as value / to choose,,unchecked,R122 R124 R132 R134 R142 R144 R152 R154
+1,1,"DC sense, 5-way 7.62 mm 500 V: + module, + bus, HV_MID, - module, - bus",,as value / to choose,,unchecked,J_DC
+1,1,"L1 sense, 2-way 7.62 mm 500 V: inverter side, line side",,as value / to choose,,unchecked,J_AC1
+0,1,"L2 sense, 2-way 7.62 mm 500 V: inverter side, line side",,as value / to choose,,unchecked,J_AC2
+1,1,"LEM HO 50-S-0100, L1 inductor (+Uc, 0V, Uout, Uref, OCD)",,as value / to choose,,unchecked,J_IL1
+3,5,2.00k 0.1%,,as value / to choose,,unchecked,R157 R160 R163 R199 R202
+3,5,3.00k 0.1%,,as value / to choose,,unchecked,R158 R161 R164 R200 R203
+2,3,220pF C0G,,as value / to choose,,unchecked,C167 C173 C201
+1,1,"LEM HO 50-S-0100, L1 output (+Uc, 0V, Uout, Uref, OCD)",,as value / to choose,,unchecked,J_IO1
+1,2,2.2nF C0G,,as value / to choose,,unchecked,C170 C204
+1,1,"LEM HO 50-S-0100, balancer, 10 turns (+Uc, 0V, Uout, Uref, OCD)",,as value / to choose,,unchecked,J_IBAL
+1,1,10,YAGEO,RC0805FR-0710RL,C96347,unchecked,R168
+15,15,10nF,SAMSUNG,CL21B103KBANNNC,C1710,unchecked,C177 C184 C185 C186 C187 C188 C189 C190 C191 C192 C219 C222 C224 C226 C227
+1,1,"LEM CTSR 0.3-P on its own carrier, 4-way: +5 V, 0 V, Uout, Uref",,as value / to choose,,unchecked,J_LEAK
+3,3,1M,,as value / to choose,,unchecked,R170 R171 R178
+2,2,100k 0.1%,,as value / to choose,,unchecked,R172 R174
+2,2,255k 0.1%,,as value / to choose,,unchecked,R173 R175
+1,1,BAT54S,,BAT54S,C268450,unchecked,D30
+1,1,1uF film 50V,,as value / to choose,,unchecked,C183
+2,2,2N7002,,2N7002,C414014,unchecked,Q_LKT Q_FAN
+1,1,2.55k 0.1%,,as value / to choose,,unchecked,R180
+1,1,4.22k 0.1%,,as value / to choose,,unchecked,R182
+1,1,38.3k 0.1%,,as value / to choose,,unchecked,R184
+2,2,1.80k 0.1%,,as value / to choose,,unchecked,R186 R189
+2,2,5.90k 0.1%,,as value / to choose,,unchecked,R190 R193
+2,2,1.50k 0.1%,YAGEO,RT0805BRD071K5L,C126687,unchecked,R194 R197
+6,8,TI TLV3502AID,TI,TLV3502AIDR,C131165,unchecked,U_W1 U_W2 U_W3 U_W4 U_W5 U_W6 U_W7 U_W8
+6,8,BAT54A,onsemi,BAT54ALT1G,C92068,unchecked,D31 D32 D33 D34 D35 D36 D37 D38
+0,1,"LEM HO 50-S-0100, L2 inductor (+Uc, 0V, Uout, Uref, OCD)",,as value / to choose,,unchecked,J_IL2
+0,1,"LEM HO 50-S-0100, L2 output (+Uc, 0V, Uout, Uref, OCD)",,as value / to choose,,unchecked,J_IO2
+2,2,"NTC 10k B3950, 2-way",JST,B2B-PH-K-S(LF)(SN),C131337,unchecked,J_NTC_HS J_NTC_L
+1,1,ADI ADuM6020-5BRIZ,,as value / to choose,,unchecked,U_SPS
+1,1,TI ISO1042DWV,,as value / to choose,,unchecked,U_SYNC
+1,1,NUP2105LT1G,,as value / to choose,,unchecked,D39
+1,1,"Termination link, 2-way: fit at both ends of the pair only",,as value / to choose,,unchecked,J_TERM
+2,2,60.4,,as value / to choose,,unchecked,R213 R214
+1,1,4.7nF 100V,,as value / to choose,,unchecked,C217
+2,2,"Sync pair, 3-way: high, 0 V, low",,as value / to choose,,unchecked,J_SYNC1 J_SYNC2
+1,1,"24 V coil supply (E-Stop switched), 2-way",Phoenix Contact,1715721,C480516,unchecked,J_COIL_IN
+1,1,"5 A fuse, holder",Littelfuse,0154005.DR,C206916,unchecked,F2
+1,1,100uF 50V,ROQANG,VT1H101M0810,C141428,unchecked,C218
+1,1,"Thermal discs in series, 2-way",Phoenix Contact,1715721,C480516,unchecked,J_THERM
+1,1,"External trip contact, e.g. shared leakage sensor (link if absent), 2-way",,as value / to choose,,unchecked,J_EXT
+1,1,4.3k 1206,YAGEO,RC1206FR-074K3L,C137264,unchecked,R215
+1,1,Vishay SFH615A-3,VISHAY,SFH615A-3X009T,C499481,unchecked,U_EST
+1,1,TI SN74AHCT125,TI,SN74AHCT125DR,C155176,unchecked,U_BUF
+3,3,"onsemi NTD5C688NL (N-channel, 60 V)",onsemi,NTD5C688NLT4G,C887710,unchecked,Q_C1 Q_C2 Q_C3
+3,3,SMBJ33A,,SMBJ33A,C184271,unchecked,D41 D42 D43
+1,1,"K_AC coil, 2-way",,as value / to choose,,unchecked,J_COIL1
+1,1,"K_DC coil, 2-way",,as value / to choose,,unchecked,J_COIL2
+1,1,"K_PRE coil, 2-way",,as value / to choose,,unchecked,J_COIL3
+1,1,"K_AC mirror contact, 2-way",,as value / to choose,,unchecked,J_FB1
+6,6,4.7k 1206,YAGEO,RC1206FR-074K7L,C137262,unchecked,R226 R227 R230 R231 R234 R235
+3,3,1uF 50V,SAMSUNG,CL21B105KBFNNNE,C28323,unchecked,C221 C223 C225
+3,3,13k,YAGEO,RC0805FR-0713KL,C137592,unchecked,R229 R233 R237
+1,1,"K_DC mirror contact, 2-way",,as value / to choose,,unchecked,J_FB2
+1,1,"K_PRE mirror contact, 2-way",,as value / to choose,,unchecked,J_FB3
+1,1,"Heatsink fan, 4-way: 0 V, +24 V, tach, PWM",MOLEX,470531000,C240840,unchecked,J_FAN

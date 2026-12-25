@@ -98,10 +98,10 @@ Software overload trip, starting values: hold 20 A forever, trip when the sum of
 | :--- | :--- | :--- |
 | Firmware current clamp | 60 A peak | Control loop. Trips if the output also stays below half voltage for 10 ms, so a motor start does not count |
 | **Hardware overcurrent** | **85 A peak**, either direction | Comparator → latch → all gates off |
-| Shorted switch | ~180 A cold, ~145 A hot [C] | `UCC21750` drivers → latch |
+| Shorted switch | ~206 A cold, ~163 A hot [C] | `UCC21750` drivers → latch |
 | Either rail too high | 218 V | Comparator → latch |
 | Output voltage too high | 190 V, 100 µs filter | Comparator → latch |
-| Leakage to earth | 30 mA (decision 5) | Comparator → latch |
+| Leakage to earth | 32 mA RMS at 60 Hz; 120 mA DC. Firmware trips at 30 mA DC | Comparator → latch |
 | E-Stop, thermal disc | 24 V chain opens | AND gate and `FLT3_AUX` |
 
 **Dead short at the voltage peak [S]:**
@@ -109,9 +109,9 @@ Software overload trip, starting values: hold 20 A forever, trip when the sum of
 | Case | Switch and inductor peak | Result |
 | :--- | ---: | :--- |
 | Firmware working | 69 A | Held at the clamp |
-| **Firmware frozen** | **91 A** | Hardware latched off after 83 µs |
+| **Firmware frozen** | **91 A** (100 A with worst tolerances) | Hardware latched off after 83 µs |
 
-So 85 A sits above the worst normal peak (69 A), and 91 A is far below the switch's 323 A pulse rating. The inductor gives the slow current rise that makes this safe; the 3.5 µs current sensor is fast enough. The filter capacitor alone puts a ~300 A spike into the short. That passes through `K_AC`, not the switches.
+So 85 A sits above the worst normal peak (69 A), and even 100 A is far below the switch's 323 A pulse rating. The inductor gives the slow current rise that makes this safe; the 3.5 µs current sensor is fast enough. The filter capacitor alone puts a ~300 A spike into the short. That passes through `K_AC`, not the switches.
 
 **Shorted upper switch.** This is the worst failure, because turning the gates off does nothing. The output rang to 466 V and then stayed at **200 V DC on the house wiring** until a contactor opened [S]. Three things are required:
 1. The hardware latch must drop `K_AC` and `K_DC` directly, not through firmware.
@@ -128,7 +128,7 @@ House loads still see up to 200 V DC for the 10–25 ms the contactors take.
 
 - With Neutral bonded to Earth at `HV_MID`, ordinary GFCI outlets and breakers should work downstream.
 - **A current sensor around L and N works for a single module only.** Paralleled modules share the neutral by cable resistance, not by control, so each would see a false imbalance. Paralleled groups need one sensor around the common output, with its trip wired to every module.
-- The sensor must see DC as well as AC, because this design can put DC on the output. `LEM CTSR 0.3-P` does, has a test input, and passes 20 mm of cable.
+- The sensor must see DC as well as AC, because this design can put DC on the output. `LEM CTSR 0.3-P` does, has a test input, and passes 20 mm of cable. Its zero can be off by 24 mA, so only firmware can trip at 30 mA DC, after zeroing it.
 - 30 mA does **not** protect people the way a 5 mA GFCI does. Use GFCI outlets for that.
 - An earth fault on `HV+` or `HV-` is a direct short of that rail. The rail fuses clear it.
 
@@ -144,9 +144,9 @@ House loads still see up to 200 V DC for the 10–25 ms the contactors take.
 
 **First start.** All modules in a group close `K_AC` while the output is dead and still at 0 V, then ramp up together over 100 ms. Starting them one at a time would put the whole house on the first module.
 
-1. Check both sides: rails, output dead, contact feedback open, sensors zeroed, leakage sensor self-test.
+1. Check both sides: rails, output dead, contact feedback open, sensors zeroed, leakage sensor self-test. Then clear the latch: a set latch holds every contactor open.
 2. Close `K_PRE`, wait for the rails to match, close `K_DC`, open `K_PRE`.
-3. Clear the latch, confirm sync, close `K_AC`, ramp.
+3. Confirm sync, close `K_AC`, ramp.
 
 **Joining a live output:** match within 5 V and 1° measured across `K_AC`, then close it.
 **If the line side is live and no inverter in the group is running, never close.** Something else is feeding the house.
