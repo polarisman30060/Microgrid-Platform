@@ -1,10 +1,12 @@
 # Utility-Tie Charger Signal Board
 
-Status: Rev 0.1 (2026-12-25). Circuit written and checked by script only. **No schematic or PCB drawn, no engineer's review, nothing built.** Belongs to the [utility-tie charger](../Utility_Tie_Architecture.md).
+Status: Rev 0.1 prototype (2026-12-25). The circuit, schematic and PCB layout are done, and EasyEDA's checks show 0 errors and 0 open connections. **Do not order it yet:** no engineer has reviewed it ([review list](./Engineer_Review.md)), and nothing is built or bench tested. Belongs to the [utility-tie charger](../Utility_Tie_Architecture.md).
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips and coil drivers. No power current flows through it.
 
 **The circuit itself is [`signal_board_netlist.py`](./signal_board_netlist.py):** every part, value and connection, plus the checks. With `--write` it makes [`signal_board_netlist.json`](./signal_board_netlist.json) for drawing the schematic in EasyEDA, and the parts list [`Utility_Tie_Signal_Board_BOM.csv`](./Utility_Tie_Signal_Board_BOM.csv) (440 parts). Change the Python file first, then rerun it.
+
+**Schematic and PCB:** open [`Utility_Tie_Signal_Board.eprj3`](../Schematic/Utility_Tie_Signal_Board/Utility_Tie_Signal_Board.eprj3) in EasyEDA Pro (14 pages). The schematic and the PCB were each compared with the netlist pin by pin.
 
 Gate drives, trip logic, voltage sensing, coil drivers and contact inputs come from the [generator](../../generator_converter/Signal_Board/README.md) and Boost signal boards. Their notes on parts to get right, and on clearing a trip, apply here too.
 
@@ -73,11 +75,10 @@ Build the whole board. Leave `J_G5`, `J_G6` and `J_CT2` unconnected, keep `PWM_D
 
 ## Open items
 
-1. Have a power-electronics engineer review the trips, the isolation spacing and the loose link-sense wire ([architecture §5](../Utility_Tie_Architecture.md)).
+1. Have a power-electronics engineer review the trips, the isolation spacing and the loose link-sense wire: [review list](./Engineer_Review.md).
 2. Fuse the line and link sense wires at their taps. **The line sense wires stay live until the breaker is off.**
 3. Set the shorted-switch trip with a double-pulse test. Confirm the current sensor's zero error; 25 mV is assumed.
-4. LCSC numbers are missing for `AMC3330DWER`, the 110 kΩ and 41.2 kΩ divider resistors, and the 6.19 kΩ and 2.74 kΩ resistors. Prices and stock are unchecked.
-5. Draw the schematic and PCB in EasyEDA on the owner's PC, then compare them with the netlist pin by pin.
+4. The 6.19 kΩ 0.1% resistor, `RT0805BRD076K19L`, is not in EasyEDA's library and has no LCSC number. EasyEDA lists `C2999368` for `AMC3330DWER`, `C870372` for 110 kΩ, `C870727` for 41.2 kΩ and `C865380` for 2.74 kΩ. The parts list does not show these four yet. Prices and stock are unchecked.
 
 ## Datasheets used
 

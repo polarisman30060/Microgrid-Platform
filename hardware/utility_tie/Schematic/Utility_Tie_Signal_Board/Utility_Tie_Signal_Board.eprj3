@@ -1,0 +1,213 @@
+{
+  "name": "Utility_Tie_Signal_Board",
+  "owner_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "creator_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "created_at": "2026-12-24 16:55:05",
+  "updated_at": "2026-12-24 16:55:05",
+  "modifier_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "90f1f4e2ab1e4182": {
+        "uuid": "90f1f4e2ab1e4182",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "c5c20400d2ce4605": {
+        "uuid": "c5c20400d2ce4605",
+        "name": "Schematic1",
+        "board": "90f1f4e2ab1e4182",
+        "source": "",
+        "version": "1798235591914",
+        "updateTime": 1798235591914
+      }
+    },
+    "sheets": {
+      "24b4ca857ed44ee4": {
+        "uuid": "24b4ca857ed44ee4",
+        "title": "1 Control card headers + power",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798235405399",
+        "updateTime": 1798235405399
+      },
+      "8d032211bfdc4c7a": {
+        "uuid": "8d032211bfdc4c7a",
+        "title": "10 Link and line voltages",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798235591914",
+        "updateTime": 1798235591914
+      },
+      "db5a62328cc5407c": {
+        "uuid": "db5a62328cc5407c",
+        "title": "11 Currents",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798235456667",
+        "updateTime": 1798235456667
+      },
+      "520dc9df3376e4ab": {
+        "uuid": "520dc9df3376e4ab",
+        "title": "12 Trip comparators",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798235460777",
+        "updateTime": 1798235460777
+      },
+      "4393c750a4754ca2": {
+        "uuid": "4393c750a4754ca2",
+        "title": "13 Safety chain + coil drivers",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 13,
+        "source": "",
+        "version": "1798235461647",
+        "updateTime": 1798235461647
+      },
+      "39b3ebe78a9d45c9": {
+        "uuid": "39b3ebe78a9d45c9",
+        "title": "14 Contact feedback + fans",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 14,
+        "source": "",
+        "version": "1798235462613",
+        "updateTime": 1798235462613
+      },
+      "9c54c88d3fbd4e53": {
+        "uuid": "9c54c88d3fbd4e53",
+        "title": "2 Gate drive Q1",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798235005900",
+        "updateTime": 1798235005900
+      },
+      "c750ea23289b41bc": {
+        "uuid": "c750ea23289b41bc",
+        "title": "3 Gate drive Q2",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798235010915",
+        "updateTime": 1798235010915
+      },
+      "95c6bccc9e0f4bf0": {
+        "uuid": "95c6bccc9e0f4bf0",
+        "title": "4 Gate drive Q3",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798235015883",
+        "updateTime": 1798235015883
+      },
+      "52dedcc5b9d84746": {
+        "uuid": "52dedcc5b9d84746",
+        "title": "5 Gate drive Q4",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798235585169",
+        "updateTime": 1798235585169
+      },
+      "eb3ecce614bb44a5": {
+        "uuid": "eb3ecce614bb44a5",
+        "title": "6 Gate drive Q5",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798235025895",
+        "updateTime": 1798235025895
+      },
+      "33c91a7e9cb3423b": {
+        "uuid": "33c91a7e9cb3423b",
+        "title": "7 Gate drive Q6",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798235587038",
+        "updateTime": 1798235587038
+      },
+      "1c27872d80854cdb": {
+        "uuid": "1c27872d80854cdb",
+        "title": "8 Trip logic, NTCs, op amps",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798235458776",
+        "updateTime": 1798235458776
+      },
+      "89ef6412d9af4199": {
+        "uuid": "89ef6412d9af4199",
+        "title": "9 96 V voltages",
+        "schematic_uuid": "c5c20400d2ce4605",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798235459760",
+        "updateTime": 1798235459760
+      }
+    },
+    "pcbs": {
+      "bf71c03587704c92": {
+        "uuid": "bf71c03587704c92",
+        "title": "PCB1",
+        "board": "90f1f4e2ab1e4182",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798236002932",
+        "updateTime": 1798236002932
+      }
+    },
+    "panels": {
+      "8137e06ad7f349a8": {
+        "uuid": "8137e06ad7f349a8",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "5eefa1b064334308bf1ec93bd3e8ecfe"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "423ab064b9c09b70",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "default_sheet": "423ab064b9c09b70"
+}

@@ -58,7 +58,7 @@ Status: Rev 0.1 draft (2026-12-25), for the [recommended design](./Utility_Tie_A
 
 | Part | Type | Qty | Unit USD | Notes |
 | :--- | :--- | ---: | ---: | :--- |
-| Signal board | [Circuit](./Signal_Board/README.md) done, PCB not drawn | 1 | | |
+| Signal board | [Circuit](./Signal_Board/README.md) and [PCB](./Schematic/Utility_Tie_Signal_Board/README.md) drawn, prototype, not reviewed | 1 | | |
 | Signal board parts | [`Utility_Tie_Signal_Board_BOM.csv`](./Signal_Board/Utility_Tie_Signal_Board_BOM.csv) | Set | | 440 parts |
 | Fuses for the line and link sense wires | 1 A, ≥ 500 V AC/DC, in-line, at the tap | 4 | | Choose |
 | Control card | [Own parts list](../STM32_control_card/STM32_Control_Card_BOM.md) | 1 | 75.50 | |
