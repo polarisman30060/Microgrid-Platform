@@ -1,6 +1,6 @@
 # 2.5 kW Battery Converter: Bill of Materials
 
-Status: Rev 0.1 draft (2026-12-25). One converter. **Do not order yet:** the [owner's decisions](./Battery_Converter_Architecture.md) (§11) and an engineer's review come first.
+Status: Rev 0.1 draft (2026-12-25). One converter. **Do not order yet:** an engineer's review comes first. The owner accepted the [four decisions](./Battery_Converter_Architecture.md) (§11) on 2026-12-25.
 
 - **No price or stock was checked for this list.** Prices shown are copied from the Boost or Generator list (Boost: 2026-11-22) and may be out of date. Blank = unchecked.
 - **Choose** = a type to match, not a checked part number.
@@ -42,13 +42,11 @@ Status: Rev 0.1 draft (2026-12-25). One converter. **Do not order yet:** the [ow
 | Pre-charge button and resistor | 47 Ω, 25 W, momentary button rated 60 VDC, 2 A | 1 | | Choose. 7.5 J per use |
 | 96 V bus discharge relay and 8.2 Ω resistor | | 1 | | Startup node only; in the system bank list |
 
-If the owner keeps `Q_PRE`, add one DC contactor and a 22–50 Ω, 50 W resistor. If the owner wants an automatic pack connection, replace the battery switch with a second main contactor and a small pre-charge relay.
-
 ## 4. Circuit boards and sensors
 
 | Part | Type | Qty | Unit USD | Notes |
 | :--- | :--- | ---: | ---: | :--- |
-| Signal board | Not designed yet | 1 | | After the owner agrees |
+| Signal board | [Parts list](./Signal_Board/Battery_Signal_Board_BOM.csv), 445 parts | 1 | | Circuit checked by script; schematic and PCB not drawn |
 | Control card | Rev 2.1, [own list](../STM32_control_card/STM32_Control_Card_BOM.md) | 1 | 75.50 | Price from the Generator list; plus its PCB |
 | Pack current sensor | LEM `HO 100-S-0100` | 1 | | Generator part |
 | Bus current sensor | LEM `HO 50-S-0100` | 1 | 19.99 | Boost part |

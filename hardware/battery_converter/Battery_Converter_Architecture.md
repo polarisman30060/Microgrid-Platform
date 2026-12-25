@@ -4,7 +4,7 @@ Status: Rev 0.1 prototype design (2026-12-25). **Calculated and simulated only. 
 
 Checks: [`dab_verify.py`](./Simulations/dab_verify.py) (operating range) and [`dab_spice.py`](./Simulations/dab_spice.py) (circuit, soft-start and faults). Parts: [`Battery_Converter_BOM.md`](./Battery_Converter_BOM.md). Changes needed in shared documents: [`Proposed_Shared_Changes.md`](./Proposed_Shared_Changes.md).
 
-**Waiting for the owner:** the four decisions in §11. The text below assumes the recommended answer to each.
+**Owner's decisions:** all four recommendations were accepted on 2026-12-25 (§11). Signal board: [`Signal_Board/`](./Signal_Board/README.md).
 
 ---
 
@@ -187,15 +187,18 @@ The gate driver's listed worst-case mismatch is 30 ns; 40 ns allows for the gate
 
 ---
 
-## 9. Signal board (not started)
+## 9. Signal board
 
-It waits for the owner's decisions. It will reuse the checked Boost circuits: gate drives, trip latch, tank trip, 96 V sensing and coil drivers. New here: pack voltage sensing with a 66 V trip, and the isolated BMS link.
+The circuit is written as a checked [netlist script](./Signal_Board/signal_board_netlist.py); see its [README](./Signal_Board/README.md) for trips, scaling and connections. The schematic and PCB are not drawn.
+
+- **Reused from the Boost:** gate drives, trip latch, tank trip, 96 V sensing, coil drivers.
+- **New:** pack voltage sensing with a 66 V trip, and the isolated BMS link. The BMS ground is a separate circuit from the converter's pack −.
 
 ---
 
 ## 10. Before buying or building
 
-1. Owner's decisions in §11.
+1. Draw the signal board in EasyEDA from its netlist, then review it.
 2. Read from the makers' datasheets: MOSFET output charge, recovery and switching delays; film capacitor current at 150 kHz.
 3. Confirm 200 ns dead time with a double-pulse test. Too short shorts a leg; the estimate for this switch and gate circuit is ~100 ns to turn off.
 4. Wind `T1`, measure its leakage, then trim `L_EXT`.
@@ -205,9 +208,9 @@ It waits for the owner's decisions. It will reuse the checked Boost circuits: ga
 
 ---
 
-## 11. Owner's decisions
+## 11. Owner's decisions (accepted 2026-12-25)
 
-| # | Question | Recommendation | Why |
+| # | Question | Decision | Why |
 | :---: | :--- | :--- | :--- |
 | 1 | Fit a DC-blocking capacitor? | **No** | The gap copes with a worst case in simulation. Real protection would need two banks, one per winding, carrying ~70 A and ~34 A RMS |
 | 2 | Keep the `Q_PRE` pre-charge contactor? | **No, match the voltage** | The converter can already do it. Saves a contactor and resistor, and matches the Generator |
