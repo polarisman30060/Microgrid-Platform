@@ -4,7 +4,7 @@ Status: Rev 0.2 draft (2026-12-24). Calculated and simulated only. Nothing has b
 
 **Working assumption (2026-12-24):** the test coil gives 2.3 V AC at 300 rpm, so the voltages below hold. It gets measured during the build, and the turns ratio is updated then if needed.
 
-This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). How to build it: [`Generator_Converter_Build_Guide.md`](./Generator_Converter_Build_Guide.md).
+This is for the 5 kW permanent-magnet axial-flux generator. It belongs to the [Version 2 generator module](../Generator_Module_Hardware_V2.md). All of it sits in one enclosure on the generator: [`Genset_Integration.md`](./Genset_Integration.md). How to build it: [`Generator_Converter_Build_Guide.md`](./Generator_Converter_Build_Guide.md).
 
 ---
 
@@ -125,7 +125,7 @@ Pins are the host headers of control card Rev 2.1 ([pinout](../STM32_control_car
 | Gate enable / latch reset | `GATE_EN` / `FAULT_LATCH_RST` | `J_PWM:19`, `J_GPIO:11` |
 | Speed sensors 1 and 2 (6 pulses/turn) | `ENG_RPM_CAP`, `ENG_CAP2` | `J_GPIO:9,6` |
 | Ignition permit | `ENG_IGN_EN` | `J_GPIO:3` |
-| Throttle (optional) | `ENG_PWM1` | `J_GPIO:5` |
+| Throttle servo | `ENG_PWM1` | `J_GPIO:5` |
 | Input V, module 96 V, bus-side 96 V | `AIN_01–03` | `J_ANALOG:14,13,12` |
 | Bus current, input current, tank current | `AIN_04–06` | `J_ANALOG:11,10,9` |
 | Heatsink, transformer | `AIN_07–08` | `J_ANALOG:8,7` |
@@ -142,7 +142,7 @@ This uses 4 of 12 PWM outputs and 11 of 16 analog inputs. The [signal board](./S
 ## 8. Protection
 
 - **Gates off stops power** in both directions, but **does not make the input dead**: it stays up to ~275 V until the shaft stops and `C_IN` bleeds down.
-- **The engine shutdown stays hard-wired.** The separate speed relay (4000 rpm), both stop buttons and the coil and duct temperature trips must stop the engine with no help from this card. Add the system's `AUX_COIL_24V` to that loop.
+- **The engine shutdown stays hard-wired.** The separate speed relay (4000 rpm), both stop buttons and the coil and air-outlet thermostats must stop the engine with no help from this card. The system E-Stop joins through the CAN plug: see [`Genset_Integration.md`](./Genset_Integration.md).
 - **Generator side floats.** One earth fault there trips nothing by itself, so an insulation monitor or equivalent is needed. An electrician should choose it.
 - **Losing the bus** (`Q_ISOL` or fuse opens): in simulation the output levelled off at 104–105 V, so the **108 V trip does not fire**. Firmware must stop the gates when bus current falls to near zero while current is commanded, or when module and bus voltages differ by more than 3 V.
 - **A shorted main switch also shorts `C_IN`** through its partner. The generator's fuses do not limit that discharge. The [signal board](./Signal_Board/README.md) detects this at the gate drivers. Enclose the bridge.

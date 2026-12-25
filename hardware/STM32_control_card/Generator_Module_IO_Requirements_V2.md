@@ -11,12 +11,12 @@ This table is the source for the generator's signals. The pinout's §4 summarise
 | LLC bridge leg A | Out | `PWM_A1`, `PWM_A2` | `J_PWM:13,14` | 10 kΩ pull-downs on the host |
 | LLC bridge leg B | Out | `PWM_B1`, `PWM_B2` | `J_PWM:15,16` | 10 kΩ pull-downs on the host |
 | Hardware trip | In | `FLT1_TRIP` | `J_PWM:17` | **Low = tripped** (the Boost uses high). Tank current ~70 A peak, input ~320 V, output ~108 V, driver and sensor faults |
-| E-Stop and thermal discs | In | `FLT3_AUX` | `J_GPIO:2` | Loss of `AUX_COIL_24V`, transformer and inductor discs |
+| E-Stop and thermal discs | In | `FLT3_AUX` | `J_GPIO:2` | Loss of the genset's E-Stop-switched 24 V, transformer and inductor discs |
 | Gate enable | Out | `GATE_EN` | `J_PWM:19` | Off by default |
 | Fault latch reset | Out | `FAULT_LATCH_RST` | `J_GPIO:11` | As on the Boost |
 | Speed sensors 1 and 2 | In | `ENG_RPM_CAP`, `ENG_CAP2` | `J_GPIO:9,6` | 6 pulses per turn; level-shift from 24 V. `TIM3` is 16-bit: firmware must count timer overflows at low speed |
 | Ignition permit | Out | `ENG_IGN_EN` | `J_GPIO:3` | Off = engine stopped. Drives an off-board relay |
-| Throttle, optional | Out | `ENG_PWM1` | `J_GPIO:5` | |
+| Throttle servo | Out | `ENG_PWM1` | `J_GPIO:5` | Sets the governor's target speed. Servo power is separate |
 | Starter | Out | `ENG_STRT_EN` | `J_GPIO:12` | Not used: the engine has a pull cord. Leave unconnected |
 | Input voltage | In | `AIN_01` | `J_ANALOG:14` | Isolated |
 | Module-side 96 V | In | `AIN_02` | `J_ANALOG:13` | Isolated |
@@ -28,7 +28,7 @@ This table is the source for the generator's signals. The pinout's §4 summarise
 | Generator coil temperature, 3 phases | In | `AIN_09–11` | `J_ANALOG:20,19,18` | PT1000 against live windings: isolated front end |
 | Generator blower command, proof | Out, In | `CONT_CMD1`, `CONT_FB1` | `J_POWER_COMMS:7,12` | |
 | `Q_ISOL` command, mirror | Out, In | `CONT_CMD2`, `CONT_FB2` | `J_POWER_COMMS:11,13` | |
-| Fuel valve command, feedback | Out, In | `CONT_CMD3`, `CONT_FB3` | `J_POWER_COMMS:3,14` | Fed from `AUX_COIL_24V` |
+| Fuel valve command, feedback | Out, In | `CONT_CMD3`, `CONT_FB3` | `J_POWER_COMMS:3,14` | Fed from the E-Stop-switched 24 V |
 | Heatsink fan, tachometer | Out, In | `FAN_PWM`, `FAN_TACH` | `J_POWER_COMMS:1,2` | |
 
 **Totals:** 4 of 12 HRTIM outputs, 11 of 16 analog inputs, 2 hardware trips, 3 commands with 3 feedbacks.

@@ -1,6 +1,6 @@
 # 5 kW Generator Converter: Build Guide
 
-Status: Rev 0.1 draft (2026-12-24). **Calculated only; nobody has built this yet.** Expect to adjust gaps and lengths as you measure. Design and limits: [architecture](./Generator_Converter_Architecture.md). Parts: [BOM](./Generator_Converter_BOM.md).
+Status: Rev 0.1 draft (2026-12-24). **Calculated only; nobody has built this yet.** Expect to adjust gaps and lengths as you measure. Design and limits: [architecture](./Generator_Converter_Architecture.md). Parts: [BOM](./Generator_Converter_BOM.md). Next: [signal board assembly](./Signal_Board/Assembly_Guide.md), then [enclosure and wiring](./Genset_Enclosure_and_Wiring_Guide.md).
 
 > **This can kill.** The input reaches 275 V, and 342 V if the engine overspeeds. It stays live whenever the shaft turns, and the input capacitors hold a lethal charge after it stops. Have a power-electronics engineer review the design and your work before connecting the generator.
 
@@ -93,7 +93,7 @@ Then measure the capacitor bank. Eleven 68 nF parts give **0.748 µF**; with 14.
         [LV_BUS+]<-[100 A fuse]<-[Q_ISOL]<-[I sensor]<-[C_OUT]<-[D1/D2 on heatsink]
 ```
 
-- **Enclosure:** closed, earthed metal, away from engine heat and vibration. Shield every live part.
+- **Enclosure:** everything below mounts in the box on top of the generator. Build and test it on its panel on the bench first.
 - **Heatsink:** `Q1–Q4`, the output diode and the input bridge give off roughly 200 W together. The Boost's 250 × 300 mm heatsink with two 120 mm fans is sized for 187 W; confirm it for your fans. Earth it.
 - **Semiconductors:** thin thermal grease. Follow the makers' torque figures.
 - **Input capacitors:** mount the film capacitors right at the bridge. Run + and − as wide copper bars on top of each other, with Nomex or G10 between that extends at least 8 mm past the copper.
@@ -128,9 +128,9 @@ Leg A goes to `C_r`, then through the tank current transformer to `L_r`. Leg B g
 | `J_IMD` | Insulation monitor contact; a link until it is fitted |
 | `J_TA`, `J_TB`, `J_TC` | Generator coil sensors |
 | `J_COIL2`, `J_FB2` | `Q_ISOL` coil and mirror contact |
-| `J_AUX`, `J_COIL_IN` | Always-on 24 V, and the E-Stop-switched 24 V |
+| `J_AUX`, `J_COIL_IN` | `PS_CTRL` 24 V, and the shutdown chain's switched 24 V |
 
-The rest are engine and fan connections: see the [signal board README](./Signal_Board/README.md).
+The rest are engine and fan connections: see [`Genset_Integration.md`](./Genset_Integration.md).
 
 ## 7. First power-up
 

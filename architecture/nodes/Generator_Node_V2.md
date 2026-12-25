@@ -24,7 +24,7 @@ Convert the output of a petrol-driven permanent-magnet generator into a controll
 
 - Permanent-magnet generator and petrol engine
 - 96VDC Energy Bus
-- `AUX_LOGIC_24V` and `AUX_COIL_24V`
+- System E-Stop permit (`AUX_COIL_24V`) through the CAN plug. Control power comes from the 96 V bus, not from `AUX_LOGIC_24V`
 - Microgrid CAN Network
 
 ## Inputs
@@ -36,7 +36,7 @@ Convert the output of a petrol-driven permanent-magnet generator into a controll
 ## Outputs
 
 - Limited current to the 96VDC bus
-- Ignition permit, fuel valve and blower commands
+- Ignition permit, fuel valve, throttle servo and blower commands
 - Telemetry and faults
 
 ## Operating States

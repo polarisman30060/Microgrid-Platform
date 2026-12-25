@@ -8,7 +8,7 @@ The control card plugs into this board. It carries gate drives, isolated measure
 
 **Schematic:** open [`Generator_Signal_Board.eprj3`](../Schematic/Generator_Signal_Board/Generator_Signal_Board.eprj3) in EasyEDA Pro (14 pages). It was drawn from the netlist and compared with it pin by pin. The PCB is in the same project.
 
-**Mounting (owner, 2026-12-24):** in a box where the wires leave the generator. Board size is free. Expect engine heat and vibration: terminals along the edges, and screw support beyond the control card's standoffs.
+**Mounting (owner, 2026-12-24):** in the converter enclosure on top of the generator. How to build and test the board: [`Assembly_Guide.md`](./Assembly_Guide.md). Expect engine heat and vibration: terminals along the edges, and screw support beyond the control card's standoffs.
 
 ## Isolated circuits
 
@@ -90,9 +90,10 @@ There are 10. The script checks that only the isolators join them.
 
 ## Outputs and contacts
 
-- **Coils:** blower contactor, `Q_ISOL`, fuel valve and ignition relay, all fed from `AUX_COIL_24V`. An E-Stop drops all four without firmware.
+- **Coils:** blower contactor, `Q_ISOL`, fuel valve and ignition relay, all fed from `J_COIL_IN`, the genset's E-Stop-switched 24 V. An E-Stop drops all four without firmware.
 - **Ignition:** the relay sits off the board, in the engine shutdown panel. Its normally-closed contact grounds the magneto, so a loss of power stops the engine. Magneto voltage never enters this board.
 - **Contact feedback:** 10 mA at 24 V, plus a capacitor pulse to keep contacts clean. The `EV200` mirror contact is listed with a 100 mA minimum, so also check `Q_ISOL` by comparing `AIN_02` with `AIN_03`.
+- **Throttle servo:** connect only signal and 0 V to `J_THR`. The 5 V pin comes from the board's 1 A supply and must stay open; the servo has its [own supply](../Genset_Integration.md).
 - **Speed sensors:** NPN proximity type, 24 V, through optocouplers.
 
 ## Parts to get right

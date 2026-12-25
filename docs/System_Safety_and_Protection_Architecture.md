@@ -104,6 +104,7 @@ Large bulk capacitor banks sized for slow voltage-regulation loops store substan
 
 ### 4.2 Deterministic E-Stop Response & Cold-Start `ESTOP_OK` Distinction
 - **Cold-Start (`STARTUP` / `READY`) Pre-Re-Arm Behavior:** On initial Black Start, `AUX_LOGIC_24V` powers the Coordinator and STM32 cards while `AUX_COIL_24V` is still `0 V` (until the operator presses **Manual Safety Re-Arm**). Firmware must treat `ESTOP_OK = LOW` (`HRTIM1_FLT3`) in `STARTUP`/`READY` as **"Safety Interlock Disarmed (Waiting for Re-Arm)"**—inhibiting contactor closures and PWM without falsely latching `LOCKOUT` on boot.
+- **Generator wiring:** the genset receives `AUX_COIL_24V` only as a permit signal, on two pins of its CAN plug, and makes its own control power from the 96 V bus ([details](../hardware/generator_converter/Genset_Integration.md)).
 - **Generator exception:** an E-Stop stops the converter, `Q_ISOL`, fuel and ignition at once, but the generator side stays at lethal voltage until the shaft stops and its capacitors discharge.
 - **Active-State (`BUS_PRECHARGE` / `RUNNING`) E-Stop Timeline:**
   1. **`t < 1 µs`:** Loss of `AUX_COIL_24V` drops opto-isolated `ESTOP_OK` on every module's `HRTIM1_FLT3` (`J_GPIO:2`) → immediate asynchronous hardware PWM kill on Boost FB-LLC, Battery DAB, Inverters, Generator, and Utility-Tie.
