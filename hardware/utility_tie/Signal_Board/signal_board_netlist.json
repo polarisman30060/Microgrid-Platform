@@ -1,0 +1,5470 @@
+{
+ "parts": {
+  "J_ANALOG": {
+   "value": "2x10 2.54 mm socket",
+   "block": "1 Control card headers",
+   "pins": {
+    "1": "NC",
+    "2": "NC",
+    "3": "AIN_13",
+    "4": "NC",
+    "5": "GND_CTRL",
+    "6": "GND_CTRL",
+    "7": "AIN_07",
+    "8": "AIN_08",
+    "9": "AIN_05",
+    "10": "AIN_06",
+    "11": "AIN_03",
+    "12": "AIN_04",
+    "13": "AIN_01",
+    "14": "NC",
+    "15": "GND_CTRL",
+    "16": "GND_CTRL",
+    "17": "AIN_11",
+    "18": "AIN_12",
+    "19": "AIN_09",
+    "20": "AIN_10"
+   }
+  },
+  "J_GPIO": {
+   "value": "2x10 2.54 mm socket",
+   "block": "1 Control card headers",
+   "pins": {
+    "1": "FLT3_AUX",
+    "2": "NC",
+    "3": "NC",
+    "4": "NC",
+    "5": "ENG_CAP2",
+    "6": "ENG_PWM1",
+    "7": "GND_CTRL",
+    "8": "GND_CTRL",
+    "9": "NC",
+    "10": "ENG_RPM_CAP",
+    "11": "NC",
+    "12": "FAULT_LATCH_RST",
+    "13": "NC",
+    "14": "NC",
+    "15": "NC",
+    "16": "NC",
+    "17": "GND_CTRL",
+    "18": "GND_CTRL",
+    "19": "NC",
+    "20": "NC"
+   }
+  },
+  "J_PWM": {
+   "value": "2x10 2.54 mm socket",
+   "block": "1 Control card headers",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "NC",
+    "3": "PWM_C2",
+    "4": "PWM_C1",
+    "5": "PWM_D2",
+    "6": "PWM_D1",
+    "7": "GND_CTRL",
+    "8": "NC",
+    "9": "NC",
+    "10": "NC",
+    "11": "NC",
+    "12": "NC",
+    "13": "NC",
+    "14": "PWM_A1",
+    "15": "NC",
+    "16": "PWM_B1",
+    "17": "GND_CTRL",
+    "18": "FLT1_TRIP",
+    "19": "GND_CTRL",
+    "20": "GATE_EN"
+   }
+  },
+  "J_POWER_COMMS": {
+   "value": "2x10 2.54 mm socket",
+   "block": "1 Control card headers",
+   "pins": {
+    "1": "FAN_TACH",
+    "2": "FAN_PWM",
+    "3": "NC",
+    "4": "CONT_CMD3",
+    "5": "NC",
+    "6": "NC",
+    "7": "NC",
+    "8": "CONT_CMD1",
+    "9": "NC",
+    "10": "NC",
+    "11": "CONT_FB1",
+    "12": "CONT_CMD2",
+    "13": "CONT_FB3",
+    "14": "CONT_FB2",
+    "15": "NC",
+    "16": "GND_CTRL",
+    "17": "GND_CTRL",
+    "18": "GND_CTRL",
+    "19": "24V_LOGIC",
+    "20": "24V_LOGIC"
+   }
+  },
+  "J_AUX": {
+   "value": "24 V logic in, 2-way 5.08 mm",
+   "block": "2 Power",
+   "pins": {
+    "1": "24V_RAW",
+    "2": "GND_CTRL"
+   }
+  },
+  "F1": {
+   "value": "3 A fuse, holder",
+   "block": "2 Power",
+   "pins": {
+    "1": "24V_RAW",
+    "2": "24V_LOGIC"
+   }
+  },
+  "D1": {
+   "value": "SMBJ28A",
+   "block": "2 Power",
+   "pins": {
+    "A": "GND_CTRL",
+    "K": "24V_LOGIC"
+   }
+  },
+  "C1": {
+   "value": "22uF 50V",
+   "block": "2 Power",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "C2": {
+   "value": "100nF 50V",
+   "block": "2 Power",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "U1": {
+   "value": "Traco TSR 1-2450",
+   "block": "2 Power",
+   "pins": {
+    "VIN": "24V_LOGIC",
+    "GND": "GND_CTRL",
+    "VOUT": "5V_HOST"
+   }
+  },
+  "C3": {
+   "value": "22uF 10V",
+   "block": "2 Power",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C4": {
+   "value": "100nF",
+   "block": "2 Power",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "U2": {
+   "value": "TI TLV76133 3.3 V LDO",
+   "block": "2 Power",
+   "pins": {
+    "IN": "5V_HOST",
+    "GND": "GND_CTRL",
+    "OUT": "3V3_HOST"
+   }
+  },
+  "C5": {
+   "value": "10uF 10V",
+   "block": "2 Power",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C6": {
+   "value": "100nF",
+   "block": "2 Power",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "D2": {
+   "value": "LED green",
+   "block": "2 Power",
+   "pins": {
+    "A": "3V3_HOST",
+    "K": "LED_PWR"
+   }
+  },
+  "R1": {
+   "value": "1k",
+   "block": "2 Power",
+   "pins": {
+    "1": "LED_PWR",
+    "2": "GND_CTRL"
+   }
+  },
+  "PS1": {
+   "value": "Murata MGJ2D241505SC",
+   "block": "3 Gate drives",
+   "pins": {
+    "+VIN": "24V_LOGIC",
+    "-VIN": "GND_CTRL",
+    "+VOUT": "Q1_P15",
+    "0V": "KS1",
+    "-VOUT": "Q1_N5"
+   }
+  },
+  "C7": {
+   "value": "4.7uF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "R2": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_A1",
+    "2": "Q1_IN"
+   }
+  },
+  "R3": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "C8": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_GD1": {
+   "value": "TI UCC21750DW",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "KS1",
+    "2": "Q1_DESAT",
+    "3": "KS1",
+    "4": "Q1_OUTH",
+    "5": "Q1_P15",
+    "6": "Q1_OUTL",
+    "7": "Q1_GATE",
+    "8": "Q1_N5",
+    "9": "GND_CTRL",
+    "10": "Q1_IN",
+    "11": "GND_CTRL",
+    "12": "FAULT_N",
+    "13": "DRV_FLT_N",
+    "14": "GATE_OK",
+    "15": "3V3_HOST",
+    "16": "NC"
+   }
+  },
+  "C9": {
+   "value": "1uF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C10": {
+   "value": "100nF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C11": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_P15",
+    "2": "KS1"
+   }
+  },
+  "C12": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_P15",
+    "2": "KS1"
+   }
+  },
+  "C13": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_N5",
+    "2": "KS1"
+   }
+  },
+  "C14": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_N5",
+    "2": "KS1"
+   }
+  },
+  "R4": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_OUTH",
+    "2": "Q1_GATE"
+   }
+  },
+  "R5": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_OUTL",
+    "2": "Q1_GATE"
+   }
+  },
+  "R6": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_OUTH",
+    "2": "Q1_GATE"
+   }
+  },
+  "R7": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_OUTL",
+    "2": "Q1_GATE"
+   }
+  },
+  "R8": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_GATE",
+    "2": "KS1"
+   }
+  },
+  "D3": {
+   "value": "SMBJ18CA (bidirectional)",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS1",
+    "K": "Q1_GATE"
+   }
+  },
+  "C15": {
+   "value": "47pF C0G",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_DESAT",
+    "2": "KS1"
+   }
+  },
+  "D4": {
+   "value": "BAT54",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS1",
+    "K": "Q1_DESAT"
+   }
+  },
+  "R9": {
+   "value": "1k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_DESAT",
+    "2": "Q1_DS1"
+   }
+  },
+  "D5": {
+   "value": "MMSZ4684 3.3 V zener, reversed",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q1_DS2",
+    "K": "Q1_DS1"
+   }
+  },
+  "D6": {
+   "value": "STTH112U 1200 V",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q1_DS2",
+    "K": "Q1_DRAIN"
+   }
+  },
+  "J_G1": {
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q1_GATE",
+    "2": "KS1",
+    "3": "Q1_DRAIN"
+   }
+  },
+  "PS2": {
+   "value": "Murata MGJ2D241505SC",
+   "block": "3 Gate drives",
+   "pins": {
+    "+VIN": "24V_LOGIC",
+    "-VIN": "GND_CTRL",
+    "+VOUT": "Q2_P15",
+    "0V": "KS2",
+    "-VOUT": "Q2_N5"
+   }
+  },
+  "C16": {
+   "value": "4.7uF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "R10": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_B1",
+    "2": "Q2_IN"
+   }
+  },
+  "R11": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "C17": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_GD2": {
+   "value": "TI UCC21750DW",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "KS2",
+    "2": "Q2_DESAT",
+    "3": "KS2",
+    "4": "Q2_OUTH",
+    "5": "Q2_P15",
+    "6": "Q2_OUTL",
+    "7": "Q2_GATE",
+    "8": "Q2_N5",
+    "9": "GND_CTRL",
+    "10": "Q2_IN",
+    "11": "GND_CTRL",
+    "12": "FAULT_N",
+    "13": "DRV_FLT_N",
+    "14": "GATE_OK",
+    "15": "3V3_HOST",
+    "16": "NC"
+   }
+  },
+  "C18": {
+   "value": "1uF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C19": {
+   "value": "100nF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C20": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_P15",
+    "2": "KS2"
+   }
+  },
+  "C21": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_P15",
+    "2": "KS2"
+   }
+  },
+  "C22": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_N5",
+    "2": "KS2"
+   }
+  },
+  "C23": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_N5",
+    "2": "KS2"
+   }
+  },
+  "R12": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_OUTH",
+    "2": "Q2_GATE"
+   }
+  },
+  "R13": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_OUTL",
+    "2": "Q2_GATE"
+   }
+  },
+  "R14": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_OUTH",
+    "2": "Q2_GATE"
+   }
+  },
+  "R15": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_OUTL",
+    "2": "Q2_GATE"
+   }
+  },
+  "R16": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_GATE",
+    "2": "KS2"
+   }
+  },
+  "D7": {
+   "value": "SMBJ18CA (bidirectional)",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS2",
+    "K": "Q2_GATE"
+   }
+  },
+  "C24": {
+   "value": "47pF C0G",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_DESAT",
+    "2": "KS2"
+   }
+  },
+  "D8": {
+   "value": "BAT54",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS2",
+    "K": "Q2_DESAT"
+   }
+  },
+  "R17": {
+   "value": "1k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_DESAT",
+    "2": "Q2_DS1"
+   }
+  },
+  "D9": {
+   "value": "MMSZ4684 3.3 V zener, reversed",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q2_DS2",
+    "K": "Q2_DS1"
+   }
+  },
+  "D10": {
+   "value": "STTH112U 1200 V",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q2_DS2",
+    "K": "Q2_DRAIN"
+   }
+  },
+  "J_G2": {
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q2_GATE",
+    "2": "KS2",
+    "3": "Q2_DRAIN"
+   }
+  },
+  "PS3": {
+   "value": "Murata MGJ2D241505SC",
+   "block": "3 Gate drives",
+   "pins": {
+    "+VIN": "24V_LOGIC",
+    "-VIN": "GND_CTRL",
+    "+VOUT": "Q3_P15",
+    "0V": "KS3",
+    "-VOUT": "Q3_N5"
+   }
+  },
+  "C25": {
+   "value": "4.7uF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "R18": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_C1",
+    "2": "Q3_IN"
+   }
+  },
+  "R19": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "C26": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "R20": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_C2",
+    "2": "Q3_INB"
+   }
+  },
+  "C27": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "R21": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_GD3": {
+   "value": "TI UCC21750DW",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "KS3",
+    "2": "Q3_DESAT",
+    "3": "KS3",
+    "4": "Q3_OUTH",
+    "5": "Q3_P15",
+    "6": "Q3_OUTL",
+    "7": "Q3_GATE",
+    "8": "Q3_N5",
+    "9": "GND_CTRL",
+    "10": "Q3_IN",
+    "11": "Q3_INB",
+    "12": "FAULT_N",
+    "13": "DRV_FLT_N",
+    "14": "GATE_OK",
+    "15": "3V3_HOST",
+    "16": "NC"
+   }
+  },
+  "C28": {
+   "value": "1uF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C29": {
+   "value": "100nF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C30": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_P15",
+    "2": "KS3"
+   }
+  },
+  "C31": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_P15",
+    "2": "KS3"
+   }
+  },
+  "C32": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_N5",
+    "2": "KS3"
+   }
+  },
+  "C33": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_N5",
+    "2": "KS3"
+   }
+  },
+  "R22": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_OUTH",
+    "2": "Q3_GATE"
+   }
+  },
+  "R23": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_OUTL",
+    "2": "Q3_GATE"
+   }
+  },
+  "R24": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_OUTH",
+    "2": "Q3_GATE"
+   }
+  },
+  "R25": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_OUTL",
+    "2": "Q3_GATE"
+   }
+  },
+  "R26": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_GATE",
+    "2": "KS3"
+   }
+  },
+  "D11": {
+   "value": "SMBJ18CA (bidirectional)",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS3",
+    "K": "Q3_GATE"
+   }
+  },
+  "C34": {
+   "value": "47pF C0G",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_DESAT",
+    "2": "KS3"
+   }
+  },
+  "D12": {
+   "value": "BAT54",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS3",
+    "K": "Q3_DESAT"
+   }
+  },
+  "R27": {
+   "value": "1k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_DESAT",
+    "2": "Q3_DS1"
+   }
+  },
+  "D13": {
+   "value": "MMSZ4684 3.3 V zener, reversed",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q3_DS2",
+    "K": "Q3_DS1"
+   }
+  },
+  "D14": {
+   "value": "STTH112U 1200 V",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q3_DS2",
+    "K": "Q3_DRAIN"
+   }
+  },
+  "J_G3": {
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q3_GATE",
+    "2": "KS3",
+    "3": "Q3_DRAIN"
+   }
+  },
+  "PS4": {
+   "value": "Murata MGJ2D241505SC",
+   "block": "3 Gate drives",
+   "pins": {
+    "+VIN": "24V_LOGIC",
+    "-VIN": "GND_CTRL",
+    "+VOUT": "Q4_P15",
+    "0V": "KS4",
+    "-VOUT": "Q4_N5"
+   }
+  },
+  "C35": {
+   "value": "4.7uF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "R28": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_C2",
+    "2": "Q4_IN"
+   }
+  },
+  "R29": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "C36": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "R30": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_C1",
+    "2": "Q4_INB"
+   }
+  },
+  "C37": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "R31": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_GD4": {
+   "value": "TI UCC21750DW",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "KS4",
+    "2": "Q4_DESAT",
+    "3": "KS4",
+    "4": "Q4_OUTH",
+    "5": "Q4_P15",
+    "6": "Q4_OUTL",
+    "7": "Q4_GATE",
+    "8": "Q4_N5",
+    "9": "GND_CTRL",
+    "10": "Q4_IN",
+    "11": "Q4_INB",
+    "12": "FAULT_N",
+    "13": "DRV_FLT_N",
+    "14": "GATE_OK",
+    "15": "3V3_HOST",
+    "16": "NC"
+   }
+  },
+  "C38": {
+   "value": "1uF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C39": {
+   "value": "100nF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C40": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_P15",
+    "2": "KS4"
+   }
+  },
+  "C41": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_P15",
+    "2": "KS4"
+   }
+  },
+  "C42": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_N5",
+    "2": "KS4"
+   }
+  },
+  "C43": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_N5",
+    "2": "KS4"
+   }
+  },
+  "R32": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_OUTH",
+    "2": "Q4_GATE"
+   }
+  },
+  "R33": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_OUTL",
+    "2": "Q4_GATE"
+   }
+  },
+  "R34": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_OUTH",
+    "2": "Q4_GATE"
+   }
+  },
+  "R35": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_OUTL",
+    "2": "Q4_GATE"
+   }
+  },
+  "R36": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_GATE",
+    "2": "KS4"
+   }
+  },
+  "D15": {
+   "value": "SMBJ18CA (bidirectional)",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS4",
+    "K": "Q4_GATE"
+   }
+  },
+  "C44": {
+   "value": "47pF C0G",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_DESAT",
+    "2": "KS4"
+   }
+  },
+  "D16": {
+   "value": "BAT54",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS4",
+    "K": "Q4_DESAT"
+   }
+  },
+  "R37": {
+   "value": "1k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_DESAT",
+    "2": "Q4_DS1"
+   }
+  },
+  "D17": {
+   "value": "MMSZ4684 3.3 V zener, reversed",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q4_DS2",
+    "K": "Q4_DS1"
+   }
+  },
+  "D18": {
+   "value": "STTH112U 1200 V",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q4_DS2",
+    "K": "Q4_DRAIN"
+   }
+  },
+  "J_G4": {
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q4_GATE",
+    "2": "KS4",
+    "3": "Q4_DRAIN"
+   }
+  },
+  "PS5": {
+   "value": "Murata MGJ2D241505SC",
+   "block": "3 Gate drives",
+   "pins": {
+    "+VIN": "24V_LOGIC",
+    "-VIN": "GND_CTRL",
+    "+VOUT": "Q5_P15",
+    "0V": "KS5",
+    "-VOUT": "Q5_N5"
+   }
+  },
+  "C45": {
+   "value": "4.7uF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "R38": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_D1",
+    "2": "Q5_IN"
+   }
+  },
+  "R39": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "C46": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "R40": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_D2",
+    "2": "Q5_INB"
+   }
+  },
+  "C47": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "R41": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_GD5": {
+   "value": "TI UCC21750DW",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "KS5",
+    "2": "Q5_DESAT",
+    "3": "KS5",
+    "4": "Q5_OUTH",
+    "5": "Q5_P15",
+    "6": "Q5_OUTL",
+    "7": "Q5_GATE",
+    "8": "Q5_N5",
+    "9": "GND_CTRL",
+    "10": "Q5_IN",
+    "11": "Q5_INB",
+    "12": "FAULT_N",
+    "13": "DRV_FLT_N",
+    "14": "GATE_OK",
+    "15": "3V3_HOST",
+    "16": "NC"
+   }
+  },
+  "C48": {
+   "value": "1uF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C49": {
+   "value": "100nF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C50": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_P15",
+    "2": "KS5"
+   }
+  },
+  "C51": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_P15",
+    "2": "KS5"
+   }
+  },
+  "C52": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_N5",
+    "2": "KS5"
+   }
+  },
+  "C53": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_N5",
+    "2": "KS5"
+   }
+  },
+  "R42": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_OUTH",
+    "2": "Q5_GATE"
+   }
+  },
+  "R43": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_OUTL",
+    "2": "Q5_GATE"
+   }
+  },
+  "R44": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_OUTH",
+    "2": "Q5_GATE"
+   }
+  },
+  "R45": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_OUTL",
+    "2": "Q5_GATE"
+   }
+  },
+  "R46": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_GATE",
+    "2": "KS5"
+   }
+  },
+  "D19": {
+   "value": "SMBJ18CA (bidirectional)",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS5",
+    "K": "Q5_GATE"
+   }
+  },
+  "C54": {
+   "value": "47pF C0G",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_DESAT",
+    "2": "KS5"
+   }
+  },
+  "D20": {
+   "value": "BAT54",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS5",
+    "K": "Q5_DESAT"
+   }
+  },
+  "R47": {
+   "value": "1k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_DESAT",
+    "2": "Q5_DS1"
+   }
+  },
+  "D21": {
+   "value": "MMSZ4684 3.3 V zener, reversed",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q5_DS2",
+    "K": "Q5_DS1"
+   }
+  },
+  "D22": {
+   "value": "STTH112U 1200 V",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q5_DS2",
+    "K": "Q5_DRAIN"
+   }
+  },
+  "J_G5": {
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q5_GATE",
+    "2": "KS5",
+    "3": "Q5_DRAIN"
+   }
+  },
+  "PS6": {
+   "value": "Murata MGJ2D241505SC",
+   "block": "3 Gate drives",
+   "pins": {
+    "+VIN": "24V_LOGIC",
+    "-VIN": "GND_CTRL",
+    "+VOUT": "Q6_P15",
+    "0V": "KS6",
+    "-VOUT": "Q6_N5"
+   }
+  },
+  "C55": {
+   "value": "4.7uF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "GND_CTRL"
+   }
+  },
+  "R48": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_D2",
+    "2": "Q6_IN"
+   }
+  },
+  "R49": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "C56": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_IN",
+    "2": "GND_CTRL"
+   }
+  },
+  "R50": {
+   "value": "47",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "PWM_D1",
+    "2": "Q6_INB"
+   }
+  },
+  "C57": {
+   "value": "100pF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "R51": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_INB",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_GD6": {
+   "value": "TI UCC21750DW",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "KS6",
+    "2": "Q6_DESAT",
+    "3": "KS6",
+    "4": "Q6_OUTH",
+    "5": "Q6_P15",
+    "6": "Q6_OUTL",
+    "7": "Q6_GATE",
+    "8": "Q6_N5",
+    "9": "GND_CTRL",
+    "10": "Q6_IN",
+    "11": "Q6_INB",
+    "12": "FAULT_N",
+    "13": "DRV_FLT_N",
+    "14": "GATE_OK",
+    "15": "3V3_HOST",
+    "16": "NC"
+   }
+  },
+  "C58": {
+   "value": "1uF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C59": {
+   "value": "100nF",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C60": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_P15",
+    "2": "KS6"
+   }
+  },
+  "C61": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_P15",
+    "2": "KS6"
+   }
+  },
+  "C62": {
+   "value": "10uF 35V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_N5",
+    "2": "KS6"
+   }
+  },
+  "C63": {
+   "value": "100nF 50V",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_N5",
+    "2": "KS6"
+   }
+  },
+  "R52": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_OUTH",
+    "2": "Q6_GATE"
+   }
+  },
+  "R53": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_OUTL",
+    "2": "Q6_GATE"
+   }
+  },
+  "R54": {
+   "value": "10 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_OUTH",
+    "2": "Q6_GATE"
+   }
+  },
+  "R55": {
+   "value": "4.7 2512",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_OUTL",
+    "2": "Q6_GATE"
+   }
+  },
+  "R56": {
+   "value": "10k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_GATE",
+    "2": "KS6"
+   }
+  },
+  "D23": {
+   "value": "SMBJ18CA (bidirectional)",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS6",
+    "K": "Q6_GATE"
+   }
+  },
+  "C64": {
+   "value": "47pF C0G",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_DESAT",
+    "2": "KS6"
+   }
+  },
+  "D24": {
+   "value": "BAT54",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "KS6",
+    "K": "Q6_DESAT"
+   }
+  },
+  "R57": {
+   "value": "1k",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_DESAT",
+    "2": "Q6_DS1"
+   }
+  },
+  "D25": {
+   "value": "MMSZ4684 3.3 V zener, reversed",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q6_DS2",
+    "K": "Q6_DS1"
+   }
+  },
+  "D26": {
+   "value": "STTH112U 1200 V",
+   "block": "3 Gate drives",
+   "pins": {
+    "A": "Q6_DS2",
+    "K": "Q6_DRAIN"
+   }
+  },
+  "J_G6": {
+   "value": "Gate, 3-way 7.62 mm 500 V (G, KS, D)",
+   "block": "3 Gate drives",
+   "pins": {
+    "1": "Q6_GATE",
+    "2": "KS6",
+    "3": "Q6_DRAIN"
+   }
+  },
+  "R58": {
+   "value": "10k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "FAULT_N"
+   }
+  },
+  "R59": {
+   "value": "4.7k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "DRV_FLT_N"
+   }
+  },
+  "R60": {
+   "value": "470",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "DRV_FLT_N",
+    "2": "DRV_FLT_DLY"
+   }
+  },
+  "C65": {
+   "value": "1.5nF C0G",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "DRV_FLT_DLY",
+    "2": "GND_CTRL"
+   }
+  },
+  "C66": {
+   "value": "100nF",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "DRV_FLT_DLY",
+    "2": "DRV_FLT_PLS"
+   }
+  },
+  "R61": {
+   "value": "47k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "DRV_FLT_PLS"
+   }
+  },
+  "D27": {
+   "value": "BAT54",
+   "block": "4 Trip logic",
+   "pins": {
+    "A": "DRV_FLT_PLS",
+    "K": "3V3_HOST"
+   }
+  },
+  "D28": {
+   "value": "BAT54",
+   "block": "4 Trip logic",
+   "pins": {
+    "A": "FAULT_N",
+    "K": "DRV_FLT_PLS"
+   }
+  },
+  "U_LATCH": {
+   "value": "TI SN74LVC1G74DCU",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "LATCH_CLK",
+    "2": "GND_CTRL",
+    "3": "TRIP_OK",
+    "4": "GND_CTRL",
+    "5": "NC",
+    "6": "3V3_HOST",
+    "7": "FAULT_N",
+    "8": "3V3_HOST"
+   }
+  },
+  "C67": {
+   "value": "100nF",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R62": {
+   "value": "1k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "FAULT_LATCH_RST",
+    "2": "LATCH_CLK"
+   }
+  },
+  "R63": {
+   "value": "10k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "FAULT_LATCH_RST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R64": {
+   "value": "100",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "TRIP_OK",
+    "2": "FLT1_TRIP"
+   }
+  },
+  "R65": {
+   "value": "10k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "FLT1_TRIP",
+    "2": "GND_CTRL"
+   }
+  },
+  "D29": {
+   "value": "LED red",
+   "block": "4 Trip logic",
+   "pins": {
+    "A": "3V3_HOST",
+    "K": "LED_TRIP"
+   }
+  },
+  "R66": {
+   "value": "1k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "LED_TRIP",
+    "2": "TRIP_OK"
+   }
+  },
+  "U_AND": {
+   "value": "TI SN74LVC1G11DBV",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "GATE_EN",
+    "2": "GND_CTRL",
+    "3": "TRIP_OK",
+    "4": "GATE_OK_R",
+    "5": "3V3_HOST",
+    "6": "FLT3_AUX"
+   }
+  },
+  "C68": {
+   "value": "100nF",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R67": {
+   "value": "10k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "GATE_EN",
+    "2": "GND_CTRL"
+   }
+  },
+  "R68": {
+   "value": "47",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "GATE_OK_R",
+    "2": "GATE_OK"
+   }
+  },
+  "R69": {
+   "value": "10k",
+   "block": "4 Trip logic",
+   "pins": {
+    "1": "GATE_OK",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_OA1": {
+   "value": "TI OPA2376AID",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "4": "GND_CTRL",
+    "8": "3V3_HOST",
+    "3": "VAC_IP",
+    "2": "VAC_IM",
+    "1": "VAC_SE",
+    "5": "VLINK_IP",
+    "6": "VLINK_IM",
+    "7": "VLINK_SE"
+   }
+  },
+  "C69": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_OA2": {
+   "value": "TI OPA2376AID",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "4": "GND_CTRL",
+    "8": "3V3_HOST",
+    "3": "VMOD_IP",
+    "2": "VMOD_IM",
+    "1": "VMOD_SE",
+    "5": "VBUS_IP",
+    "6": "VBUS_IM",
+    "7": "VBUS_SE"
+   }
+  },
+  "C70": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_OA3": {
+   "value": "TI OPA2376AID",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "4": "GND_CTRL",
+    "8": "3V3_HOST",
+    "3": "MID_DIV",
+    "2": "MID_FB",
+    "1": "MID_OA",
+    "5": "GND_CTRL",
+    "6": "OA_SPARE",
+    "7": "OA_SPARE"
+   }
+  },
+  "C71": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_VMOD": {
+   "value": "TI AMC3311DWE",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_DCDC",
+    "2": "LVN",
+    "3": "VMOD_DCDC",
+    "4": "LVN",
+    "5": "VMOD_HLDO",
+    "6": "VMOD_IN",
+    "7": "LVN",
+    "8": "LVN",
+    "9": "GND_CTRL",
+    "10": "VMOD_OUTN",
+    "11": "VMOD_OUTP",
+    "12": "5V_HOST",
+    "13": "VMOD_LDO",
+    "14": "FAULT_N",
+    "15": "GND_CTRL",
+    "16": "VMOD_LDO"
+   }
+  },
+  "C72": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_DCDC",
+    "2": "LVN"
+   }
+  },
+  "C73": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_DCDC",
+    "2": "LVN"
+   }
+  },
+  "C74": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_HLDO",
+    "2": "LVN"
+   }
+  },
+  "C75": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_HLDO",
+    "2": "LVN"
+   }
+  },
+  "C76": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_LDO",
+    "2": "GND_CTRL"
+   }
+  },
+  "C77": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C78": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R70": {
+   "value": "29.4k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "LVP_MOD",
+    "2": "VMOD_D1"
+   }
+  },
+  "R71": {
+   "value": "29.4k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_D1",
+    "2": "VMOD_IN"
+   }
+  },
+  "R72": {
+   "value": "1.00k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_IN",
+    "2": "LVN"
+   }
+  },
+  "C79": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_IN",
+    "2": "LVN"
+   }
+  },
+  "U_VBUS": {
+   "value": "TI AMC3311DWE",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_DCDC",
+    "2": "LVN",
+    "3": "VBUS_DCDC",
+    "4": "LVN",
+    "5": "VBUS_HLDO",
+    "6": "VBUS_IN",
+    "7": "LVN",
+    "8": "LVN",
+    "9": "GND_CTRL",
+    "10": "VBUS_OUTN",
+    "11": "VBUS_OUTP",
+    "12": "5V_HOST",
+    "13": "VBUS_LDO",
+    "14": "FAULT_N",
+    "15": "GND_CTRL",
+    "16": "VBUS_LDO"
+   }
+  },
+  "C80": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_DCDC",
+    "2": "LVN"
+   }
+  },
+  "C81": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_DCDC",
+    "2": "LVN"
+   }
+  },
+  "C82": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_HLDO",
+    "2": "LVN"
+   }
+  },
+  "C83": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_HLDO",
+    "2": "LVN"
+   }
+  },
+  "C84": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_LDO",
+    "2": "GND_CTRL"
+   }
+  },
+  "C85": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C86": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R73": {
+   "value": "29.4k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "LVP_BUS",
+    "2": "VBUS_D1"
+   }
+  },
+  "R74": {
+   "value": "29.4k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_D1",
+    "2": "VBUS_IN"
+   }
+  },
+  "R75": {
+   "value": "1.00k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_IN",
+    "2": "LVN"
+   }
+  },
+  "C87": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_IN",
+    "2": "LVN"
+   }
+  },
+  "J_V96": {
+   "value": "96 V sense, 3-way: module +, bus +, common -",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "LVP_MOD",
+    "2": "LVP_BUS",
+    "3": "LVN"
+   }
+  },
+  "U_VLINK": {
+   "value": "TI AMC3311DWE",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_DCDC",
+    "2": "LINKN",
+    "3": "VLINK_DCDC",
+    "4": "LINKN",
+    "5": "VLINK_HLDO",
+    "6": "VLINK_IN",
+    "7": "LINKN",
+    "8": "LINKN",
+    "9": "GND_CTRL",
+    "10": "VLINK_OUTN",
+    "11": "VLINK_OUTP",
+    "12": "5V_HOST",
+    "13": "VLINK_LDO",
+    "14": "FAULT_N",
+    "15": "GND_CTRL",
+    "16": "VLINK_LDO"
+   }
+  },
+  "C88": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_DCDC",
+    "2": "LINKN"
+   }
+  },
+  "C89": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_DCDC",
+    "2": "LINKN"
+   }
+  },
+  "C90": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_HLDO",
+    "2": "LINKN"
+   }
+  },
+  "C91": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_HLDO",
+    "2": "LINKN"
+   }
+  },
+  "C92": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_LDO",
+    "2": "GND_CTRL"
+   }
+  },
+  "C93": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C94": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R76": {
+   "value": "41.2k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "LINKP",
+    "2": "VLINK_D1"
+   }
+  },
+  "R77": {
+   "value": "41.2k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_D1",
+    "2": "VLINK_D2"
+   }
+  },
+  "R78": {
+   "value": "41.2k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_D2",
+    "2": "VLINK_D3"
+   }
+  },
+  "R79": {
+   "value": "41.2k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_D3",
+    "2": "VLINK_D4"
+   }
+  },
+  "R80": {
+   "value": "41.2k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_D4",
+    "2": "VLINK_D5"
+   }
+  },
+  "R81": {
+   "value": "41.2k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_D5",
+    "2": "VLINK_IN"
+   }
+  },
+  "R82": {
+   "value": "1.00k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_IN",
+    "2": "LINKN"
+   }
+  },
+  "C95": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_IN",
+    "2": "LINKN"
+   }
+  },
+  "J_LINK": {
+   "value": "Link V sense, 2-way 7.62 mm 500 V",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "LINKP",
+    "2": "LINKN"
+   }
+  },
+  "U_VAC": {
+   "value": "TI AMC3330DWE",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_DCDC",
+    "2": "ACN",
+    "3": "VAC_DCDC",
+    "4": "ACN",
+    "5": "VAC_HLDO",
+    "6": "VAC_IN",
+    "7": "ACN",
+    "8": "ACN",
+    "9": "GND_CTRL",
+    "10": "VAC_OUTN",
+    "11": "VAC_OUTP",
+    "12": "5V_HOST",
+    "13": "VAC_LDO",
+    "14": "FAULT_N",
+    "15": "GND_CTRL",
+    "16": "VAC_LDO"
+   }
+  },
+  "C96": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_DCDC",
+    "2": "ACN"
+   }
+  },
+  "C97": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_DCDC",
+    "2": "ACN"
+   }
+  },
+  "C98": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_HLDO",
+    "2": "ACN"
+   }
+  },
+  "C99": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_HLDO",
+    "2": "ACN"
+   }
+  },
+  "C100": {
+   "value": "100nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_LDO",
+    "2": "GND_CTRL"
+   }
+  },
+  "C101": {
+   "value": "1nF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C102": {
+   "value": "1uF",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R83": {
+   "value": "110k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "ACL",
+    "2": "VAC_D1"
+   }
+  },
+  "R84": {
+   "value": "110k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_D1",
+    "2": "VAC_D2"
+   }
+  },
+  "R85": {
+   "value": "110k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_D2",
+    "2": "VAC_D3"
+   }
+  },
+  "R86": {
+   "value": "110k 0.1% 1206",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_D3",
+    "2": "VAC_IN"
+   }
+  },
+  "R87": {
+   "value": "1.00k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_IN",
+    "2": "ACN"
+   }
+  },
+  "C103": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_IN",
+    "2": "ACN"
+   }
+  },
+  "J_VAC": {
+   "value": "Line V sense, 2-way 7.62 mm 500 V: L1, L2 or N",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "ACL",
+    "2": "ACN"
+   }
+  },
+  "R88": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_OUTP",
+    "2": "VAC_IP"
+   }
+  },
+  "R89": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_IP",
+    "2": "VMID"
+   }
+  },
+  "C104": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "R90": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_OUTN",
+    "2": "VAC_IM"
+   }
+  },
+  "R91": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_IM",
+    "2": "VAC_SE"
+   }
+  },
+  "C105": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_IM",
+    "2": "VAC_SE"
+   }
+  },
+  "R92": {
+   "value": "100",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VAC_SE",
+    "2": "AIN_01"
+   }
+  },
+  "C106": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "AIN_01",
+    "2": "GND_CTRL"
+   }
+  },
+  "R93": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_OUTP",
+    "2": "VLINK_IP"
+   }
+  },
+  "R94": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "C107": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "R95": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_OUTN",
+    "2": "VLINK_IM"
+   }
+  },
+  "R96": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_IM",
+    "2": "VLINK_SE"
+   }
+  },
+  "C108": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_IM",
+    "2": "VLINK_SE"
+   }
+  },
+  "R97": {
+   "value": "100",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VLINK_SE",
+    "2": "AIN_05"
+   }
+  },
+  "C109": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "AIN_05",
+    "2": "GND_CTRL"
+   }
+  },
+  "R98": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_OUTP",
+    "2": "VMOD_IP"
+   }
+  },
+  "R99": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "C110": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "R100": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_OUTN",
+    "2": "VMOD_IM"
+   }
+  },
+  "R101": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_IM",
+    "2": "VMOD_SE"
+   }
+  },
+  "C111": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_IM",
+    "2": "VMOD_SE"
+   }
+  },
+  "R102": {
+   "value": "100",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VMOD_SE",
+    "2": "AIN_06"
+   }
+  },
+  "C112": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "AIN_06",
+    "2": "GND_CTRL"
+   }
+  },
+  "R103": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_OUTP",
+    "2": "VBUS_IP"
+   }
+  },
+  "R104": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "C113": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_IP",
+    "2": "GND_CTRL"
+   }
+  },
+  "R105": {
+   "value": "10.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_OUTN",
+    "2": "VBUS_IM"
+   }
+  },
+  "R106": {
+   "value": "15.0k 0.1%",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_IM",
+    "2": "VBUS_SE"
+   }
+  },
+  "C114": {
+   "value": "100pF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_IM",
+    "2": "VBUS_SE"
+   }
+  },
+  "R107": {
+   "value": "100",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "VBUS_SE",
+    "2": "AIN_11"
+   }
+  },
+  "C115": {
+   "value": "10nF C0G",
+   "block": "5 Isolated sensing",
+   "pins": {
+    "1": "AIN_11",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_I96": {
+   "value": "LEM HO 150-S-0100 (+Uc, 0V, Uout, Uref, OCD)",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL",
+    "3": "I96_RAW",
+    "4": "NC",
+    "5": "NC"
+   }
+  },
+  "C116": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R108": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "I96_RAW",
+    "2": "AIN_07"
+   }
+  },
+  "R109": {
+   "value": "15.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_07",
+    "2": "GND_CTRL"
+   }
+  },
+  "C117": {
+   "value": "10nF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_07",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_ICA": {
+   "value": "LEM HO 50-S-0100 (+Uc, 0V, Uout, Uref, OCD)",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL",
+    "3": "ICA_RAW",
+    "4": "NC",
+    "5": "NC"
+   }
+  },
+  "C118": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R110": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "ICA_RAW",
+    "2": "AIN_03"
+   }
+  },
+  "R111": {
+   "value": "15.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_03",
+    "2": "GND_CTRL"
+   }
+  },
+  "C119": {
+   "value": "100pF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_03",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_ICB": {
+   "value": "LEM HO 50-S-0100 (+Uc, 0V, Uout, Uref, OCD)",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL",
+    "3": "ICB_RAW",
+    "4": "NC",
+    "5": "NC"
+   }
+  },
+  "C120": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R112": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "ICB_RAW",
+    "2": "AIN_04"
+   }
+  },
+  "R113": {
+   "value": "15.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_04",
+    "2": "GND_CTRL"
+   }
+  },
+  "C121": {
+   "value": "100pF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_04",
+    "2": "GND_CTRL"
+   }
+  },
+  "R114": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "MID_DIV"
+   }
+  },
+  "R115": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "MID_DIV",
+    "2": "GND_CTRL"
+   }
+  },
+  "C122": {
+   "value": "1uF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "MID_DIV",
+    "2": "GND_CTRL"
+   }
+  },
+  "R116": {
+   "value": "10",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "MID_OA",
+    "2": "VMID"
+   }
+  },
+  "C123": {
+   "value": "10uF 10V",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "VMID",
+    "2": "GND_CTRL"
+   }
+  },
+  "R117": {
+   "value": "10k",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "VMID",
+    "2": "MID_FB"
+   }
+  },
+  "C124": {
+   "value": "10nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "MID_OA",
+    "2": "MID_FB"
+   }
+  },
+  "J_CT1": {
+   "value": "Half bridge 1 tank transformer 1:200, 2-way",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT1_S",
+    "2": "VMID"
+   }
+  },
+  "R118": {
+   "value": "10.0 1% 1206",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT1_S",
+    "2": "VMID"
+   }
+  },
+  "R119": {
+   "value": "10.0 1% 1206",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT1_S",
+    "2": "VMID"
+   }
+  },
+  "R120": {
+   "value": "10.0 1% 1206",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT1_S",
+    "2": "VMID"
+   }
+  },
+  "R121": {
+   "value": "1k",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT1_S",
+    "2": "TANK1_F"
+   }
+  },
+  "C125": {
+   "value": "100pF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TANK1_F",
+    "2": "GND_CTRL"
+   }
+  },
+  "D30": {
+   "value": "BAT54S",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "3V3_HOST",
+    "3": "TANK1_F"
+   }
+  },
+  "R122": {
+   "value": "100",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TANK1_F",
+    "2": "AIN_08"
+   }
+  },
+  "C126": {
+   "value": "100pF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_08",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_CT2": {
+   "value": "Half bridge 2 tank transformer 1:200, 2-way",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT2_S",
+    "2": "VMID"
+   }
+  },
+  "R123": {
+   "value": "10.0 1% 1206",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT2_S",
+    "2": "VMID"
+   }
+  },
+  "R124": {
+   "value": "10.0 1% 1206",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT2_S",
+    "2": "VMID"
+   }
+  },
+  "R125": {
+   "value": "10.0 1% 1206",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT2_S",
+    "2": "VMID"
+   }
+  },
+  "R126": {
+   "value": "1k",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "CT2_S",
+    "2": "TANK2_F"
+   }
+  },
+  "C127": {
+   "value": "100pF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TANK2_F",
+    "2": "GND_CTRL"
+   }
+  },
+  "D31": {
+   "value": "BAT54S",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "3V3_HOST",
+    "3": "TANK2_F"
+   }
+  },
+  "R127": {
+   "value": "100",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TANK2_F",
+    "2": "AIN_12"
+   }
+  },
+  "C128": {
+   "value": "100pF C0G",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_12",
+    "2": "GND_CTRL"
+   }
+  },
+  "R128": {
+   "value": "1.50k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TH_TANK_HI"
+   }
+  },
+  "R129": {
+   "value": "8.45k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_TANK_HI",
+    "2": "GND_CTRL"
+   }
+  },
+  "C129": {
+   "value": "10nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_TANK_HI",
+    "2": "GND_CTRL"
+   }
+  },
+  "R130": {
+   "value": "8.45k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TH_TANK_LO"
+   }
+  },
+  "R131": {
+   "value": "1.50k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_TANK_LO",
+    "2": "GND_CTRL"
+   }
+  },
+  "C130": {
+   "value": "10nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_TANK_LO",
+    "2": "GND_CTRL"
+   }
+  },
+  "R132": {
+   "value": "6.19k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TH_COIL"
+   }
+  },
+  "R133": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_COIL",
+    "2": "GND_CTRL"
+   }
+  },
+  "C131": {
+   "value": "10nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_COIL",
+    "2": "GND_CTRL"
+   }
+  },
+  "R134": {
+   "value": "2.74k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TH_LINK"
+   }
+  },
+  "R135": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_LINK",
+    "2": "GND_CTRL"
+   }
+  },
+  "C132": {
+   "value": "10nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_LINK",
+    "2": "GND_CTRL"
+   }
+  },
+  "R136": {
+   "value": "2.15k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TH_VMOD"
+   }
+  },
+  "R137": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_VMOD",
+    "2": "GND_CTRL"
+   }
+  },
+  "C133": {
+   "value": "10nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_VMOD",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_CMP1": {
+   "value": "TI TLV3502AID",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_TANK_HI",
+    "2": "TANK1_F",
+    "3": "TANK1_F",
+    "4": "TH_TANK_LO",
+    "5": "GND_CTRL",
+    "6": "TANK1_LO_N",
+    "7": "TANK1_HI_N",
+    "8": "3V3_HOST"
+   }
+  },
+  "U_CMP2": {
+   "value": "TI TLV3502AID",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_TANK_HI",
+    "2": "TANK2_F",
+    "3": "TANK2_F",
+    "4": "TH_TANK_LO",
+    "5": "GND_CTRL",
+    "6": "TANK2_LO_N",
+    "7": "TANK2_HI_N",
+    "8": "3V3_HOST"
+   }
+  },
+  "U_CMP3": {
+   "value": "TI TLV3502AID",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_COIL",
+    "2": "AIN_03",
+    "3": "TH_COIL",
+    "4": "AIN_04",
+    "5": "GND_CTRL",
+    "6": "COILB_OC_N",
+    "7": "COILA_OC_N",
+    "8": "3V3_HOST"
+   }
+  },
+  "U_CMP4": {
+   "value": "TI TLV3502AID",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TH_LINK",
+    "2": "VLINK_SE",
+    "3": "TH_VMOD",
+    "4": "VMOD_SE",
+    "5": "GND_CTRL",
+    "6": "VMOD_OV_N",
+    "7": "VLINK_OV_N",
+    "8": "3V3_HOST"
+   }
+  },
+  "C134": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C135": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C136": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "C137": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "D32": {
+   "value": "BAT54A",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TANK1_HI_N",
+    "2": "TANK1_LO_N",
+    "3": "FAULT_N"
+   }
+  },
+  "D33": {
+   "value": "BAT54A",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "TANK2_HI_N",
+    "2": "TANK2_LO_N",
+    "3": "FAULT_N"
+   }
+  },
+  "D34": {
+   "value": "BAT54A",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "COILA_OC_N",
+    "2": "COILB_OC_N",
+    "3": "FAULT_N"
+   }
+  },
+  "D35": {
+   "value": "BAT54A",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "VLINK_OV_N",
+    "2": "VMOD_OV_N",
+    "3": "FAULT_N"
+   }
+  },
+  "J_NTC_HS1": {
+   "value": "NTC 10k B3950, 2-way",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "NTC_HS1",
+    "2": "GND_CTRL"
+   }
+  },
+  "R138": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "NTC_HS1"
+   }
+  },
+  "R139": {
+   "value": "1k",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "NTC_HS1",
+    "2": "AIN_09"
+   }
+  },
+  "C138": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_09",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_NTC_HS2": {
+   "value": "NTC 10k B3950, 2-way",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "NTC_HS2",
+    "2": "GND_CTRL"
+   }
+  },
+  "R140": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "NTC_HS2"
+   }
+  },
+  "R141": {
+   "value": "1k",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "NTC_HS2",
+    "2": "AIN_13"
+   }
+  },
+  "C139": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_13",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_NTC_MAG": {
+   "value": "NTC 10k B3950, 2-way",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "NTC_MAG",
+    "2": "GND_CTRL"
+   }
+  },
+  "R142": {
+   "value": "10.0k 0.1%",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "NTC_MAG"
+   }
+  },
+  "R143": {
+   "value": "1k",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "NTC_MAG",
+    "2": "AIN_10"
+   }
+  },
+  "C140": {
+   "value": "100nF",
+   "block": "6 Currents and comparators",
+   "pins": {
+    "1": "AIN_10",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_COIL_IN": {
+   "value": "24 V coil supply (E-Stop switched), 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL_RAW",
+    "2": "GND_CTRL"
+   }
+  },
+  "F2": {
+   "value": "5 A fuse, holder",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL_RAW",
+    "2": "24V_COIL"
+   }
+  },
+  "D36": {
+   "value": "SMBJ28A",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "A": "GND_CTRL",
+    "K": "24V_COIL"
+   }
+  },
+  "C141": {
+   "value": "100uF 50V",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_THERM": {
+   "value": "Thermal discs of both boost coils, T1, T2, Lr1, Lr2 in series, 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL",
+    "2": "CHAIN_2"
+   }
+  },
+  "R144": {
+   "value": "4.3k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CHAIN_2",
+    "2": "EST_A"
+   }
+  },
+  "U_EST": {
+   "value": "Vishay SFH615A-3",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "EST_A",
+    "2": "GND_CTRL",
+    "3": "FLT3_AUX",
+    "4": "3V3_HOST"
+   }
+  },
+  "R145": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FLT3_AUX",
+    "2": "GND_CTRL"
+   }
+  },
+  "C142": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FLT3_AUX",
+    "2": "GND_CTRL"
+   }
+  },
+  "U_BUF": {
+   "value": "TI SN74AHCT125",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "CONT_CMD1",
+    "3": "GD_1",
+    "4": "GND_CTRL",
+    "5": "CONT_CMD2",
+    "6": "GD_2",
+    "7": "GND_CTRL",
+    "8": "GD_3",
+    "9": "CONT_CMD3",
+    "10": "GND_CTRL",
+    "11": "NC",
+    "12": "GND_CTRL",
+    "13": "GND_CTRL",
+    "14": "5V_HOST"
+   }
+  },
+  "C143": {
+   "value": "100nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "5V_HOST",
+    "2": "GND_CTRL"
+   }
+  },
+  "R146": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_CMD1",
+    "2": "GND_CTRL"
+   }
+  },
+  "R147": {
+   "value": "100",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GD_1",
+    "2": "GQ_1"
+   }
+  },
+  "R148": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GQ_1",
+    "2": "GND_CTRL"
+   }
+  },
+  "Q_C1": {
+   "value": "onsemi NTD5C688NL (N-channel, 60 V)",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "G": "GQ_1",
+    "D": "COIL1_LOW",
+    "S": "GND_CTRL"
+   }
+  },
+  "D37": {
+   "value": "SMBJ33A",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "A": "GND_CTRL",
+    "K": "COIL1_LOW"
+   }
+  },
+  "J_COIL1": {
+   "value": "K_PRE coil (link charging), 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL",
+    "2": "COIL1_LOW"
+   }
+  },
+  "R149": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_CMD2",
+    "2": "GND_CTRL"
+   }
+  },
+  "R150": {
+   "value": "100",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GD_2",
+    "2": "GQ_2"
+   }
+  },
+  "R151": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GQ_2",
+    "2": "GND_CTRL"
+   }
+  },
+  "Q_C2": {
+   "value": "onsemi NTD5C688NL (N-channel, 60 V)",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "G": "GQ_2",
+    "D": "COIL2_LOW",
+    "S": "GND_CTRL"
+   }
+  },
+  "D38": {
+   "value": "SMBJ33A",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "A": "GND_CTRL",
+    "K": "COIL2_LOW"
+   }
+  },
+  "J_COIL2": {
+   "value": "Q_ISOL coil, 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL",
+    "2": "COIL2_LOW"
+   }
+  },
+  "R152": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_CMD3",
+    "2": "GND_CTRL"
+   }
+  },
+  "R153": {
+   "value": "100",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GD_3",
+    "2": "GQ_3"
+   }
+  },
+  "R154": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GQ_3",
+    "2": "GND_CTRL"
+   }
+  },
+  "Q_C3": {
+   "value": "onsemi NTD5C688NL (N-channel, 60 V)",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "G": "GQ_3",
+    "D": "COIL3_LOW",
+    "S": "GND_CTRL"
+   }
+  },
+  "D39": {
+   "value": "SMBJ33A",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "A": "GND_CTRL",
+    "K": "COIL3_LOW"
+   }
+  },
+  "J_COIL3": {
+   "value": "K_AC coil (line contactor), 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_COIL",
+    "2": "COIL3_LOW"
+   }
+  },
+  "J_FB1": {
+   "value": "K_PRE contact, 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB1_W",
+    "2": "GND_CTRL"
+   }
+  },
+  "R155": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB1_W"
+   }
+  },
+  "R156": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB1_W"
+   }
+  },
+  "C144": {
+   "value": "1uF 50V",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB1_W",
+    "2": "GND_CTRL"
+   }
+  },
+  "R157": {
+   "value": "100k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB1_W",
+    "2": "CONT_FB1"
+   }
+  },
+  "R158": {
+   "value": "13k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_FB1",
+    "2": "GND_CTRL"
+   }
+  },
+  "C145": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_FB1",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FB2": {
+   "value": "Q_ISOL mirror contact, 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB2_W",
+    "2": "GND_CTRL"
+   }
+  },
+  "R159": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB2_W"
+   }
+  },
+  "R160": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB2_W"
+   }
+  },
+  "C146": {
+   "value": "1uF 50V",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB2_W",
+    "2": "GND_CTRL"
+   }
+  },
+  "R161": {
+   "value": "100k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB2_W",
+    "2": "CONT_FB2"
+   }
+  },
+  "R162": {
+   "value": "13k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_FB2",
+    "2": "GND_CTRL"
+   }
+  },
+  "C147": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_FB2",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FB3": {
+   "value": "K_AC mirror contact, 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB3_W",
+    "2": "GND_CTRL"
+   }
+  },
+  "R163": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB3_W"
+   }
+  },
+  "R164": {
+   "value": "4.7k 1206",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_LOGIC",
+    "2": "FB3_W"
+   }
+  },
+  "C148": {
+   "value": "1uF 50V",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB3_W",
+    "2": "GND_CTRL"
+   }
+  },
+  "R165": {
+   "value": "100k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FB3_W",
+    "2": "CONT_FB3"
+   }
+  },
+  "R166": {
+   "value": "13k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_FB3",
+    "2": "GND_CTRL"
+   }
+  },
+  "C149": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "CONT_FB3",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FAN_IN": {
+   "value": "24 V fan supply, 2-way",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_FAN_RAW",
+    "2": "GND_CTRL"
+   }
+  },
+  "F3": {
+   "value": "5 A fuse, holder",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_FAN_RAW",
+    "2": "24V_FAN"
+   }
+  },
+  "D40": {
+   "value": "SMBJ28A",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "A": "GND_CTRL",
+    "K": "24V_FAN"
+   }
+  },
+  "C150": {
+   "value": "100uF 50V",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "24V_FAN",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FAN1": {
+   "value": "Heatsink fan, 4-way: 0 V, +24 V, tach, PWM",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "24V_FAN",
+    "3": "TACH1_IN",
+    "4": "FAN_PWM_OD"
+   }
+  },
+  "R167": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TACH1_IN"
+   }
+  },
+  "R168": {
+   "value": "1k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "TACH1_IN",
+    "2": "FAN_TACH"
+   }
+  },
+  "C151": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FAN_TACH",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FAN2": {
+   "value": "Heatsink fan, 4-way: 0 V, +24 V, tach, PWM",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "24V_FAN",
+    "3": "TACH2_IN",
+    "4": "FAN_PWM_OD"
+   }
+  },
+  "R169": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TACH2_IN"
+   }
+  },
+  "R170": {
+   "value": "1k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "TACH2_IN",
+    "2": "ENG_RPM_CAP"
+   }
+  },
+  "C152": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "ENG_RPM_CAP",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FAN3": {
+   "value": "Heatsink fan, 4-way: 0 V, +24 V, tach, PWM",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "24V_FAN",
+    "3": "TACH3_IN",
+    "4": "FAN_PWM_OD"
+   }
+  },
+  "R171": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TACH3_IN"
+   }
+  },
+  "R172": {
+   "value": "1k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "TACH3_IN",
+    "2": "ENG_CAP2"
+   }
+  },
+  "C153": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "ENG_CAP2",
+    "2": "GND_CTRL"
+   }
+  },
+  "J_FAN4": {
+   "value": "Heatsink fan, 4-way: 0 V, +24 V, tach, PWM",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "24V_FAN",
+    "3": "TACH4_IN",
+    "4": "FAN_PWM_OD"
+   }
+  },
+  "R173": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "TACH4_IN"
+   }
+  },
+  "R174": {
+   "value": "1k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "TACH4_IN",
+    "2": "ENG_PWM1"
+   }
+  },
+  "C154": {
+   "value": "10nF",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "ENG_PWM1",
+    "2": "GND_CTRL"
+   }
+  },
+  "Q_FAN": {
+   "value": "2N7002",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "G": "FAN_PWM",
+    "D": "FAN_PWM_OD",
+    "S": "GND_CTRL"
+   }
+  },
+  "R175": {
+   "value": "10k",
+   "block": "7 Coils, safety chain, fans",
+   "pins": {
+    "1": "FAN_PWM",
+    "2": "GND_CTRL"
+   }
+  }
+ },
+ "nets": {
+  "24V_COIL": [
+   "F2.2",
+   "D36.K",
+   "C141.1",
+   "J_THERM.1",
+   "J_COIL1.1",
+   "J_COIL2.1",
+   "J_COIL3.1"
+  ],
+  "24V_COIL_RAW": [
+   "J_COIL_IN.1",
+   "F2.1"
+  ],
+  "24V_FAN": [
+   "F3.2",
+   "D40.K",
+   "C150.1",
+   "J_FAN1.2",
+   "J_FAN2.2",
+   "J_FAN3.2",
+   "J_FAN4.2"
+  ],
+  "24V_FAN_RAW": [
+   "J_FAN_IN.1",
+   "F3.1"
+  ],
+  "24V_LOGIC": [
+   "J_POWER_COMMS.19",
+   "J_POWER_COMMS.20",
+   "F1.2",
+   "D1.K",
+   "C1.1",
+   "C2.1",
+   "U1.VIN",
+   "PS1.+VIN",
+   "C7.1",
+   "PS2.+VIN",
+   "C16.1",
+   "PS3.+VIN",
+   "C25.1",
+   "PS4.+VIN",
+   "C35.1",
+   "PS5.+VIN",
+   "C45.1",
+   "PS6.+VIN",
+   "C55.1",
+   "R155.1",
+   "R156.1",
+   "R159.1",
+   "R160.1",
+   "R163.1",
+   "R164.1"
+  ],
+  "24V_RAW": [
+   "J_AUX.1",
+   "F1.1"
+  ],
+  "3V3_HOST": [
+   "U2.OUT",
+   "C5.1",
+   "C6.1",
+   "D2.A",
+   "U_GD1.15",
+   "C9.1",
+   "C10.1",
+   "U_GD2.15",
+   "C18.1",
+   "C19.1",
+   "U_GD3.15",
+   "C28.1",
+   "C29.1",
+   "U_GD4.15",
+   "C38.1",
+   "C39.1",
+   "U_GD5.15",
+   "C48.1",
+   "C49.1",
+   "U_GD6.15",
+   "C58.1",
+   "C59.1",
+   "R58.1",
+   "R59.1",
+   "R61.1",
+   "D27.K",
+   "U_LATCH.6",
+   "U_LATCH.8",
+   "C67.1",
+   "D29.A",
+   "U_AND.5",
+   "C68.1",
+   "U_OA1.8",
+   "C69.1",
+   "U_OA2.8",
+   "C70.1",
+   "U_OA3.8",
+   "C71.1",
+   "R114.1",
+   "D30.2",
+   "D31.2",
+   "R128.1",
+   "R130.1",
+   "R132.1",
+   "R134.1",
+   "R136.1",
+   "U_CMP1.8",
+   "U_CMP2.8",
+   "U_CMP3.8",
+   "U_CMP4.8",
+   "C134.1",
+   "C135.1",
+   "C136.1",
+   "C137.1",
+   "R138.1",
+   "R140.1",
+   "R142.1",
+   "U_EST.4",
+   "R167.1",
+   "R169.1",
+   "R171.1",
+   "R173.1"
+  ],
+  "5V_HOST": [
+   "U1.VOUT",
+   "C3.1",
+   "C4.1",
+   "U2.IN",
+   "U_VMOD.12",
+   "C77.1",
+   "C78.1",
+   "U_VBUS.12",
+   "C85.1",
+   "C86.1",
+   "U_VLINK.12",
+   "C93.1",
+   "C94.1",
+   "U_VAC.12",
+   "C101.1",
+   "C102.1",
+   "J_I96.1",
+   "C116.1",
+   "J_ICA.1",
+   "C118.1",
+   "J_ICB.1",
+   "C120.1",
+   "U_BUF.14",
+   "C143.1"
+  ],
+  "ACL": [
+   "R83.1",
+   "J_VAC.1"
+  ],
+  "ACN": [
+   "U_VAC.2",
+   "U_VAC.4",
+   "U_VAC.7",
+   "U_VAC.8",
+   "C96.2",
+   "C97.2",
+   "C98.2",
+   "C99.2",
+   "R87.2",
+   "C103.2",
+   "J_VAC.2"
+  ],
+  "AIN_01": [
+   "J_ANALOG.13",
+   "R92.2",
+   "C106.1"
+  ],
+  "AIN_03": [
+   "J_ANALOG.11",
+   "R110.2",
+   "R111.1",
+   "C119.1",
+   "U_CMP3.2"
+  ],
+  "AIN_04": [
+   "J_ANALOG.12",
+   "R112.2",
+   "R113.1",
+   "C121.1",
+   "U_CMP3.4"
+  ],
+  "AIN_05": [
+   "J_ANALOG.9",
+   "R97.2",
+   "C109.1"
+  ],
+  "AIN_06": [
+   "J_ANALOG.10",
+   "R102.2",
+   "C112.1"
+  ],
+  "AIN_07": [
+   "J_ANALOG.7",
+   "R108.2",
+   "R109.1",
+   "C117.1"
+  ],
+  "AIN_08": [
+   "J_ANALOG.8",
+   "R122.2",
+   "C126.1"
+  ],
+  "AIN_09": [
+   "J_ANALOG.19",
+   "R139.2",
+   "C138.1"
+  ],
+  "AIN_10": [
+   "J_ANALOG.20",
+   "R143.2",
+   "C140.1"
+  ],
+  "AIN_11": [
+   "J_ANALOG.17",
+   "R107.2",
+   "C115.1"
+  ],
+  "AIN_12": [
+   "J_ANALOG.18",
+   "R127.2",
+   "C128.1"
+  ],
+  "AIN_13": [
+   "J_ANALOG.3",
+   "R141.2",
+   "C139.1"
+  ],
+  "CHAIN_2": [
+   "J_THERM.2",
+   "R144.1"
+  ],
+  "COIL1_LOW": [
+   "Q_C1.D",
+   "D37.K",
+   "J_COIL1.2"
+  ],
+  "COIL2_LOW": [
+   "Q_C2.D",
+   "D38.K",
+   "J_COIL2.2"
+  ],
+  "COIL3_LOW": [
+   "Q_C3.D",
+   "D39.K",
+   "J_COIL3.2"
+  ],
+  "COILA_OC_N": [
+   "U_CMP3.7",
+   "D34.1"
+  ],
+  "COILB_OC_N": [
+   "U_CMP3.6",
+   "D34.2"
+  ],
+  "CONT_CMD1": [
+   "J_POWER_COMMS.8",
+   "U_BUF.2",
+   "R146.1"
+  ],
+  "CONT_CMD2": [
+   "J_POWER_COMMS.12",
+   "U_BUF.5",
+   "R149.1"
+  ],
+  "CONT_CMD3": [
+   "J_POWER_COMMS.4",
+   "U_BUF.9",
+   "R152.1"
+  ],
+  "CONT_FB1": [
+   "J_POWER_COMMS.11",
+   "R157.2",
+   "R158.1",
+   "C145.1"
+  ],
+  "CONT_FB2": [
+   "J_POWER_COMMS.14",
+   "R161.2",
+   "R162.1",
+   "C147.1"
+  ],
+  "CONT_FB3": [
+   "J_POWER_COMMS.13",
+   "R165.2",
+   "R166.1",
+   "C149.1"
+  ],
+  "CT1_S": [
+   "J_CT1.1",
+   "R118.1",
+   "R119.1",
+   "R120.1",
+   "R121.1"
+  ],
+  "CT2_S": [
+   "J_CT2.1",
+   "R123.1",
+   "R124.1",
+   "R125.1",
+   "R126.1"
+  ],
+  "DRV_FLT_DLY": [
+   "R60.2",
+   "C65.1",
+   "C66.1"
+  ],
+  "DRV_FLT_N": [
+   "U_GD1.13",
+   "U_GD2.13",
+   "U_GD3.13",
+   "U_GD4.13",
+   "U_GD5.13",
+   "U_GD6.13",
+   "R59.2",
+   "R60.1"
+  ],
+  "DRV_FLT_PLS": [
+   "C66.2",
+   "R61.2",
+   "D27.A",
+   "D28.K"
+  ],
+  "ENG_CAP2": [
+   "J_GPIO.5",
+   "R172.2",
+   "C153.1"
+  ],
+  "ENG_PWM1": [
+   "J_GPIO.6",
+   "R174.2",
+   "C154.1"
+  ],
+  "ENG_RPM_CAP": [
+   "J_GPIO.10",
+   "R170.2",
+   "C152.1"
+  ],
+  "EST_A": [
+   "R144.2",
+   "U_EST.1"
+  ],
+  "FAN_PWM": [
+   "J_POWER_COMMS.2",
+   "Q_FAN.G",
+   "R175.1"
+  ],
+  "FAN_PWM_OD": [
+   "J_FAN1.4",
+   "J_FAN2.4",
+   "J_FAN3.4",
+   "J_FAN4.4",
+   "Q_FAN.D"
+  ],
+  "FAN_TACH": [
+   "J_POWER_COMMS.1",
+   "R168.2",
+   "C151.1"
+  ],
+  "FAULT_LATCH_RST": [
+   "J_GPIO.12",
+   "R62.1",
+   "R63.1"
+  ],
+  "FAULT_N": [
+   "U_GD1.12",
+   "U_GD2.12",
+   "U_GD3.12",
+   "U_GD4.12",
+   "U_GD5.12",
+   "U_GD6.12",
+   "R58.2",
+   "D28.A",
+   "U_LATCH.7",
+   "U_VMOD.14",
+   "U_VBUS.14",
+   "U_VLINK.14",
+   "U_VAC.14",
+   "D32.3",
+   "D33.3",
+   "D34.3",
+   "D35.3"
+  ],
+  "FB1_W": [
+   "J_FB1.1",
+   "R155.2",
+   "R156.2",
+   "C144.1",
+   "R157.1"
+  ],
+  "FB2_W": [
+   "J_FB2.1",
+   "R159.2",
+   "R160.2",
+   "C146.1",
+   "R161.1"
+  ],
+  "FB3_W": [
+   "J_FB3.1",
+   "R163.2",
+   "R164.2",
+   "C148.1",
+   "R165.1"
+  ],
+  "FLT1_TRIP": [
+   "J_PWM.18",
+   "R64.2",
+   "R65.1"
+  ],
+  "FLT3_AUX": [
+   "J_GPIO.1",
+   "U_AND.6",
+   "U_EST.3",
+   "R145.1",
+   "C142.1"
+  ],
+  "GATE_EN": [
+   "J_PWM.20",
+   "U_AND.1",
+   "R67.1"
+  ],
+  "GATE_OK": [
+   "U_GD1.14",
+   "U_GD2.14",
+   "U_GD3.14",
+   "U_GD4.14",
+   "U_GD5.14",
+   "U_GD6.14",
+   "R68.2",
+   "R69.1"
+  ],
+  "GATE_OK_R": [
+   "U_AND.4",
+   "R68.1"
+  ],
+  "GD_1": [
+   "U_BUF.3",
+   "R147.1"
+  ],
+  "GD_2": [
+   "U_BUF.6",
+   "R150.1"
+  ],
+  "GD_3": [
+   "U_BUF.8",
+   "R153.1"
+  ],
+  "GND_CTRL": [
+   "J_ANALOG.5",
+   "J_ANALOG.6",
+   "J_ANALOG.15",
+   "J_ANALOG.16",
+   "J_GPIO.7",
+   "J_GPIO.8",
+   "J_GPIO.17",
+   "J_GPIO.18",
+   "J_PWM.1",
+   "J_PWM.7",
+   "J_PWM.17",
+   "J_PWM.19",
+   "J_POWER_COMMS.16",
+   "J_POWER_COMMS.17",
+   "J_POWER_COMMS.18",
+   "J_AUX.2",
+   "D1.A",
+   "C1.2",
+   "C2.2",
+   "U1.GND",
+   "C3.2",
+   "C4.2",
+   "U2.GND",
+   "C5.2",
+   "C6.2",
+   "R1.2",
+   "PS1.-VIN",
+   "C7.2",
+   "R3.2",
+   "C8.2",
+   "U_GD1.9",
+   "U_GD1.11",
+   "C9.2",
+   "C10.2",
+   "PS2.-VIN",
+   "C16.2",
+   "R11.2",
+   "C17.2",
+   "U_GD2.9",
+   "U_GD2.11",
+   "C18.2",
+   "C19.2",
+   "PS3.-VIN",
+   "C25.2",
+   "R19.2",
+   "C26.2",
+   "C27.2",
+   "R21.2",
+   "U_GD3.9",
+   "C28.2",
+   "C29.2",
+   "PS4.-VIN",
+   "C35.2",
+   "R29.2",
+   "C36.2",
+   "C37.2",
+   "R31.2",
+   "U_GD4.9",
+   "C38.2",
+   "C39.2",
+   "PS5.-VIN",
+   "C45.2",
+   "R39.2",
+   "C46.2",
+   "C47.2",
+   "R41.2",
+   "U_GD5.9",
+   "C48.2",
+   "C49.2",
+   "PS6.-VIN",
+   "C55.2",
+   "R49.2",
+   "C56.2",
+   "C57.2",
+   "R51.2",
+   "U_GD6.9",
+   "C58.2",
+   "C59.2",
+   "C65.2",
+   "U_LATCH.2",
+   "U_LATCH.4",
+   "C67.2",
+   "R63.2",
+   "R65.2",
+   "U_AND.2",
+   "C68.2",
+   "R67.2",
+   "R69.2",
+   "U_OA1.4",
+   "C69.2",
+   "U_OA2.4",
+   "C70.2",
+   "U_OA3.4",
+   "U_OA3.5",
+   "C71.2",
+   "U_VMOD.9",
+   "U_VMOD.15",
+   "C76.2",
+   "C77.2",
+   "C78.2",
+   "U_VBUS.9",
+   "U_VBUS.15",
+   "C84.2",
+   "C85.2",
+   "C86.2",
+   "U_VLINK.9",
+   "U_VLINK.15",
+   "C92.2",
+   "C93.2",
+   "C94.2",
+   "U_VAC.9",
+   "U_VAC.15",
+   "C100.2",
+   "C101.2",
+   "C102.2",
+   "C104.2",
+   "C106.2",
+   "R94.2",
+   "C107.2",
+   "C109.2",
+   "R99.2",
+   "C110.2",
+   "C112.2",
+   "R104.2",
+   "C113.2",
+   "C115.2",
+   "J_I96.2",
+   "C116.2",
+   "R109.2",
+   "C117.2",
+   "J_ICA.2",
+   "C118.2",
+   "R111.2",
+   "C119.2",
+   "J_ICB.2",
+   "C120.2",
+   "R113.2",
+   "C121.2",
+   "R115.2",
+   "C122.2",
+   "C123.2",
+   "C125.2",
+   "D30.1",
+   "C126.2",
+   "C127.2",
+   "D31.1",
+   "C128.2",
+   "R129.2",
+   "C129.2",
+   "R131.2",
+   "C130.2",
+   "R133.2",
+   "C131.2",
+   "R135.2",
+   "C132.2",
+   "R137.2",
+   "C133.2",
+   "U_CMP1.5",
+   "U_CMP2.5",
+   "U_CMP3.5",
+   "U_CMP4.5",
+   "C134.2",
+   "C135.2",
+   "C136.2",
+   "C137.2",
+   "J_NTC_HS1.2",
+   "C138.2",
+   "J_NTC_HS2.2",
+   "C139.2",
+   "J_NTC_MAG.2",
+   "C140.2",
+   "J_COIL_IN.2",
+   "D36.A",
+   "C141.2",
+   "U_EST.2",
+   "R145.2",
+   "C142.2",
+   "U_BUF.1",
+   "U_BUF.4",
+   "U_BUF.7",
+   "U_BUF.10",
+   "U_BUF.12",
+   "U_BUF.13",
+   "C143.2",
+   "R146.2",
+   "R148.2",
+   "Q_C1.S",
+   "D37.A",
+   "R149.2",
+   "R151.2",
+   "Q_C2.S",
+   "D38.A",
+   "R152.2",
+   "R154.2",
+   "Q_C3.S",
+   "D39.A",
+   "J_FB1.2",
+   "C144.2",
+   "R158.2",
+   "C145.2",
+   "J_FB2.2",
+   "C146.2",
+   "R162.2",
+   "C147.2",
+   "J_FB3.2",
+   "C148.2",
+   "R166.2",
+   "C149.2",
+   "J_FAN_IN.2",
+   "D40.A",
+   "C150.2",
+   "J_FAN1.1",
+   "C151.2",
+   "J_FAN2.1",
+   "C152.2",
+   "J_FAN3.1",
+   "C153.2",
+   "J_FAN4.1",
+   "C154.2",
+   "Q_FAN.S",
+   "R175.2"
+  ],
+  "GQ_1": [
+   "R147.2",
+   "R148.1",
+   "Q_C1.G"
+  ],
+  "GQ_2": [
+   "R150.2",
+   "R151.1",
+   "Q_C2.G"
+  ],
+  "GQ_3": [
+   "R153.2",
+   "R154.1",
+   "Q_C3.G"
+  ],
+  "I96_RAW": [
+   "J_I96.3",
+   "R108.1"
+  ],
+  "ICA_RAW": [
+   "J_ICA.3",
+   "R110.1"
+  ],
+  "ICB_RAW": [
+   "J_ICB.3",
+   "R112.1"
+  ],
+  "KS1": [
+   "PS1.0V",
+   "U_GD1.1",
+   "U_GD1.3",
+   "C11.2",
+   "C12.2",
+   "C13.2",
+   "C14.2",
+   "R8.2",
+   "D3.A",
+   "C15.2",
+   "D4.A",
+   "J_G1.2"
+  ],
+  "KS2": [
+   "PS2.0V",
+   "U_GD2.1",
+   "U_GD2.3",
+   "C20.2",
+   "C21.2",
+   "C22.2",
+   "C23.2",
+   "R16.2",
+   "D7.A",
+   "C24.2",
+   "D8.A",
+   "J_G2.2"
+  ],
+  "KS3": [
+   "PS3.0V",
+   "U_GD3.1",
+   "U_GD3.3",
+   "C30.2",
+   "C31.2",
+   "C32.2",
+   "C33.2",
+   "R26.2",
+   "D11.A",
+   "C34.2",
+   "D12.A",
+   "J_G3.2"
+  ],
+  "KS4": [
+   "PS4.0V",
+   "U_GD4.1",
+   "U_GD4.3",
+   "C40.2",
+   "C41.2",
+   "C42.2",
+   "C43.2",
+   "R36.2",
+   "D15.A",
+   "C44.2",
+   "D16.A",
+   "J_G4.2"
+  ],
+  "KS5": [
+   "PS5.0V",
+   "U_GD5.1",
+   "U_GD5.3",
+   "C50.2",
+   "C51.2",
+   "C52.2",
+   "C53.2",
+   "R46.2",
+   "D19.A",
+   "C54.2",
+   "D20.A",
+   "J_G5.2"
+  ],
+  "KS6": [
+   "PS6.0V",
+   "U_GD6.1",
+   "U_GD6.3",
+   "C60.2",
+   "C61.2",
+   "C62.2",
+   "C63.2",
+   "R56.2",
+   "D23.A",
+   "C64.2",
+   "D24.A",
+   "J_G6.2"
+  ],
+  "LATCH_CLK": [
+   "U_LATCH.1",
+   "R62.2"
+  ],
+  "LED_PWR": [
+   "D2.K",
+   "R1.1"
+  ],
+  "LED_TRIP": [
+   "D29.K",
+   "R66.1"
+  ],
+  "LINKN": [
+   "U_VLINK.2",
+   "U_VLINK.4",
+   "U_VLINK.7",
+   "U_VLINK.8",
+   "C88.2",
+   "C89.2",
+   "C90.2",
+   "C91.2",
+   "R82.2",
+   "C95.2",
+   "J_LINK.2"
+  ],
+  "LINKP": [
+   "R76.1",
+   "J_LINK.1"
+  ],
+  "LVN": [
+   "U_VMOD.2",
+   "U_VMOD.4",
+   "U_VMOD.7",
+   "U_VMOD.8",
+   "C72.2",
+   "C73.2",
+   "C74.2",
+   "C75.2",
+   "R72.2",
+   "C79.2",
+   "U_VBUS.2",
+   "U_VBUS.4",
+   "U_VBUS.7",
+   "U_VBUS.8",
+   "C80.2",
+   "C81.2",
+   "C82.2",
+   "C83.2",
+   "R75.2",
+   "C87.2",
+   "J_V96.3"
+  ],
+  "LVP_BUS": [
+   "R73.1",
+   "J_V96.2"
+  ],
+  "LVP_MOD": [
+   "R70.1",
+   "J_V96.1"
+  ],
+  "MID_DIV": [
+   "U_OA3.3",
+   "R114.2",
+   "R115.1",
+   "C122.1"
+  ],
+  "MID_FB": [
+   "U_OA3.2",
+   "R117.2",
+   "C124.2"
+  ],
+  "MID_OA": [
+   "U_OA3.1",
+   "R116.1",
+   "C124.1"
+  ],
+  "NTC_HS1": [
+   "J_NTC_HS1.1",
+   "R138.2",
+   "R139.1"
+  ],
+  "NTC_HS2": [
+   "J_NTC_HS2.1",
+   "R140.2",
+   "R141.1"
+  ],
+  "NTC_MAG": [
+   "J_NTC_MAG.1",
+   "R142.2",
+   "R143.1"
+  ],
+  "OA_SPARE": [
+   "U_OA3.6",
+   "U_OA3.7"
+  ],
+  "PWM_A1": [
+   "J_PWM.14",
+   "R2.1"
+  ],
+  "PWM_B1": [
+   "J_PWM.16",
+   "R10.1"
+  ],
+  "PWM_C1": [
+   "J_PWM.4",
+   "R18.1",
+   "R30.1"
+  ],
+  "PWM_C2": [
+   "J_PWM.3",
+   "R20.1",
+   "R28.1"
+  ],
+  "PWM_D1": [
+   "J_PWM.6",
+   "R38.1",
+   "R50.1"
+  ],
+  "PWM_D2": [
+   "J_PWM.5",
+   "R40.1",
+   "R48.1"
+  ],
+  "Q1_DESAT": [
+   "U_GD1.2",
+   "C15.1",
+   "D4.K",
+   "R9.1"
+  ],
+  "Q1_DRAIN": [
+   "D6.K",
+   "J_G1.3"
+  ],
+  "Q1_DS1": [
+   "R9.2",
+   "D5.K"
+  ],
+  "Q1_DS2": [
+   "D5.A",
+   "D6.A"
+  ],
+  "Q1_GATE": [
+   "U_GD1.7",
+   "R4.2",
+   "R5.2",
+   "R6.2",
+   "R7.2",
+   "R8.1",
+   "D3.K",
+   "J_G1.1"
+  ],
+  "Q1_IN": [
+   "R2.2",
+   "R3.1",
+   "C8.1",
+   "U_GD1.10"
+  ],
+  "Q1_N5": [
+   "PS1.-VOUT",
+   "U_GD1.8",
+   "C13.1",
+   "C14.1"
+  ],
+  "Q1_OUTH": [
+   "U_GD1.4",
+   "R4.1",
+   "R6.1"
+  ],
+  "Q1_OUTL": [
+   "U_GD1.6",
+   "R5.1",
+   "R7.1"
+  ],
+  "Q1_P15": [
+   "PS1.+VOUT",
+   "U_GD1.5",
+   "C11.1",
+   "C12.1"
+  ],
+  "Q2_DESAT": [
+   "U_GD2.2",
+   "C24.1",
+   "D8.K",
+   "R17.1"
+  ],
+  "Q2_DRAIN": [
+   "D10.K",
+   "J_G2.3"
+  ],
+  "Q2_DS1": [
+   "R17.2",
+   "D9.K"
+  ],
+  "Q2_DS2": [
+   "D9.A",
+   "D10.A"
+  ],
+  "Q2_GATE": [
+   "U_GD2.7",
+   "R12.2",
+   "R13.2",
+   "R14.2",
+   "R15.2",
+   "R16.1",
+   "D7.K",
+   "J_G2.1"
+  ],
+  "Q2_IN": [
+   "R10.2",
+   "R11.1",
+   "C17.1",
+   "U_GD2.10"
+  ],
+  "Q2_N5": [
+   "PS2.-VOUT",
+   "U_GD2.8",
+   "C22.1",
+   "C23.1"
+  ],
+  "Q2_OUTH": [
+   "U_GD2.4",
+   "R12.1",
+   "R14.1"
+  ],
+  "Q2_OUTL": [
+   "U_GD2.6",
+   "R13.1",
+   "R15.1"
+  ],
+  "Q2_P15": [
+   "PS2.+VOUT",
+   "U_GD2.5",
+   "C20.1",
+   "C21.1"
+  ],
+  "Q3_DESAT": [
+   "U_GD3.2",
+   "C34.1",
+   "D12.K",
+   "R27.1"
+  ],
+  "Q3_DRAIN": [
+   "D14.K",
+   "J_G3.3"
+  ],
+  "Q3_DS1": [
+   "R27.2",
+   "D13.K"
+  ],
+  "Q3_DS2": [
+   "D13.A",
+   "D14.A"
+  ],
+  "Q3_GATE": [
+   "U_GD3.7",
+   "R22.2",
+   "R23.2",
+   "R24.2",
+   "R25.2",
+   "R26.1",
+   "D11.K",
+   "J_G3.1"
+  ],
+  "Q3_IN": [
+   "R18.2",
+   "R19.1",
+   "C26.1",
+   "U_GD3.10"
+  ],
+  "Q3_INB": [
+   "R20.2",
+   "C27.1",
+   "R21.1",
+   "U_GD3.11"
+  ],
+  "Q3_N5": [
+   "PS3.-VOUT",
+   "U_GD3.8",
+   "C32.1",
+   "C33.1"
+  ],
+  "Q3_OUTH": [
+   "U_GD3.4",
+   "R22.1",
+   "R24.1"
+  ],
+  "Q3_OUTL": [
+   "U_GD3.6",
+   "R23.1",
+   "R25.1"
+  ],
+  "Q3_P15": [
+   "PS3.+VOUT",
+   "U_GD3.5",
+   "C30.1",
+   "C31.1"
+  ],
+  "Q4_DESAT": [
+   "U_GD4.2",
+   "C44.1",
+   "D16.K",
+   "R37.1"
+  ],
+  "Q4_DRAIN": [
+   "D18.K",
+   "J_G4.3"
+  ],
+  "Q4_DS1": [
+   "R37.2",
+   "D17.K"
+  ],
+  "Q4_DS2": [
+   "D17.A",
+   "D18.A"
+  ],
+  "Q4_GATE": [
+   "U_GD4.7",
+   "R32.2",
+   "R33.2",
+   "R34.2",
+   "R35.2",
+   "R36.1",
+   "D15.K",
+   "J_G4.1"
+  ],
+  "Q4_IN": [
+   "R28.2",
+   "R29.1",
+   "C36.1",
+   "U_GD4.10"
+  ],
+  "Q4_INB": [
+   "R30.2",
+   "C37.1",
+   "R31.1",
+   "U_GD4.11"
+  ],
+  "Q4_N5": [
+   "PS4.-VOUT",
+   "U_GD4.8",
+   "C42.1",
+   "C43.1"
+  ],
+  "Q4_OUTH": [
+   "U_GD4.4",
+   "R32.1",
+   "R34.1"
+  ],
+  "Q4_OUTL": [
+   "U_GD4.6",
+   "R33.1",
+   "R35.1"
+  ],
+  "Q4_P15": [
+   "PS4.+VOUT",
+   "U_GD4.5",
+   "C40.1",
+   "C41.1"
+  ],
+  "Q5_DESAT": [
+   "U_GD5.2",
+   "C54.1",
+   "D20.K",
+   "R47.1"
+  ],
+  "Q5_DRAIN": [
+   "D22.K",
+   "J_G5.3"
+  ],
+  "Q5_DS1": [
+   "R47.2",
+   "D21.K"
+  ],
+  "Q5_DS2": [
+   "D21.A",
+   "D22.A"
+  ],
+  "Q5_GATE": [
+   "U_GD5.7",
+   "R42.2",
+   "R43.2",
+   "R44.2",
+   "R45.2",
+   "R46.1",
+   "D19.K",
+   "J_G5.1"
+  ],
+  "Q5_IN": [
+   "R38.2",
+   "R39.1",
+   "C46.1",
+   "U_GD5.10"
+  ],
+  "Q5_INB": [
+   "R40.2",
+   "C47.1",
+   "R41.1",
+   "U_GD5.11"
+  ],
+  "Q5_N5": [
+   "PS5.-VOUT",
+   "U_GD5.8",
+   "C52.1",
+   "C53.1"
+  ],
+  "Q5_OUTH": [
+   "U_GD5.4",
+   "R42.1",
+   "R44.1"
+  ],
+  "Q5_OUTL": [
+   "U_GD5.6",
+   "R43.1",
+   "R45.1"
+  ],
+  "Q5_P15": [
+   "PS5.+VOUT",
+   "U_GD5.5",
+   "C50.1",
+   "C51.1"
+  ],
+  "Q6_DESAT": [
+   "U_GD6.2",
+   "C64.1",
+   "D24.K",
+   "R57.1"
+  ],
+  "Q6_DRAIN": [
+   "D26.K",
+   "J_G6.3"
+  ],
+  "Q6_DS1": [
+   "R57.2",
+   "D25.K"
+  ],
+  "Q6_DS2": [
+   "D25.A",
+   "D26.A"
+  ],
+  "Q6_GATE": [
+   "U_GD6.7",
+   "R52.2",
+   "R53.2",
+   "R54.2",
+   "R55.2",
+   "R56.1",
+   "D23.K",
+   "J_G6.1"
+  ],
+  "Q6_IN": [
+   "R48.2",
+   "R49.1",
+   "C56.1",
+   "U_GD6.10"
+  ],
+  "Q6_INB": [
+   "R50.2",
+   "C57.1",
+   "R51.1",
+   "U_GD6.11"
+  ],
+  "Q6_N5": [
+   "PS6.-VOUT",
+   "U_GD6.8",
+   "C62.1",
+   "C63.1"
+  ],
+  "Q6_OUTH": [
+   "U_GD6.4",
+   "R52.1",
+   "R54.1"
+  ],
+  "Q6_OUTL": [
+   "U_GD6.6",
+   "R53.1",
+   "R55.1"
+  ],
+  "Q6_P15": [
+   "PS6.+VOUT",
+   "U_GD6.5",
+   "C60.1",
+   "C61.1"
+  ],
+  "TACH1_IN": [
+   "J_FAN1.3",
+   "R167.2",
+   "R168.1"
+  ],
+  "TACH2_IN": [
+   "J_FAN2.3",
+   "R169.2",
+   "R170.1"
+  ],
+  "TACH3_IN": [
+   "J_FAN3.3",
+   "R171.2",
+   "R172.1"
+  ],
+  "TACH4_IN": [
+   "J_FAN4.3",
+   "R173.2",
+   "R174.1"
+  ],
+  "TANK1_F": [
+   "R121.2",
+   "C125.1",
+   "D30.3",
+   "R122.1",
+   "U_CMP1.2",
+   "U_CMP1.3"
+  ],
+  "TANK1_HI_N": [
+   "U_CMP1.7",
+   "D32.1"
+  ],
+  "TANK1_LO_N": [
+   "U_CMP1.6",
+   "D32.2"
+  ],
+  "TANK2_F": [
+   "R126.2",
+   "C127.1",
+   "D31.3",
+   "R127.1",
+   "U_CMP2.2",
+   "U_CMP2.3"
+  ],
+  "TANK2_HI_N": [
+   "U_CMP2.7",
+   "D33.1"
+  ],
+  "TANK2_LO_N": [
+   "U_CMP2.6",
+   "D33.2"
+  ],
+  "TH_COIL": [
+   "R132.2",
+   "R133.1",
+   "C131.1",
+   "U_CMP3.1",
+   "U_CMP3.3"
+  ],
+  "TH_LINK": [
+   "R134.2",
+   "R135.1",
+   "C132.1",
+   "U_CMP4.1"
+  ],
+  "TH_TANK_HI": [
+   "R128.2",
+   "R129.1",
+   "C129.1",
+   "U_CMP1.1",
+   "U_CMP2.1"
+  ],
+  "TH_TANK_LO": [
+   "R130.2",
+   "R131.1",
+   "C130.1",
+   "U_CMP1.4",
+   "U_CMP2.4"
+  ],
+  "TH_VMOD": [
+   "R136.2",
+   "R137.1",
+   "C133.1",
+   "U_CMP4.3"
+  ],
+  "TRIP_OK": [
+   "U_LATCH.3",
+   "R64.1",
+   "R66.2",
+   "U_AND.3"
+  ],
+  "VAC_D1": [
+   "R83.2",
+   "R84.1"
+  ],
+  "VAC_D2": [
+   "R84.2",
+   "R85.1"
+  ],
+  "VAC_D3": [
+   "R85.2",
+   "R86.1"
+  ],
+  "VAC_DCDC": [
+   "U_VAC.1",
+   "U_VAC.3",
+   "C96.1",
+   "C97.1"
+  ],
+  "VAC_HLDO": [
+   "U_VAC.5",
+   "C98.1",
+   "C99.1"
+  ],
+  "VAC_IM": [
+   "U_OA1.2",
+   "R90.2",
+   "R91.1",
+   "C105.1"
+  ],
+  "VAC_IN": [
+   "U_VAC.6",
+   "R86.2",
+   "R87.1",
+   "C103.1"
+  ],
+  "VAC_IP": [
+   "U_OA1.3",
+   "R88.2",
+   "R89.1",
+   "C104.1"
+  ],
+  "VAC_LDO": [
+   "U_VAC.13",
+   "U_VAC.16",
+   "C100.1"
+  ],
+  "VAC_OUTN": [
+   "U_VAC.10",
+   "R90.1"
+  ],
+  "VAC_OUTP": [
+   "U_VAC.11",
+   "R88.1"
+  ],
+  "VAC_SE": [
+   "U_OA1.1",
+   "R91.2",
+   "C105.2",
+   "R92.1"
+  ],
+  "VBUS_D1": [
+   "R73.2",
+   "R74.1"
+  ],
+  "VBUS_DCDC": [
+   "U_VBUS.1",
+   "U_VBUS.3",
+   "C80.1",
+   "C81.1"
+  ],
+  "VBUS_HLDO": [
+   "U_VBUS.5",
+   "C82.1",
+   "C83.1"
+  ],
+  "VBUS_IM": [
+   "U_OA2.6",
+   "R105.2",
+   "R106.1",
+   "C114.1"
+  ],
+  "VBUS_IN": [
+   "U_VBUS.6",
+   "R74.2",
+   "R75.1",
+   "C87.1"
+  ],
+  "VBUS_IP": [
+   "U_OA2.5",
+   "R103.2",
+   "R104.1",
+   "C113.1"
+  ],
+  "VBUS_LDO": [
+   "U_VBUS.13",
+   "U_VBUS.16",
+   "C84.1"
+  ],
+  "VBUS_OUTN": [
+   "U_VBUS.10",
+   "R105.1"
+  ],
+  "VBUS_OUTP": [
+   "U_VBUS.11",
+   "R103.1"
+  ],
+  "VBUS_SE": [
+   "U_OA2.7",
+   "R106.2",
+   "C114.2",
+   "R107.1"
+  ],
+  "VLINK_D1": [
+   "R76.2",
+   "R77.1"
+  ],
+  "VLINK_D2": [
+   "R77.2",
+   "R78.1"
+  ],
+  "VLINK_D3": [
+   "R78.2",
+   "R79.1"
+  ],
+  "VLINK_D4": [
+   "R79.2",
+   "R80.1"
+  ],
+  "VLINK_D5": [
+   "R80.2",
+   "R81.1"
+  ],
+  "VLINK_DCDC": [
+   "U_VLINK.1",
+   "U_VLINK.3",
+   "C88.1",
+   "C89.1"
+  ],
+  "VLINK_HLDO": [
+   "U_VLINK.5",
+   "C90.1",
+   "C91.1"
+  ],
+  "VLINK_IM": [
+   "U_OA1.6",
+   "R95.2",
+   "R96.1",
+   "C108.1"
+  ],
+  "VLINK_IN": [
+   "U_VLINK.6",
+   "R81.2",
+   "R82.1",
+   "C95.1"
+  ],
+  "VLINK_IP": [
+   "U_OA1.5",
+   "R93.2",
+   "R94.1",
+   "C107.1"
+  ],
+  "VLINK_LDO": [
+   "U_VLINK.13",
+   "U_VLINK.16",
+   "C92.1"
+  ],
+  "VLINK_OUTN": [
+   "U_VLINK.10",
+   "R95.1"
+  ],
+  "VLINK_OUTP": [
+   "U_VLINK.11",
+   "R93.1"
+  ],
+  "VLINK_OV_N": [
+   "U_CMP4.7",
+   "D35.1"
+  ],
+  "VLINK_SE": [
+   "U_OA1.7",
+   "R96.2",
+   "C108.2",
+   "R97.1",
+   "U_CMP4.2"
+  ],
+  "VMID": [
+   "R89.2",
+   "R116.2",
+   "C123.1",
+   "R117.1",
+   "J_CT1.2",
+   "R118.2",
+   "R119.2",
+   "R120.2",
+   "J_CT2.2",
+   "R123.2",
+   "R124.2",
+   "R125.2"
+  ],
+  "VMOD_D1": [
+   "R70.2",
+   "R71.1"
+  ],
+  "VMOD_DCDC": [
+   "U_VMOD.1",
+   "U_VMOD.3",
+   "C72.1",
+   "C73.1"
+  ],
+  "VMOD_HLDO": [
+   "U_VMOD.5",
+   "C74.1",
+   "C75.1"
+  ],
+  "VMOD_IM": [
+   "U_OA2.2",
+   "R100.2",
+   "R101.1",
+   "C111.1"
+  ],
+  "VMOD_IN": [
+   "U_VMOD.6",
+   "R71.2",
+   "R72.1",
+   "C79.1"
+  ],
+  "VMOD_IP": [
+   "U_OA2.3",
+   "R98.2",
+   "R99.1",
+   "C110.1"
+  ],
+  "VMOD_LDO": [
+   "U_VMOD.13",
+   "U_VMOD.16",
+   "C76.1"
+  ],
+  "VMOD_OUTN": [
+   "U_VMOD.10",
+   "R100.1"
+  ],
+  "VMOD_OUTP": [
+   "U_VMOD.11",
+   "R98.1"
+  ],
+  "VMOD_OV_N": [
+   "U_CMP4.6",
+   "D35.2"
+  ],
+  "VMOD_SE": [
+   "U_OA2.1",
+   "R101.2",
+   "C111.2",
+   "R102.1",
+   "U_CMP4.4"
+  ]
+ }
+}

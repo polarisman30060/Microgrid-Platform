@@ -1,8 +1,8 @@
 # Utility-Tie Charger: 120/240 VAC → 96 VDC Bus
 
-Status: Rev 0.1 draft (2026-12-25). **Calculated and simulated only; nothing is built or measured.** This is a prototype design that connects to the utility. It needs a power-electronics engineer's review before building and a licensed electrician before connection. No code or standards compliance is claimed.
+Status: Rev 0.2 draft (2026-12-25). **Calculated and simulated only; nothing is built or measured.** This is a prototype design that connects to the utility. It needs a power-electronics engineer's review before building and a licensed electrician before connection. No code or standards compliance is claimed.
 
-Three choices are waiting for the owner (§2). This document uses the recommended ones. Parts: [`Utility_Tie_BOM.md`](./Utility_Tie_BOM.md). Changes needed in shared documents: [`Shared_Document_Proposals.md`](./Shared_Document_Proposals.md).
+The owner's three choices are in §2. Signal board: [`Signal_Board/`](./Signal_Board/README.md). Parts: [`Utility_Tie_BOM.md`](./Utility_Tie_BOM.md). Changes needed in shared documents: [`Shared_Document_Proposals.md`](./Shared_Document_Proposals.md).
 
 | Label | Meaning |
 | :--- | :--- |
@@ -37,9 +37,9 @@ Three choices are waiting for the owner (§2). This document uses the recommende
 
 ---
 
-## 2. Decisions for the owner
+## 2. Decisions (owner, 2026-12-25)
 
-| | Recommended | Alternative |
+| | Chosen | Not chosen |
 | :--- | :--- | :--- |
 | **1. Second stage** | **Two 5 kW half bridges,** each using the generator converter's transformer, coil and capacitors unchanged | One 10 kW full bridge with a new, larger transformer |
 | **2. Joining the 96 V bus** | **Match the bus voltage, no `Q_PRE`,** like the generator. Its contactor output then controls the link's gentle charging | Keep `Q_PRE`; link charging then needs another output, which the card's three contactor outputs do not have |
@@ -148,7 +148,7 @@ Light load is poor because the coil current stops between pulses. Run one coil b
 | :--- | :--- |
 | Second stage stops at full load | Link reached 418 V; no trip |
 | Line dips to 60% for 3 cycles, returns at its crest | Second stage stops at 365 V; coil peak 43 A; no trip |
-| Firmware hangs with a boost switch on | Trip; coil peak 64 A |
+| Firmware hangs with a boost switch on | Trip; coil peak 69 A |
 | Voltage loop runs away with no load | Trip; link peak 431 V |
 | 96 V output shorted | Trip; tank peak 81 A |
 | Upper half-bridge switch shorted | **Bus stayed at 96 V.** The lower switch's driver must stop the short across the link; that current is not modelled |
@@ -161,14 +161,15 @@ Light load is poor because the coil current stops between pulses. Run one coil b
 
 | Trip | Level | Largest normal value (simulated) |
 | :--- | ---: | ---: |
-| Boost coil current, each | 55 A | 43 A (line dip) |
-| Tank current, each, either direction | 70 A | 53 A running; 60 A in a 15 ms soft start |
-| Link overvoltage | 430 V | 418 V |
-| 96 V output overvoltage | 108 V | 102.5 V |
+| Boost coil current, each | 56 A (50–62) | 43 A (line dip) |
+| Tank current, each, either direction | 69 A (67–71) | 53 A running; 60 A in a 15 ms soft start |
+| Link overvoltage | 429 V (419–438) | 418 V |
+| 96 V output overvoltage | 108 V (106–111) | 102.5 V |
 | Shorted switch, all six | Gate driver detects it | — |
 | E-Stop, thermal discs | 24 V chain opens | — |
 
 - All six gates stop together on any trip. The tank and output trips match the generator board's circuits. Set the soft start slower than 15 ms: 60 A is too close to 70 A with tolerances.
+- **A loose link-voltage wire is dangerous.** The sensor would read zero, so the control would raise the link and the trip would not act. Firmware must stop at once if the link reads below the line's crest while `K_AC` is closed. The engineer should decide whether a second, independent trip is needed.
 - Firmware limits: pause the boost at 418 V, stop the second stage below 365 V, stop if the line leaves its voltage or frequency window.
 - **Stopping the gates does not disconnect the link.** The bridge keeps it at the line's crest (~340 V) until `K_AC` opens, then the bleeders need over a minute. If a boost switch or the link shorts, only the line fuses and breaker clear it.
 - **The line-voltage sensor sits ahead of `K_AC`,** so that wiring stays live with the unit off. Only the breaker removes it.

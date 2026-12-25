@@ -12,7 +12,7 @@ import numpy as np
 FS, FL, SUB = 65e3, 60.0, 100              # switching, line, steps per switching period
 L0, CLINK, VREF = 282e-6, 6.8e-3, 400.0    # 40 turns on two 26u 74 mm sendust rings; ten 680 uF cans
 LS, LF, RD, CX, RS = 100e-6, 80e-6, 10.0, 9e-6, 0.10   # supply, filter choke, its damper, line-side film, supply + filter resistance
-I_TRIP, T_TRIP, V_TRIP, V_SOFT, V_LOW = 55.0, 4e-6, 430.0, 418.0, 365.0   # hardware trips; V_SOFT pauses the PFC, V_LOW stops stage 2
+I_TRIP, T_TRIP, V_TRIP, V_SOFT, V_LOW = 56.0, 5.5e-6, 430.0, 418.0, 365.0   # hardware trips; V_SOFT pauses the PFC, V_LOW stops stage 2
 I_LINE_MAX, VD, RB = 45.0, 1.3, 0.05       # line limit (rms), boost diode drop, inductor + switch resistance
 VBR = 2.0                                  # two bridge diodes
 

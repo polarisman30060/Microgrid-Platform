@@ -1,6 +1,6 @@
 # Utility-Tie Charger: Bill of Materials
 
-Status: Rev 0.1 draft (2026-12-25), for the [recommended design](./Utility_Tie_Architecture.md) at full 10.8 kW. **Do not order yet:** the owner's decisions and an engineer's review come first.
+Status: Rev 0.1 draft (2026-12-25), for the [recommended design](./Utility_Tie_Architecture.md) at full 10.8 kW. **Do not order yet:** an engineer's review comes first. The owner chose to fit one second stage first, so use the "One stage" column for the first build.
 
 - **Prices and stock have not been checked for this module.** Prices shown are copied from the [Boost list](../boost_converter/Boost_Converter_BOM.md) (dated 2026-11-22). Blank means unknown.
 - **Gen** = same part as the [generator converter](../generator_converter/Generator_Converter_BOM.md). **Boost** = in the Boost list.
@@ -58,7 +58,9 @@ Status: Rev 0.1 draft (2026-12-25), for the [recommended design](./Utility_Tie_A
 
 | Part | Type | Qty | Unit USD | Notes |
 | :--- | :--- | ---: | ---: | :--- |
-| Signal board | Not designed yet | 1 | | After the owner's decisions |
+| Signal board | [Circuit](./Signal_Board/README.md) done, PCB not drawn | 1 | | |
+| Signal board parts | [`Utility_Tie_Signal_Board_BOM.csv`](./Signal_Board/Utility_Tie_Signal_Board_BOM.csv) | Set | | 440 parts |
+| Fuses for the line and link sense wires | 1 A, ≥ 500 V AC/DC, in-line, at the tap | 4 | | Choose |
 | Control card | [Own parts list](../STM32_control_card/STM32_Control_Card_BOM.md) | 1 | 75.50 | |
 | Boost coil current sensors | LEM `HO 50-S` | 2 | 19.99 | Boost |
 | 96 V current sensor | LEM `HO 150-S` | 1 | 20.12 | Boost |
