@@ -44,6 +44,69 @@
         "version": "1798152068712",
         "updateTime": 1798152068712
       },
+      "71335fd3a9904700": {
+        "uuid": "71335fd3a9904700",
+        "title": "10 Trip logic, NTCs, op amps",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798152059777",
+        "updateTime": 1798152059777
+      },
+      "b59a8b4644fde7e9": {
+        "uuid": "b59a8b4644fde7e9",
+        "title": "11 96 V voltages",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798152061133",
+        "updateTime": 1798152061133
+      },
+      "71c17be5560d9fa9": {
+        "uuid": "71c17be5560d9fa9",
+        "title": "12 200 V rail voltages",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798152169490",
+        "updateTime": 1798152169490
+      },
+      "0a130337f7b90574": {
+        "uuid": "0a130337f7b90574",
+        "title": "13 Currents",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 13,
+        "source": "",
+        "version": "1798152063367",
+        "updateTime": 1798152063367
+      },
+      "84b6ce7bfd9eadff": {
+        "uuid": "84b6ce7bfd9eadff",
+        "title": "14 Trip comparators",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 14,
+        "source": "",
+        "version": "1798152182894",
+        "updateTime": 1798152182894
+      },
+      "2fe7a934b13f510c": {
+        "uuid": "2fe7a934b13f510c",
+        "title": "15 Safety chain + coil drivers",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 15,
+        "source": "",
+        "version": "1798152066731",
+        "updateTime": 1798152066731
+      },
+      "8bd1eb3cf6e915e9": {
+        "uuid": "8bd1eb3cf6e915e9",
+        "title": "16 Contact feedback + fans",
+        "schematic_uuid": "488ec80e62c20b56",
+        "zIndex": 16,
+        "source": "",
+        "version": "1798152067829",
+        "updateTime": 1798152067829
+      },
       "e9b02f54920a6834": {
         "uuid": "e9b02f54920a6834",
         "title": "2 Gate drive Q1",
@@ -115,69 +178,6 @@
         "source": "",
         "version": "1798152058412",
         "updateTime": 1798152058412
-      },
-      "71335fd3a9904700": {
-        "uuid": "71335fd3a9904700",
-        "title": "10 Trip logic, NTCs, op amps",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 10,
-        "source": "",
-        "version": "1798152059777",
-        "updateTime": 1798152059777
-      },
-      "b59a8b4644fde7e9": {
-        "uuid": "b59a8b4644fde7e9",
-        "title": "11 96 V voltages",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 11,
-        "source": "",
-        "version": "1798152061133",
-        "updateTime": 1798152061133
-      },
-      "71c17be5560d9fa9": {
-        "uuid": "71c17be5560d9fa9",
-        "title": "12 200 V rail voltages",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 12,
-        "source": "",
-        "version": "1798152169490",
-        "updateTime": 1798152169490
-      },
-      "0a130337f7b90574": {
-        "uuid": "0a130337f7b90574",
-        "title": "13 Currents",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 13,
-        "source": "",
-        "version": "1798152063367",
-        "updateTime": 1798152063367
-      },
-      "84b6ce7bfd9eadff": {
-        "uuid": "84b6ce7bfd9eadff",
-        "title": "14 Trip comparators",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 14,
-        "source": "",
-        "version": "1798152182894",
-        "updateTime": 1798152182894
-      },
-      "2fe7a934b13f510c": {
-        "uuid": "2fe7a934b13f510c",
-        "title": "15 Safety chain + coil drivers",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 15,
-        "source": "",
-        "version": "1798152066731",
-        "updateTime": 1798152066731
-      },
-      "8bd1eb3cf6e915e9": {
-        "uuid": "8bd1eb3cf6e915e9",
-        "title": "16 Contact feedback + fans",
-        "schematic_uuid": "488ec80e62c20b56",
-        "zIndex": 16,
-        "source": "",
-        "version": "1798152067829",
-        "updateTime": 1798152067829
       }
     },
     "pcbs": {
@@ -187,8 +187,8 @@
         "board": "ba52a28b6afc7e61",
         "parent_uuid": "",
         "source": "",
-        "version": "1798154153794",
-        "updateTime": 1798154153794
+        "version": "1798228361181",
+        "updateTime": 1798228361181
       }
     },
     "panels": {

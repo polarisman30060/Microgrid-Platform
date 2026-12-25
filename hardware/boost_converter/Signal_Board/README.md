@@ -1,12 +1,12 @@
 # Boost Converter Signal Board
 
-Status: Rev 0.1 (2026-12-24). Circuit checked by script and schematic drawn. The PCB is routed but not finished: three via holes are too close, and its labels and final checks are still to do. Do not order it yet; no engineer has reviewed it, and nothing is built. Belongs to the [10 kW Boost module](../Boost_Converter_Architecture.md).
+Status: Rev 0.1 prototype (2026-12-25). The circuit, schematic and PCB layout are done, and EasyEDA's checks show 0 errors and 0 open connections. Do not order it yet: no engineer has reviewed it ([review list](./Engineer_Review.md)), and nothing is built or bench tested. Belongs to the [10 kW Boost module](../Boost_Converter_Architecture.md).
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips and coil drivers. No power current flows through it.
 
 **The circuit itself is [`signal_board_netlist.py`](./signal_board_netlist.py):** every part, value and connection, plus the checks. [`signal_board_netlist.json`](./signal_board_netlist.json) is made from it (`--write`) for drawing the schematic. Change the Python file first, then rerun it. Parts to order: [`Boost_Signal_Board_BOM.csv`](./Boost_Signal_Board_BOM.csv) (479 parts).
 
-**Schematic:** open [`Boost_Signal_Board.eprj3`](../Schematic/Boost_Signal_Board/Boost_Signal_Board.eprj3) in EasyEDA Pro (16 pages). It was drawn from the netlist and compared with it pin by pin.
+**Schematic:** open [`Boost_Signal_Board.eprj3`](../Schematic/Boost_Signal_Board/Boost_Signal_Board.eprj3) in EasyEDA Pro (16 pages). The schematic and the PCB were each compared with the netlist pin by pin.
 
 It replaces the November written spec and reuses the [generator signal board's](../../generator_converter/Signal_Board/README.md) circuits.
 
@@ -83,4 +83,4 @@ There are 11. The script checks that only the isolators join them.
 3. One distributor lists `MGJ2D241505SC` as "not recommended for new designs", another as in production. Check with Murata before ordering. The generator board uses the same part.
 4. `AFB1224VH` fans: confirm the exact version has speed control and speed output.
 5. The heatsink and magnetics sensors must be insulated from the 96 V and 200 V parts they touch.
-6. Have a power-electronics engineer review the trips and the isolation spacing before ordering boards.
+6. Have a power-electronics engineer review the trips and the isolation spacing before ordering boards: [review list](./Engineer_Review.md).

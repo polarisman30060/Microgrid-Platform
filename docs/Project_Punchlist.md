@@ -102,7 +102,8 @@ Located in [hardware/STM32_control_card/](../hardware/STM32_control_card/):
 - [ ] **Select the `NC` discharge relays and resistors** — `±200 V` rails (`25 Ω`, relay must make `8 A` at `200 VDC`), `96 V` bank (`8.2 Ω`, `12.2 A` at `100 VDC`), and each Boost's local input bank (`10 Ω`, `10 A` at `100 VDC`); all with mirror contacts. Confirm each resistor's short-time overload rating.
 - [x] **Boost signal board circuit (2026-12-24)** — new circuit with script checks in [`Signal_Board`](../hardware/boost_converter/Signal_Board/README.md). Fixes the tied comparator outputs, gate enable, part counts and weak isolation, and raises the tank trip from 130 A to 175 A.
 - [x] **Boost signal board schematic drawn in EasyEDA (2026-12-24)** — [16 pages](../hardware/boost_converter/Schematic/Boost_Signal_Board/README.md), compared with the circuit pin by pin.
-- [ ] **Boost signal board: lay out the PCB, then engineer review.**
+- [x] **Boost signal board PCB laid out (2026-12-25)** — Rev 0.1 prototype; EasyEDA shows 0 errors and 0 open connections, and all 1,320 pins match the circuit.
+- [ ] **Boost signal board: engineer review before ordering** — isolation spacing, trip levels and the discharge resistor: [review list](../hardware/boost_converter/Signal_Board/Engineer_Review.md).
 - [ ] **Check the boost module layout at full size** — the signal board now stands left of the heatsink ([drawing](../hardware/boost_converter/Boost_Converter_Mechanical_and_Power.md)). Confirm the 81 mm gate runs, bars and capacitors with a cardboard template before drilling.
 - [ ] **Thermal cut-off on each bus-connected discharge resistor** — a welded `Q_ISOL` with its coil supply lost leaves the Boost's `10 Ω` resistor at about 920 W.
 - [x] **Coil driver part corrected (2026-12-24)** — `NVD5117PL` is P-channel; the boost board and hardware standard now use `NTD5C688NL`.
