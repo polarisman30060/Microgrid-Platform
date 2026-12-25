@@ -25,7 +25,8 @@ def losses(vin, iin, f=FSW, l=L, sync=False):
     r['Q_IN'] = iin**2 * 4e-3 * 1.5                                    # BSC040N10NS5: 4 mOhm max
     r['Shunt'] = iq * 2e-3
     r['Fuse'] = (vin*iin/VBUS)**2 * 6e-3
-    r['Capacitors, copper, snubber'] = 1.0 * iin / 17.3                # estimate
+    r['Snubber'] = 470e-12 * VBUS**2 * f                               # 5 ohm + 470 pF
+    r['Capacitors, copper'] = 1.0 * iin / 17.3                         # estimate
     r['Bleeder'] = VBUS**2 / 66e3
     return r
 
@@ -47,20 +48,24 @@ if __name__ == '__main__':
         print(f'      a second transistor instead of the diode would save {r["Rectifier"]-s["Rectifier"]:.1f} W')
     for f in (80e3, 100e3, 120e3, 150e3): print(f'   {f/1e3:.0f} kHz: {sum(losses(34.6, 17.34, f).values()):.1f} W, peak {17.34 + 34.6*(1-34.6/96)/(L*f)/2:.1f} A')
     w = [(.04, .05), (.05, .10), (.12, .20), (.21, .30), (.53, .50), (.05, 1.0)]     # CEC weighting
-    v, i = 34.6, 17.34; print(f'   weighted (CEC) efficiency: {100*sum(k*(1 - sum(losses(v, i*x).values())/(v*i*x)) for k, x in w):.1f}% , not counting ~0.8 W taken from the 24 V supply')
+    v, i = 34.6, 17.34; print(f'   weighted (CEC) efficiency: {100*sum(k*(1 - sum(losses(v, i*x).values())/(v*i*x)) for k, x in w):.1f}% , not counting ~1 W taken from the 24 V supply')
     print('3. Temperature: 200 x 140 x 45 mm aluminium box, no fan')
-    A = 2*.2*.14 + 2*.34*.045; h = 8.0; worst = sum(losses(34.6, 17.34).values()) + .8
+    A = 2*.2*.14 + 2*.34*.045; h = 8.0; worst = sum(losses(34.6, 17.34).values()) + 1.0
     q1 = sum(v for k, v in losses(34.6, 17.34).items() if k.startswith('Q1')); d1 = losses(34.6, 17.34)['Rectifier']
     for amb in (45, 55, 65):
         c = amb + worst / (A*h); print(f'   air {amb} C: box {c:.0f} C, Q1 {c+q1*3.9:.0f} C, D1 {c+d1*3.7:.0f} C, inside air ~{c+5:.0f} C')
-    ok(65 + worst/(A*h) + 5 + 8 < 105, 'STM32 suffix 6 junction below 105 C in 65 C air (thin margin)')
+    # firmware cuts power in a straight line from 85 C case to zero at 95 C; loss taken as proportional to power
+    k = (worst - 1) / (A*h) / 10
+    for amb in (55, 65):
+        c = min(amb + worst/(A*h), (amb + 1/(A*h) + 95*k) / (1 + k)) if amb + worst/(A*h) > 85 else amb + worst/(A*h)
+        ok(c + 5 + 8 < 105, f'air {amb} C with power reduction: case {c:.0f} C, power {100*min(1, max(0, (95-c)/10)):.0f} %, STM32 junction about {c+13:.0f} C (limit 105)')
     print('4. Trips')
     pk = 17.34 + 34.6*(1-34.6/96)/(L*.8*FSW)/2; print(f'   highest normal inductor peak, inductance 20% low: {pk:.1f} A')
     lo, hi = 26*.95, 26*1.05; ok(pk*1.05 < lo and hi < 31, f'overcurrent trip 26 A ({lo:.1f}-{hi:.1f}) sits between {pk:.1f} A and the 31 A saturation rating (25 C figure; lower when hot)')
     lo, hi = 108*.985, 108*1.015; ok(lo > 104 and hi < 111, f'overvoltage trip 108 V ({lo:.1f}-{hi:.1f})')
     ok(120e-6*66e3*1.204*1.2 < 30, f'66 k bleeder: a disconnected cable falls from 100 V to 30 V in {120e-6*66e3*1.204:.1f} s (limit 30 s)')
     print('5. System-level checks')
-    print(f'   24 V: ~0.8 W each = {.8*32/24:.2f} A per 32-module segment (documents allow 0.5 A per solar tap); 500 modules = {.8*500:.0f} W (each battery supply is 150-250 W)')
+    print(f'   24 V: ~1 W each = {1.0*32/24:.2f} A per 32-module segment (documents allow 0.5 A per solar tap); 500 modules = {1.0*500:.0f} W (each battery supply is 150-250 W)')
     for n in (10, 32, 500): print(f'   {n} panels of 440 W: {n*.44:.1f} kW, {n*440/96:.0f} A at 96 V')
     print(f'   96 V capacitor bank is specified for 15 kW of solar: {15/.44:.0f} panels of 440 W')
     print('FAILED: ' + '; '.join(bad) if bad else 'all checks pass'); raise SystemExit(bool(bad))

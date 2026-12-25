@@ -1,6 +1,6 @@
 # Solar MPPT Variant A: Parts and Cost
 
-Status: Rev 0.1 draft (2026-12-25). Main parts only; the full list comes with the netlists. **Do not order yet.**
+Status: Rev 0.2 draft (2026-12-25). Main parts only; [`Netlists/`](./Netlists/) lists every part (73 on the power card, 78 on the control card). **Do not order yet.**
 
 Prices and stock are from JLCPCB's public parts search on 2026-12-25, unit price at 500 pieces, before shipping, duty and assembly. They change daily. DigiKey and Mouser could not be reached. **Unchecked** means no price was found, and none is guessed.
 
@@ -23,7 +23,9 @@ Prices and stock are from JLCPCB's public parts search on 2026-12-25, unit price
 | Gate driver | TI `UCC27524ADR` | C185857 | 1 | 0.14 | 0.14 | 71,427 |
 | Temperature sensors | Murata `NCP18XH103F03RB` | C13564 | 2 | 0.03 | 0.05 | 617,670 |
 | Header socket | 2 × 12 | C53202169 | 1 | 0.14 | 0.14 | 1,283 |
-| **Subtotal** | | | | | **11.71** | |
+| `Q_OFF` drain resistors | 2 kΩ 2 W, 2512 | C175463 | 2 | 0.03 | 0.06 | 10,884 |
+| Small transistors and diodes | `BSS123`, `MMBT3904`, `BAV99`, `BZT52C15`, `B5819W` | C8491, C20526, C2500, C2104, C8598 | 5 | | 0.07 | over 25,000 |
+| **Subtotal** | | | | | **11.84** | |
 
 ## Control card
 
@@ -32,21 +34,26 @@ Prices and stock are from JLCPCB's public parts search on 2026-12-25, unit price
 | Controller | ST `STM32G474CBT6` | C730123 | 1 | 2.97 | 2.97 | 410 |
 | Isolated CAN | Chipanalog `CA-IS3050W` | C970940 | 1 | 0.72 | 0.72 | 3,315 |
 | Isolated supply | `F2412S-2WR3` (EVISUN) | C22395030 | 1 | 1.07 | 1.07 | **80** |
-| 5 V and 3.3 V bucks | TI `TPS54202DDCR` | C191884 | 2 | 0.10 | 0.20 | 82,130 |
+| 3.3 V buck | TI `TPS54202DDCR` | C191884 | 1 | 0.10 | 0.10 | 82,130 |
+| 5 V buck, 36 V rated | TI `TPS560430XFDBVR` | C523980 | 1 | 0.52 | 0.52 | 1,114 |
+| Buck inductors | Sunlord `SWPA4030S100MT`, `S180MT` | C38117, C96895 | 2 | 0.04 | 0.08 | 5,199 |
 | Optocoupler | Toshiba `TLP293(GB-TPL,E` | C77656 | 1 | 0.09 | 0.09 | 35,609 |
-| Crystal | 24 MHz, −40 to +85 °C | C5160135 | 1 | 0.09 | 0.09 | 2,023 |
+| Crystal | 24 MHz, 8 pF, −40 to +105 °C | C7302029 | 1 | 0.05 | 0.05 | 2,041 |
 | CAN surge clamp | Littelfuse `SM24CANB-02HTG` | C151237 | 1 | 0.15 | 0.15 | 11,842 |
 | CAN filter | TDK `ACT45B-510-2P-TL003` | C76584 | 1 | 0.29 | 0.29 | 52,225 |
-| 24 V clamp | Littelfuse `SMBJ28A` | C178227 | 1 | 0.06 | 0.06 | 26,339 |
-| **Subtotal** | | | | | **5.64** | |
+| 24 V clamp | Brightking `5.0SMDJ24A` | C522681 | 1 | 0.28 | 0.28 | 1,709 |
+| Keep-alive clamp | Littelfuse `SMBJ28A` | C178227 | 1 | 0.06 | 0.06 | 26,339 |
+| 24 V fuse | JDT `JFC1206-1100FS`, 1 A 63 V | C136343 | 1 | 0.03 | 0.03 | 18,146 |
+| Header plug | 2 × 12 | C5383110 | 1 | 0.05 | 0.05 | 1,935 |
+| **Subtotal** | | | | | **6.45** | |
 
 ## Not priced (unchecked)
 
-Small resistors, capacitors, diodes and buck inductors · header plug · two circuit boards · assembly and test · sealed aluminium box, seals, vent, thermal pad · panel connectors · 96 V connector · M12 connectors · mounting hardware.
+Small resistors and capacitors · two circuit boards · assembly and test · sealed aluminium box, seals, vent, thermal pad · panel connectors · 96 V connector · M12 connectors · mounting hardware.
 
 ## Cost per panel
 
-- **Main electronic parts: about $17.35 per module** at 500 pieces, from the prices above.
+- **Main electronic parts: about $18.30 per module** at 500 pieces, from the prices above.
 - **Everything unpriced will probably cost more than the electronics,** mostly the box, connectors and assembly.
 - **Planning assumption only, not a quote:** $45–65 complete at 500, clearly more for the first few. Get quotes for the box and assembly before relying on it.
 - Not included: gateway, one roof cable tap per panel, certification.

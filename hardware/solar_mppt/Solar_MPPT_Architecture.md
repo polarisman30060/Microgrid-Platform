@@ -1,6 +1,6 @@
 # Solar MPPT Variant A: One Panel to the 96 V Bus
 
-Status: Rev 0.1 draft (2026-12-25). Calculated and simulated only. Nothing is built or measured. Device models in the simulations are simple stand-ins. Needs review by a power-electronics engineer before building.
+Status: Rev 0.2 draft (2026-12-25). Calculated and simulated only. Nothing is built or measured. Device models in the simulations are simple stand-ins. Needs review by a power-electronics engineer before building.
 
 Scripts in [`Simulations/`](./Simulations/): `mppt_ratings.py` (sums), `mppt_spice.py` (circuit and faults), `mppt_shutdown.py` (rapid-shutdown switch), `mppt_control.py` (tracking). Below, **C** = calculated, **S** = simulated, **E** = estimated.
 
@@ -14,7 +14,7 @@ Scripts in [`Simulations/`](./Simulations/): `mppt_ratings.py` (sums), `mppt_spi
 | Input current used | 18 A | Large 60-cell panels run at 17.3 A |
 | Panel short-circuit current | up to 25 A | The panel limits it; the module only uses 18 A |
 | Output | 84–102.5 V, up to 6.5 A | Refuses to start outside 84–101 V |
-| Efficiency at 600 W | 97.1–97.7 % | C; excludes about 0.8 W from the 24 V supply |
+| Efficiency at 600 W | 97.0–97.7 % | C; excludes about 1 W from the 24 V supply |
 | Air temperature | −40 to +55 °C at full power, derating above | E |
 
 Check a panel by its cold voltage: `Voc × (1 + 0.0025 × (25 − coldest °C))` must stay below 70 V. Panels of 78 cells or more need this check.
@@ -32,7 +32,7 @@ Check a panel by its cold voltage: `Voc × (1 + 0.0025 × (25 − coldest °C))`
 
 | Part | Choice | Why |
 | :--- | :--- | :--- |
-| `Q1` | Infineon `BSC093N15NS5`, 150 V, 9.3 mΩ | Sees about 115 V in normal running, 124 V in the worst fault with the trip working. S |
+| `Q1` | Infineon `BSC093N15NS5`, 150 V, 9.3 mΩ | Sees about 121 V in normal running, 131 V in the worst fault with the trip working. S |
 | `D1` | ST `STPS30150C`, 150 V Schottky, both halves in parallel | See below |
 | `L1a`, `L1b` | Two 10 µH, 31 A saturation, flat wire, in series | **Trap: the common "33 µH, 30 A" parts saturate at 8.7–9.6 A.** The 30 A is a heating figure |
 | `Q_IN` | Infineon `BSC040N10NS5`, 100 V, 4 mΩ | Rapid shutdown |
@@ -48,24 +48,24 @@ Output current is calculated from input power and bus voltage, not measured.
 
 ## 3. Losses and heat
 
-At 34.6 V and 17.3 A, the worst case: 17.3 W (C).
+At 34.6 V and 17.3 A, the worst case: 17.8 W (C).
 
 | Part | W | Part | W |
 | :--- | ---: | :--- | ---: |
 | `Q1` | 5.5 | `Q_IN` | 1.8 |
 | `D1` | 4.8 | Shunt, fuse, bleeder | 1.0 |
-| Inductors | 3.1 | Capacitors, copper, snubber (E) | 1.0 |
+| Inductors | 3.1 | Snubber 0.5, capacitors and copper 1.0 (E) | 1.5 |
 
 A 200 × 140 × 45 mm aluminium box with no fan, no sun on it, and a thermal pad under the hot parts (E):
 
 | Air around the box | Box | `Q1` | `D1` |
 | ---: | ---: | ---: | ---: |
-| 45 °C | 71 °C | 93 °C | 89 °C |
-| 55 °C | 81 °C | 103 °C | 99 °C |
-| 65 °C | 91 °C | 113 °C | 109 °C |
+| 45 °C | 72 °C | 94 °C | 90 °C |
+| 55 °C | 82 °C | 104 °C | 100 °C |
+| 65 °C, power cut to about 80 % | 87 °C | below 110 °C | below 110 °C |
 
 - Firmware reduces power from 85 °C case, reaching zero at 95 °C.
-- **The controller chip sets the limit:** its 105 °C junction leaves only a few degrees at 65 °C air. Leave at least 30 mm of open air between box and panel.
+- **The controller chip sets the limit:** at 65 °C air it reaches about 100 °C of its 105 °C, and only because firmware has cut the power. Leave at least 30 mm of open air between box and panel.
 - The heat model is the weakest estimate here. Test a box with a 17 W resistor first.
 
 ## 4. Rapid shutdown and disconnecting
@@ -77,7 +77,7 @@ A boost converter passes panel voltage straight to its output when it stops, so 
 - `Q_OFF`, a small transistor, pulls the gate to 0 V at the same moment. `Q_IN` then breaks 18 A in about 3 µs (S). **Without it, turn-off took 330 µs and overstressed `Q_IN`** against the maker's chart.
 - **Afterwards** the cable falls from 100 V to 30 V in 9.5 s through the module's bleeder if the cabinet breaker opens (C). If the cable stays joined to the bus, the bus bank's own discharge relay sets the time, about 3.3 s.
 
-**Two parts could defeat it:** `Q_IN` failing shorted, or the enable pin's pull-down breaking (the driver turns on if that pin floats, so fit two resistors). The module therefore tests `Q_IN` every dusk and dawn: with the pump off, the voltage after `Q_IN` must fall to zero. If it does not, the module reports a fault and holds `Q1` on, which shorts the panel and keeps the output dead while 24 V lasts.
+**Two parts could defeat it:** `Q_IN` failing shorted, or the enable pin's pull-down breaking (the driver turns on if that pin floats, so fit two resistors). The module therefore tests `Q_IN` every dusk and dawn: with the pump off, `Q_OFF` drains the input capacitors through 1 kΩ, and the voltage after `Q_IN` must fall below 5 V within 0.2 s. (Without that drain, leakage through a warm `D1` could hold the voltage up and give a false alarm.) If it does not, the module reports a fault and holds `Q1` on, which shorts the panel and keeps the output dead while 24 V lasts.
 
 **Bus-side parts stay connected.** `Q_IN` is on the panel side, so `C_OUT` remains on the bus when the module is off. There it helps absorb surges, and `Q_IN` can be a cheap 100 V part.
 
@@ -130,17 +130,17 @@ The model assumes good sensors: small noise, 12-bit steps and a 50 mA offset. Re
 
 | Trip | Level | How |
 | :--- | :--- | :--- |
-| Inductor current | 26 A (24.7–27.3) | Highest normal peak is 23.1 A with inductors 20 % low; saturation is 31 A when cold, less when hot |
-| Output voltage | 108 V (106.4–109.6) | Highest bus voltage in the battery cut-off case is 102.5 V |
+| Inductor current | 26 A (25.1–26.9) | Highest normal peak is 23.1 A with inductors 20 % low; saturation is 31 A when cold, less when hot |
+| Output voltage | 108 V (106.9–109.1) | Highest bus voltage in the battery cut-off case is 102.5 V |
 | Panel voltage | 72 V | Refuses to run |
 | Case and inductor temperature | Derate from 85 °C, stop at 95 °C | Firmware |
 
-The current and voltage trips use comparators inside the controller chip, wired to the timer in hardware. Firmware sets their levels at power-up, then locks and checks them.
+The current and voltage trips use comparators inside the controller chip, wired to the timer in hardware. Firmware measures the current sensor's zero at power-up (without this the trip could be 1.5 A off), sets the levels, then locks and checks them.
 
 | Fault at 600 W (S) | Result |
 | :--- | :--- |
-| Bus cable opens | Trips. Output peaks at 110 V, `Q1` at 123 V |
-| Same, and the trip fails | Clamp diodes hold 119 V; `Q1` sees 126 V. They absorb up to 600 W and will soon fail shorted |
+| Bus cable opens | Trips. Output peaks at 111 V, `Q1` at 129 V |
+| Same, and the trip fails | Clamp diodes hold 119 V; `Q1` sees 128 V. They absorb up to 600 W and will soon fail shorted |
 | `Q1` stuck on | Panel shorted, bus untouched. Current peaks at 50–69 A, then settles at the panel's 18 A |
 | Output shorted | Panel still gives 18–20 A through `D1` until `Q_IN` opens |
 | 500 V surge through 2 Ω at the bus terminals | 142 V |
@@ -150,6 +150,7 @@ Not simulated:
 
 - **`D1` shorted:** the bus drives current backwards through `Q_IN`'s own diode into the panel until the 15 A fuse opens. `Q_IN` cannot stop this. The fuse is below the panel's 25 A fuse rating.
 - **Panel connected backwards:** the panel is shorted through the transistors' own diodes, about 30 W of heat. It will not feed the bus, but may damage the module.
+- **`Q_IN` shorted and 24 V lost together:** the two `Q_OFF` resistors stay across the panel's gate path and run hot, up to 2.2 W each on a cold panel. Lightning on the panel side could also exceed `Q_IN`'s 100 V rating while it is open.
 - **Earth faults:** the panel shares the bus negative, so the system's DC earth-fault breaker covers it. That breaker trips the whole system.
 
 **One fuse, not two.** With one panel per module, no second source can overload the panel wiring except the bus, and the output fuse covers that. The draft's extra panel fuse is left out, subject to the engineer's and electrician's agreement.

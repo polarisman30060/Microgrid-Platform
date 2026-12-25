@@ -19,7 +19,7 @@ PLAN = {
  17: ('PB1', 'V_BUS (overvoltage trip)', ['COMP1_INP', 'ADC1_IN12'], []), 18: ('PB2', 'NTC_CASE', ['ADC2_IN12'], []),
  19: ('VSSA', 'GND', [], []), 20: ('VREF+', 'VREF (internal 2.9 V buffer)', [], []), 21: ('VDDA', '3V3A', [], []),
  22: ('PB10', 'KA_OK (rapid-shutdown wire present)', ['TIM1_BKIN'], ['HRTIM1_FLT3']), 23: ('VSS', 'GND', [], []), 24: ('VDD', '3V3', [], []),
- 25: ('PB11', 'NTC_L', ['ADC1_IN14'], []), 26: ('PB12', 'spare', [], []), 27: ('PB13', 'spare', [], []),
+ 25: ('PB11', 'NTC_L', ['ADC1_IN14'], []), 26: ('PB12', 'QIN_INH_N (open drain, low = Q_IN off)', ['GPIO'], []), 27: ('PB13', 'spare', [], []),
  28: ('PB14', 'PWM_B1 (B and C only)', ['TIM1_CH2N'], ['HRTIM1_CHD1']), 29: ('PB15', 'PWM_B2 (B and C only)', ['TIM1_CH3N'], ['HRTIM1_CHD2']),
  30: ('PA8', 'PWM_A1 (Q1)', ['TIM1_CH1'], ['HRTIM1_CHA1']), 31: ('PA9', 'PWM_A2 (B and C only)', ['TIM1_CH2'], ['HRTIM1_CHA2']),
  32: ('PA10', 'spare, test point (serial RX)', ['USART1_RX'], []), 33: ('PA11', 'CAN_RX', ['FDCAN1_RX'], []), 34: ('PA12', 'CAN_TX', ['FDCAN1_TX'], []),

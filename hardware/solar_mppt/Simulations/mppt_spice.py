@@ -52,7 +52,7 @@ Rq1 s1 0 5
 Dq1 0 sw DBODY
 Cq1 sw 0 1.0n
 Rsn sw snb 5
-Csn snb 0 1n
+Csn snb 0 470p
 Lloop sw da 5n
 Rloop sw da 10
 Dd1 da vo DSCH

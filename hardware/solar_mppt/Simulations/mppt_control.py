@@ -44,7 +44,7 @@ def simulate(name, tend, sun, bank=None, load=None, n=1, sweep_at=(), window=(0,
     ii = iv = 0.0; vref = vin*.85; step = .3; vf = vb; tick = 0
     phase = 0; acc = [0, 0]; pw = [0, 0, 0]; e_got = e_max = 0; vbmax = 0; ilmax = 0; best = {}; sw = None; hist = []; settle = None; vmin = 99
     ns = int(TS/DT); k = 0; nst = int(tend/DT); half = int(10e-3/TS)
-    lsb_v, lsb_i, lsb_b = 80/4096, 44/4096, 120/4096
+    lsb_v, lsb_i, lsb_b = 101/4096, 43.6/4096, 147/4096
     while k < nst:
         s = sun(t)
         if k % ns == 0:

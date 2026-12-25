@@ -1,0 +1,1102 @@
+{
+ "parts": {
+  "J_CABLE": {
+   "value": "M12 5-pin A-coded",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "COM",
+    "2": "24V_IN",
+    "3": "KA_IN",
+    "4": "CANH_X",
+    "5": "CANL_X"
+   }
+  },
+  "F1": {
+   "value": "1A 63V 1206",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "24V_IN",
+    "2": "24V_F"
+   }
+  },
+  "CR1": {
+   "value": "5.0SMDJ24A",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "A": "COM",
+    "K": "24V_F"
+   }
+  },
+  "C1": {
+   "value": "10uF 50V",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "24V_F",
+    "2": "COM"
+   }
+  },
+  "C2": {
+   "value": "10uF 50V",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "24V_F",
+    "2": "COM"
+   }
+  },
+  "C3": {
+   "value": "100nF 50V",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "24V_F",
+    "2": "COM"
+   }
+  },
+  "U_5V": {
+   "value": "TPS560430XFDBV",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "B5",
+    "2": "COM",
+    "3": "FB5",
+    "4": "24V_F",
+    "5": "24V_F",
+    "6": "SW5"
+   }
+  },
+  "C4": {
+   "value": "100nF",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "B5",
+    "2": "SW5"
+   }
+  },
+  "L_5V": {
+   "value": "18uH 1.1A",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "SW5",
+    "2": "5V_BUS"
+   }
+  },
+  "C5": {
+   "value": "22uF 25V 1210",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "5V_BUS",
+    "2": "COM"
+   }
+  },
+  "C6": {
+   "value": "100nF",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "5V_BUS",
+    "2": "COM"
+   }
+  },
+  "R1": {
+   "value": "88.7k 1%",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "5V_BUS",
+    "2": "FB5"
+   }
+  },
+  "R2": {
+   "value": "22.1k 1%",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "FB5",
+    "2": "COM"
+   }
+  },
+  "U_ISO": {
+   "value": "F2412S-2WR3",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "24V_F",
+    "2": "COM",
+    "5": "GND",
+    "7": "12V"
+   }
+  },
+  "U_CAN": {
+   "value": "CA-IS3050W",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "3V3",
+    "2": "GND",
+    "3": "CAN_RX",
+    "4": "NC",
+    "5": "NC",
+    "6": "CAN_TX",
+    "7": "GND",
+    "8": "GND",
+    "9": "COM",
+    "10": "COM",
+    "11": "NC",
+    "12": "CANL",
+    "13": "CANH",
+    "14": "NC",
+    "15": "COM",
+    "16": "5V_BUS"
+   }
+  },
+  "C7": {
+   "value": "100nF",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C8": {
+   "value": "100nF",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "5V_BUS",
+    "2": "COM"
+   }
+  },
+  "R3": {
+   "value": "10k",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "3V3",
+    "2": "CAN_TX"
+   }
+  },
+  "L_CAN": {
+   "value": "ACT45B-510-2P",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "CANH",
+    "4": "CANH_X",
+    "2": "CANL",
+    "3": "CANL_X"
+   }
+  },
+  "D_CAN": {
+   "value": "SM24CANB",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "CANH_X",
+    "2": "CANL_X",
+    "3": "COM"
+   }
+  },
+  "CR2": {
+   "value": "SMBJ28A",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "A": "COM",
+    "K": "KA_IN"
+   }
+  },
+  "R4": {
+   "value": "6.8k 1206",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "KA_IN",
+    "2": "KA_LED"
+   }
+  },
+  "CR3": {
+   "value": "1N4148W",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "A": "COM",
+    "K": "KA_LED"
+   }
+  },
+  "U_KA": {
+   "value": "TLP293(GB)",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "KA_LED",
+    "2": "COM",
+    "3": "KA_OK",
+    "4": "KA_C"
+   }
+  },
+  "R5": {
+   "value": "470",
+   "block": "1 Cable side: 24 V, CAN, keep-alive",
+   "pins": {
+    "1": "3V3",
+    "2": "KA_C"
+   }
+  },
+  "C9": {
+   "value": "2.2uF 25V",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "12V",
+    "2": "GND"
+   }
+  },
+  "C10": {
+   "value": "10uF 50V",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "12V",
+    "2": "GND"
+   }
+  },
+  "C11": {
+   "value": "100nF 50V",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "12V",
+    "2": "GND"
+   }
+  },
+  "U_3V3": {
+   "value": "TPS54202DDC",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "GND",
+    "2": "SW3",
+    "3": "12V",
+    "4": "FB3",
+    "5": "NC",
+    "6": "B3"
+   }
+  },
+  "C12": {
+   "value": "100nF",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "B3",
+    "2": "SW3"
+   }
+  },
+  "L_3V3": {
+   "value": "10uH 1.5A",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "SW3",
+    "2": "3V3"
+   }
+  },
+  "C13": {
+   "value": "22uF 10V",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C14": {
+   "value": "22uF 10V",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "R6": {
+   "value": "100k 1%",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3",
+    "2": "FB3"
+   }
+  },
+  "R7": {
+   "value": "22.1k 1%",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "FB3",
+    "2": "GND"
+   }
+  },
+  "C15": {
+   "value": "56pF C0G",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3",
+    "2": "FB3"
+   }
+  },
+  "FB1": {
+   "value": "Ferrite 600R",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3",
+    "2": "3V3A"
+   }
+  },
+  "C16": {
+   "value": "1uF",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3A",
+    "2": "GND"
+   }
+  },
+  "C17": {
+   "value": "100nF",
+   "block": "2 Panel-side supply",
+   "pins": {
+    "1": "3V3A",
+    "2": "GND"
+   }
+  },
+  "U1": {
+   "value": "STM32G474CBT6",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "LED_N",
+    "3": "NC",
+    "4": "NC",
+    "5": "XTAL_IN",
+    "6": "XTAL_OUT",
+    "7": "NRST",
+    "8": "IL_AMP",
+    "9": "OA_P",
+    "10": "IL_AMP",
+    "11": "OA_N",
+    "12": "AIN_SPARE",
+    "13": "V_CIN",
+    "14": "V12_MON",
+    "15": "V_PV",
+    "16": "CARD_ID",
+    "17": "V_BUS",
+    "18": "NTC_CASE",
+    "19": "GND",
+    "20": "VREF",
+    "21": "3V3A",
+    "22": "KA_OK",
+    "23": "GND",
+    "24": "3V3",
+    "25": "NTC_L",
+    "26": "QIN_INH_N",
+    "27": "NC",
+    "28": "PWM_B1",
+    "29": "PWM_B2",
+    "30": "PWM_A1",
+    "31": "PWM_A2",
+    "32": "SER_RX",
+    "33": "CAN_RX",
+    "34": "CAN_TX",
+    "35": "GND",
+    "36": "3V3",
+    "37": "SWDIO",
+    "38": "SWCLK",
+    "39": "DRV_FLT_N",
+    "40": "SWO",
+    "41": "NC",
+    "42": "NC",
+    "43": "NC",
+    "44": "PUMP",
+    "45": "BOOT0",
+    "46": "NC",
+    "47": "GND",
+    "48": "3V3"
+   }
+  },
+  "C18": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C19": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C20": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C21": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C22": {
+   "value": "1uF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "VREF",
+    "2": "GND"
+   }
+  },
+  "C23": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "VREF",
+    "2": "GND"
+   }
+  },
+  "Y1": {
+   "value": "24 MHz 8 pF 105 C 3225",
+   "block": "3 Controller",
+   "pins": {
+    "1": "XTAL_IN",
+    "2": "GND",
+    "3": "XTAL_OUT",
+    "4": "GND"
+   }
+  },
+  "C24": {
+   "value": "10pF C0G",
+   "block": "3 Controller",
+   "pins": {
+    "1": "XTAL_IN",
+    "2": "GND"
+   }
+  },
+  "C25": {
+   "value": "10pF C0G",
+   "block": "3 Controller",
+   "pins": {
+    "1": "XTAL_OUT",
+    "2": "GND"
+   }
+  },
+  "C26": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "NRST",
+    "2": "GND"
+   }
+  },
+  "R8": {
+   "value": "10k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "BOOT0",
+    "2": "GND"
+   }
+  },
+  "CR4": {
+   "value": "LED green",
+   "block": "3 Controller",
+   "pins": {
+    "A": "LED_A",
+    "K": "LED_N"
+   }
+  },
+  "R9": {
+   "value": "1.5k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "LED_A"
+   }
+  },
+  "J_SWD": {
+   "value": "1x7 test pads (LIVE at panel potential)",
+   "block": "3 Controller",
+   "pins": {
+    "1": "3V3",
+    "2": "SWDIO",
+    "3": "SWCLK",
+    "4": "NRST",
+    "5": "SWO",
+    "6": "SER_RX",
+    "7": "GND"
+   }
+  },
+  "R10": {
+   "value": "499 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "IL_P",
+    "2": "IL_PF"
+   }
+  },
+  "R11": {
+   "value": "499 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "IL_PF",
+    "2": "OA_P"
+   }
+  },
+  "R12": {
+   "value": "499 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "IL_N",
+    "2": "IL_NF"
+   }
+  },
+  "R13": {
+   "value": "499 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "IL_NF",
+    "2": "OA_N"
+   }
+  },
+  "C27": {
+   "value": "1nF C0G",
+   "block": "3 Controller",
+   "pins": {
+    "1": "IL_PF",
+    "2": "IL_NF"
+   }
+  },
+  "R14": {
+   "value": "191k 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "VREF",
+    "2": "OA_P"
+   }
+  },
+  "R15": {
+   "value": "40.2k 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "OA_P",
+    "2": "GND"
+   }
+  },
+  "R16": {
+   "value": "33.2k 0.1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "OA_N",
+    "2": "IL_AMP"
+   }
+  },
+  "R17": {
+   "value": "47k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "12V",
+    "2": "V12_MON"
+   }
+  },
+  "R18": {
+   "value": "10k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "V12_MON",
+    "2": "GND"
+   }
+  },
+  "C28": {
+   "value": "10nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "V12_MON",
+    "2": "GND"
+   }
+  },
+  "R19": {
+   "value": "10.0k 1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "VREF",
+    "2": "NTC_CASE"
+   }
+  },
+  "C29": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "NTC_CASE",
+    "2": "GND"
+   }
+  },
+  "R20": {
+   "value": "10.0k 1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "VREF",
+    "2": "NTC_L"
+   }
+  },
+  "C30": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "NTC_L",
+    "2": "GND"
+   }
+  },
+  "R21": {
+   "value": "10.0k 1%",
+   "block": "3 Controller",
+   "pins": {
+    "1": "VREF",
+    "2": "CARD_ID"
+   }
+  },
+  "C31": {
+   "value": "100nF",
+   "block": "3 Controller",
+   "pins": {
+    "1": "CARD_ID",
+    "2": "GND"
+   }
+  },
+  "R22": {
+   "value": "10k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "DRV_FLT_N",
+    "2": "GND"
+   }
+  },
+  "R23": {
+   "value": "100k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "AIN_SPARE",
+    "2": "GND"
+   }
+  },
+  "R24": {
+   "value": "22",
+   "block": "3 Controller",
+   "pins": {
+    "1": "KA_OK",
+    "2": "QIN_INH_N"
+   }
+  },
+  "R25": {
+   "value": "10k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "PWM_A2",
+    "2": "GND"
+   }
+  },
+  "R26": {
+   "value": "10k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "PWM_B1",
+    "2": "GND"
+   }
+  },
+  "R27": {
+   "value": "10k",
+   "block": "3 Controller",
+   "pins": {
+    "1": "PWM_B2",
+    "2": "GND"
+   }
+  },
+  "J_HDR": {
+   "value": "2x12 2.54 mm plug, underside",
+   "block": "3 Controller",
+   "pins": {
+    "1": "12V",
+    "2": "GND",
+    "3": "3V3",
+    "4": "GND",
+    "5": "PWM_A1",
+    "6": "GND",
+    "7": "PWM_A2",
+    "8": "GND",
+    "9": "PWM_B1",
+    "10": "PWM_B2",
+    "11": "PUMP",
+    "12": "KA_OK",
+    "13": "DRV_FLT_N",
+    "14": "GND",
+    "15": "IL_P",
+    "16": "IL_N",
+    "17": "V_PV",
+    "18": "V_CIN",
+    "19": "V_BUS",
+    "20": "GND",
+    "21": "NTC_CASE",
+    "22": "NTC_L",
+    "23": "CARD_ID",
+    "24": "AIN_SPARE"
+   }
+  }
+ },
+ "nets": {
+  "12V": [
+   "U_ISO.7",
+   "C9.1",
+   "C10.1",
+   "C11.1",
+   "U_3V3.3",
+   "R17.1",
+   "J_HDR.1"
+  ],
+  "24V_F": [
+   "F1.2",
+   "CR1.K",
+   "C1.1",
+   "C2.1",
+   "C3.1",
+   "U_5V.4",
+   "U_5V.5",
+   "U_ISO.1"
+  ],
+  "24V_IN": [
+   "J_CABLE.2",
+   "F1.1"
+  ],
+  "3V3": [
+   "U_CAN.1",
+   "C7.1",
+   "R3.1",
+   "R5.1",
+   "L_3V3.2",
+   "C13.1",
+   "C14.1",
+   "R6.1",
+   "C15.1",
+   "FB1.1",
+   "U1.1",
+   "U1.24",
+   "U1.36",
+   "U1.48",
+   "C18.1",
+   "C19.1",
+   "C20.1",
+   "C21.1",
+   "R9.1",
+   "J_SWD.1",
+   "J_HDR.3"
+  ],
+  "3V3A": [
+   "FB1.2",
+   "C16.1",
+   "C17.1",
+   "U1.21"
+  ],
+  "5V_BUS": [
+   "L_5V.2",
+   "C5.1",
+   "C6.1",
+   "R1.1",
+   "U_CAN.16",
+   "C8.1"
+  ],
+  "AIN_SPARE": [
+   "U1.12",
+   "R23.1",
+   "J_HDR.24"
+  ],
+  "B3": [
+   "U_3V3.6",
+   "C12.1"
+  ],
+  "B5": [
+   "U_5V.1",
+   "C4.1"
+  ],
+  "BOOT0": [
+   "U1.45",
+   "R8.1"
+  ],
+  "CANH": [
+   "U_CAN.13",
+   "L_CAN.1"
+  ],
+  "CANH_X": [
+   "J_CABLE.4",
+   "L_CAN.4",
+   "D_CAN.1"
+  ],
+  "CANL": [
+   "U_CAN.12",
+   "L_CAN.2"
+  ],
+  "CANL_X": [
+   "J_CABLE.5",
+   "L_CAN.3",
+   "D_CAN.2"
+  ],
+  "CAN_RX": [
+   "U_CAN.3",
+   "U1.33"
+  ],
+  "CAN_TX": [
+   "U_CAN.6",
+   "R3.2",
+   "U1.34"
+  ],
+  "CARD_ID": [
+   "U1.16",
+   "R21.2",
+   "C31.1",
+   "J_HDR.23"
+  ],
+  "COM": [
+   "J_CABLE.1",
+   "CR1.A",
+   "C1.2",
+   "C2.2",
+   "C3.2",
+   "U_5V.2",
+   "C5.2",
+   "C6.2",
+   "R2.2",
+   "U_ISO.2",
+   "U_CAN.9",
+   "U_CAN.10",
+   "U_CAN.15",
+   "C8.2",
+   "D_CAN.3",
+   "CR2.A",
+   "CR3.A",
+   "U_KA.2"
+  ],
+  "DRV_FLT_N": [
+   "U1.39",
+   "R22.1",
+   "J_HDR.13"
+  ],
+  "FB3": [
+   "U_3V3.4",
+   "R6.2",
+   "R7.1",
+   "C15.2"
+  ],
+  "FB5": [
+   "U_5V.3",
+   "R1.2",
+   "R2.1"
+  ],
+  "GND": [
+   "U_ISO.5",
+   "U_CAN.2",
+   "U_CAN.7",
+   "U_CAN.8",
+   "C7.2",
+   "C9.2",
+   "C10.2",
+   "C11.2",
+   "U_3V3.1",
+   "C13.2",
+   "C14.2",
+   "R7.2",
+   "C16.2",
+   "C17.2",
+   "U1.19",
+   "U1.23",
+   "U1.35",
+   "U1.47",
+   "C18.2",
+   "C19.2",
+   "C20.2",
+   "C21.2",
+   "C22.2",
+   "C23.2",
+   "Y1.2",
+   "Y1.4",
+   "C24.2",
+   "C25.2",
+   "C26.2",
+   "R8.2",
+   "J_SWD.7",
+   "R15.2",
+   "R18.2",
+   "C28.2",
+   "C29.2",
+   "C30.2",
+   "C31.2",
+   "R22.2",
+   "R23.2",
+   "R25.2",
+   "R26.2",
+   "R27.2",
+   "J_HDR.2",
+   "J_HDR.4",
+   "J_HDR.6",
+   "J_HDR.8",
+   "J_HDR.14",
+   "J_HDR.20"
+  ],
+  "IL_AMP": [
+   "U1.8",
+   "U1.10",
+   "R16.2"
+  ],
+  "IL_N": [
+   "R12.1",
+   "J_HDR.16"
+  ],
+  "IL_NF": [
+   "R12.2",
+   "R13.1",
+   "C27.2"
+  ],
+  "IL_P": [
+   "R10.1",
+   "J_HDR.15"
+  ],
+  "IL_PF": [
+   "R10.2",
+   "R11.1",
+   "C27.1"
+  ],
+  "KA_C": [
+   "U_KA.4",
+   "R5.2"
+  ],
+  "KA_IN": [
+   "J_CABLE.3",
+   "CR2.K",
+   "R4.1"
+  ],
+  "KA_LED": [
+   "R4.2",
+   "CR3.K",
+   "U_KA.1"
+  ],
+  "KA_OK": [
+   "U_KA.3",
+   "U1.22",
+   "R24.1",
+   "J_HDR.12"
+  ],
+  "LED_A": [
+   "CR4.A",
+   "R9.2"
+  ],
+  "LED_N": [
+   "U1.2",
+   "CR4.K"
+  ],
+  "NRST": [
+   "U1.7",
+   "C26.1",
+   "J_SWD.4"
+  ],
+  "NTC_CASE": [
+   "U1.18",
+   "R19.2",
+   "C29.1",
+   "J_HDR.21"
+  ],
+  "NTC_L": [
+   "U1.25",
+   "R20.2",
+   "C30.1",
+   "J_HDR.22"
+  ],
+  "OA_N": [
+   "U1.11",
+   "R13.2",
+   "R16.1"
+  ],
+  "OA_P": [
+   "U1.9",
+   "R11.2",
+   "R14.2",
+   "R15.1"
+  ],
+  "PUMP": [
+   "U1.44",
+   "J_HDR.11"
+  ],
+  "PWM_A1": [
+   "U1.30",
+   "J_HDR.5"
+  ],
+  "PWM_A2": [
+   "U1.31",
+   "R25.1",
+   "J_HDR.7"
+  ],
+  "PWM_B1": [
+   "U1.28",
+   "R26.1",
+   "J_HDR.9"
+  ],
+  "PWM_B2": [
+   "U1.29",
+   "R27.1",
+   "J_HDR.10"
+  ],
+  "QIN_INH_N": [
+   "U1.26",
+   "R24.2"
+  ],
+  "SER_RX": [
+   "U1.32",
+   "J_SWD.6"
+  ],
+  "SW3": [
+   "U_3V3.2",
+   "C12.2",
+   "L_3V3.1"
+  ],
+  "SW5": [
+   "U_5V.6",
+   "C4.2",
+   "L_5V.1"
+  ],
+  "SWCLK": [
+   "U1.38",
+   "J_SWD.3"
+  ],
+  "SWDIO": [
+   "U1.37",
+   "J_SWD.2"
+  ],
+  "SWO": [
+   "U1.40",
+   "J_SWD.5"
+  ],
+  "V12_MON": [
+   "U1.14",
+   "R17.2",
+   "R18.1",
+   "C28.1"
+  ],
+  "VREF": [
+   "U1.20",
+   "C22.1",
+   "C23.1",
+   "R14.1",
+   "R19.1",
+   "R20.1",
+   "R21.1"
+  ],
+  "V_BUS": [
+   "U1.17",
+   "J_HDR.19"
+  ],
+  "V_CIN": [
+   "U1.13",
+   "J_HDR.18"
+  ],
+  "V_PV": [
+   "U1.15",
+   "J_HDR.17"
+  ],
+  "XTAL_IN": [
+   "U1.5",
+   "Y1.1",
+   "C24.1"
+  ],
+  "XTAL_OUT": [
+   "U1.6",
+   "Y1.3",
+   "C25.1"
+  ]
+ }
+}

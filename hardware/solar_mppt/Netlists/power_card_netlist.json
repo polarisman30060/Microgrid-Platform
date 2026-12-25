@@ -1,0 +1,882 @@
+{
+ "parts": {
+  "J_PVP": {
+   "value": "Panel + lead",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "PV_P"
+   }
+  },
+  "J_PVN": {
+   "value": "Panel - lead",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "PV_N"
+   }
+  },
+  "CR1": {
+   "value": "SMDJ70A",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "A": "PV_N",
+    "K": "PV_P"
+   }
+  },
+  "C1": {
+   "value": "220nF 250V X7R",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "PV_P",
+    "2": "PV_N"
+   }
+  },
+  "Q_IN": {
+   "value": "BSC040N10NS5",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "CIN_P",
+    "3": "CIN_P",
+    "4": "QIN_G",
+    "5": "PV_P",
+    "6": "PV_P",
+    "7": "PV_P",
+    "8": "PV_P"
+   }
+  },
+  "C2": {
+   "value": "4.7uF 100V X7S 1210",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "PV_N"
+   }
+  },
+  "C3": {
+   "value": "4.7uF 100V X7S 1210",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "PV_N"
+   }
+  },
+  "C4": {
+   "value": "4.7uF 100V X7S 1210",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "PV_N"
+   }
+  },
+  "C5": {
+   "value": "4.7uF 100V X7S 1210",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "PV_N"
+   }
+  },
+  "C6": {
+   "value": "4.7uF 100V X7S 1210",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "PV_N"
+   }
+  },
+  "C7": {
+   "value": "4.7uF 100V X7S 1210",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "PV_N"
+   }
+  },
+  "R1": {
+   "value": "2.00m 1% 3W 2512",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "GND",
+    "2": "PV_N"
+   }
+  },
+  "R2": {
+   "value": "22",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "PUMP_OUT",
+    "2": "PUMP_X"
+   }
+  },
+  "C8": {
+   "value": "4.7nF 250V",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "PUMP_X",
+    "2": "PUMP_C"
+   }
+  },
+  "D_PUMP": {
+   "value": "BAV99",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "CIN_P",
+    "2": "QIN_G",
+    "3": "PUMP_C"
+   }
+  },
+  "R3": {
+   "value": "4.7k",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "QIN_G",
+    "2": "CIN_P"
+   }
+  },
+  "CR2": {
+   "value": "BZT52C15",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "A": "CIN_P",
+    "K": "QIN_G"
+   }
+  },
+  "R4": {
+   "value": "2k 2W 2512",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "QIN_G",
+    "2": "QOFF_D"
+   }
+  },
+  "R5": {
+   "value": "2k 2W 2512",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "QIN_G",
+    "2": "QOFF_D"
+   }
+  },
+  "Q_OFF": {
+   "value": "BSS123",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "QOFF_G",
+    "2": "GND",
+    "3": "QOFF_D"
+   }
+  },
+  "R6": {
+   "value": "10k",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "12V",
+    "2": "QOFF_G"
+   }
+  },
+  "Q_INV": {
+   "value": "MMBT3904",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "QINV_B",
+    "2": "GND",
+    "3": "QOFF_G"
+   }
+  },
+  "R7": {
+   "value": "10k",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "KA_OK",
+    "2": "QINV_B"
+   }
+  },
+  "R8": {
+   "value": "10k",
+   "block": "1 Panel input and rapid-shutdown switch",
+   "pins": {
+    "1": "QINV_B",
+    "2": "GND"
+   }
+  },
+  "L1A": {
+   "value": "10uH 31A sat",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "CIN_P",
+    "2": "L_MID"
+   }
+  },
+  "L1B": {
+   "value": "10uH 31A sat",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "L_MID",
+    "2": "SW"
+   }
+  },
+  "Q1": {
+   "value": "BSC093N15NS5",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "GND",
+    "2": "GND",
+    "3": "GND",
+    "4": "Q1_G",
+    "5": "SW",
+    "6": "SW",
+    "7": "SW",
+    "8": "SW"
+   }
+  },
+  "R9": {
+   "value": "4.7 0805",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "Q1_DRV",
+    "2": "Q1_G"
+   }
+  },
+  "CR3": {
+   "value": "B5819W",
+   "block": "2 Boost stage",
+   "pins": {
+    "A": "Q1_G",
+    "K": "Q1_OFF"
+   }
+  },
+  "R10": {
+   "value": "1 0805",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "Q1_OFF",
+    "2": "Q1_DRV"
+   }
+  },
+  "R11": {
+   "value": "10k",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "Q1_G",
+    "2": "GND"
+   }
+  },
+  "R12": {
+   "value": "5.1 2W 2512",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "SW",
+    "2": "SNUB"
+   }
+  },
+  "C9": {
+   "value": "470pF 250V C0G",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "SNUB",
+    "2": "GND"
+   }
+  },
+  "D1": {
+   "value": "STPS30150CG",
+   "block": "2 Boost stage",
+   "pins": {
+    "1": "SW",
+    "2": "VO",
+    "3": "SW"
+   }
+  },
+  "C10": {
+   "value": "220nF 250V X7R",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "C11": {
+   "value": "220nF 250V X7R",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "C12": {
+   "value": "220nF 250V X7R",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "C13": {
+   "value": "220nF 250V X7R",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "C14": {
+   "value": "10uF 250V film",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "C15": {
+   "value": "10uF 250V film",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "C16": {
+   "value": "100uF 160V",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "GND"
+   }
+  },
+  "CR4": {
+   "value": "5.0SMDJ100A",
+   "block": "3 Output",
+   "pins": {
+    "A": "GND",
+    "K": "VO"
+   }
+  },
+  "CR5": {
+   "value": "5.0SMDJ100A",
+   "block": "3 Output",
+   "pins": {
+    "A": "GND",
+    "K": "VO"
+   }
+  },
+  "R13": {
+   "value": "33k 1206",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "BLEED"
+   }
+  },
+  "R14": {
+   "value": "33k 1206",
+   "block": "3 Output",
+   "pins": {
+    "1": "BLEED",
+    "2": "GND"
+   }
+  },
+  "F1": {
+   "value": "15A 500V fuse",
+   "block": "3 Output",
+   "pins": {
+    "1": "VO",
+    "2": "BUS_P"
+   }
+  },
+  "J_BUSP": {
+   "value": "LV_BUS+ (96 V)",
+   "block": "3 Output",
+   "pins": {
+    "1": "BUS_P"
+   }
+  },
+  "J_BUSN": {
+   "value": "LV_BUS-",
+   "block": "3 Output",
+   "pins": {
+    "1": "GND"
+   }
+  },
+  "U_DRV": {
+   "value": "UCC27524ADR",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "12V",
+    "2": "PWM_A1",
+    "3": "GND",
+    "4": "PUMP",
+    "5": "PUMP_OUT",
+    "6": "12V",
+    "7": "Q1_DRV",
+    "8": "KA_OK"
+   }
+  },
+  "C17": {
+   "value": "1uF 25V",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "12V",
+    "2": "GND"
+   }
+  },
+  "C18": {
+   "value": "100nF",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "12V",
+    "2": "GND"
+   }
+  },
+  "C19": {
+   "value": "10uF 50V",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "12V",
+    "2": "GND"
+   }
+  },
+  "R15": {
+   "value": "10k",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "PWM_A1",
+    "2": "GND"
+   }
+  },
+  "R16": {
+   "value": "10k",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "PUMP",
+    "2": "GND"
+   }
+  },
+  "R17": {
+   "value": "6.8k",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "KA_OK",
+    "2": "GND"
+   }
+  },
+  "R18": {
+   "value": "6.8k",
+   "block": "4 Gate driver",
+   "pins": {
+    "1": "KA_OK",
+    "2": "GND"
+   }
+  },
+  "R19": {
+   "value": "169k 0.1% 1206",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "PV_P",
+    "2": "V_PV_M"
+   }
+  },
+  "R20": {
+   "value": "169k 0.1% 1206",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_PV_M",
+    "2": "V_PV"
+   }
+  },
+  "R21": {
+   "value": "10.0k 0.1%",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_PV",
+    "2": "GND"
+   }
+  },
+  "C20": {
+   "value": "1nF C0G",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_PV",
+    "2": "GND"
+   }
+  },
+  "R22": {
+   "value": "169k 0.1% 1206",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "CIN_P",
+    "2": "V_CIN_M"
+   }
+  },
+  "R23": {
+   "value": "169k 0.1% 1206",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_CIN_M",
+    "2": "V_CIN"
+   }
+  },
+  "R24": {
+   "value": "10.0k 0.1%",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_CIN",
+    "2": "GND"
+   }
+  },
+  "C21": {
+   "value": "1nF C0G",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_CIN",
+    "2": "GND"
+   }
+  },
+  "R25": {
+   "value": "249k 0.1% 1206",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "VO",
+    "2": "V_BUS_M"
+   }
+  },
+  "R26": {
+   "value": "249k 0.1% 1206",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_BUS_M",
+    "2": "V_BUS"
+   }
+  },
+  "R27": {
+   "value": "10.0k 0.1%",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_BUS",
+    "2": "GND"
+   }
+  },
+  "C22": {
+   "value": "100pF C0G",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "V_BUS",
+    "2": "GND"
+   }
+  },
+  "RT_CASE": {
+   "value": "NTC 10k",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "NTC_CASE",
+    "2": "GND"
+   }
+  },
+  "RT_L": {
+   "value": "NTC 10k",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "NTC_L",
+    "2": "GND"
+   }
+  },
+  "R28": {
+   "value": "2.20k 1%",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "CARD_ID",
+    "2": "GND"
+   }
+  },
+  "R29": {
+   "value": "1k",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "3V3",
+    "2": "DRV_FLT_N"
+   }
+  },
+  "J_HDR": {
+   "value": "2x12 2.54 mm socket",
+   "block": "5 Sensing and header",
+   "pins": {
+    "1": "GND",
+    "2": "12V",
+    "3": "GND",
+    "4": "3V3",
+    "5": "GND",
+    "6": "PWM_A1",
+    "7": "GND",
+    "8": "NC",
+    "9": "NC",
+    "10": "NC",
+    "11": "KA_OK",
+    "12": "PUMP",
+    "13": "GND",
+    "14": "DRV_FLT_N",
+    "15": "PV_N",
+    "16": "GND",
+    "17": "V_CIN",
+    "18": "V_PV",
+    "19": "GND",
+    "20": "V_BUS",
+    "21": "NTC_L",
+    "22": "NTC_CASE",
+    "23": "NC",
+    "24": "CARD_ID"
+   }
+  }
+ },
+ "nets": {
+  "12V": [
+   "R6.1",
+   "U_DRV.1",
+   "U_DRV.6",
+   "C17.1",
+   "C18.1",
+   "C19.1",
+   "J_HDR.2"
+  ],
+  "3V3": [
+   "R29.1",
+   "J_HDR.4"
+  ],
+  "BLEED": [
+   "R13.2",
+   "R14.1"
+  ],
+  "BUS_P": [
+   "F1.2",
+   "J_BUSP.1"
+  ],
+  "CARD_ID": [
+   "R28.1",
+   "J_HDR.24"
+  ],
+  "CIN_P": [
+   "Q_IN.1",
+   "Q_IN.2",
+   "Q_IN.3",
+   "C2.1",
+   "C3.1",
+   "C4.1",
+   "C5.1",
+   "C6.1",
+   "C7.1",
+   "D_PUMP.1",
+   "R3.2",
+   "CR2.A",
+   "L1A.1",
+   "R22.1"
+  ],
+  "DRV_FLT_N": [
+   "R29.2",
+   "J_HDR.14"
+  ],
+  "GND": [
+   "R1.1",
+   "Q_OFF.2",
+   "Q_INV.2",
+   "R8.2",
+   "Q1.1",
+   "Q1.2",
+   "Q1.3",
+   "R11.2",
+   "C9.2",
+   "C10.2",
+   "C11.2",
+   "C12.2",
+   "C13.2",
+   "C14.2",
+   "C15.2",
+   "C16.2",
+   "CR4.A",
+   "CR5.A",
+   "R14.2",
+   "J_BUSN.1",
+   "U_DRV.3",
+   "C17.2",
+   "C18.2",
+   "C19.2",
+   "R15.2",
+   "R16.2",
+   "R17.2",
+   "R18.2",
+   "R21.2",
+   "C20.2",
+   "R24.2",
+   "C21.2",
+   "R27.2",
+   "C22.2",
+   "RT_CASE.2",
+   "RT_L.2",
+   "R28.2",
+   "J_HDR.1",
+   "J_HDR.3",
+   "J_HDR.5",
+   "J_HDR.7",
+   "J_HDR.13",
+   "J_HDR.16",
+   "J_HDR.19"
+  ],
+  "KA_OK": [
+   "R7.1",
+   "U_DRV.8",
+   "R17.1",
+   "R18.1",
+   "J_HDR.11"
+  ],
+  "L_MID": [
+   "L1A.2",
+   "L1B.1"
+  ],
+  "NTC_CASE": [
+   "RT_CASE.1",
+   "J_HDR.22"
+  ],
+  "NTC_L": [
+   "RT_L.1",
+   "J_HDR.21"
+  ],
+  "PUMP": [
+   "U_DRV.4",
+   "R16.1",
+   "J_HDR.12"
+  ],
+  "PUMP_C": [
+   "C8.2",
+   "D_PUMP.3"
+  ],
+  "PUMP_OUT": [
+   "R2.1",
+   "U_DRV.5"
+  ],
+  "PUMP_X": [
+   "R2.2",
+   "C8.1"
+  ],
+  "PV_N": [
+   "J_PVN.1",
+   "CR1.A",
+   "C1.2",
+   "C2.2",
+   "C3.2",
+   "C4.2",
+   "C5.2",
+   "C6.2",
+   "C7.2",
+   "R1.2",
+   "J_HDR.15"
+  ],
+  "PV_P": [
+   "J_PVP.1",
+   "CR1.K",
+   "C1.1",
+   "Q_IN.5",
+   "Q_IN.6",
+   "Q_IN.7",
+   "Q_IN.8",
+   "R19.1"
+  ],
+  "PWM_A1": [
+   "U_DRV.2",
+   "R15.1",
+   "J_HDR.6"
+  ],
+  "Q1_DRV": [
+   "R9.1",
+   "R10.2",
+   "U_DRV.7"
+  ],
+  "Q1_G": [
+   "Q1.4",
+   "R9.2",
+   "CR3.A",
+   "R11.1"
+  ],
+  "Q1_OFF": [
+   "CR3.K",
+   "R10.1"
+  ],
+  "QINV_B": [
+   "Q_INV.1",
+   "R7.2",
+   "R8.1"
+  ],
+  "QIN_G": [
+   "Q_IN.4",
+   "D_PUMP.2",
+   "R3.1",
+   "CR2.K",
+   "R4.1",
+   "R5.1"
+  ],
+  "QOFF_D": [
+   "R4.2",
+   "R5.2",
+   "Q_OFF.3"
+  ],
+  "QOFF_G": [
+   "Q_OFF.1",
+   "R6.2",
+   "Q_INV.3"
+  ],
+  "SNUB": [
+   "R12.2",
+   "C9.1"
+  ],
+  "SW": [
+   "L1B.2",
+   "Q1.5",
+   "Q1.6",
+   "Q1.7",
+   "Q1.8",
+   "R12.1",
+   "D1.1",
+   "D1.3"
+  ],
+  "VO": [
+   "D1.2",
+   "C10.1",
+   "C11.1",
+   "C12.1",
+   "C13.1",
+   "C14.1",
+   "C15.1",
+   "C16.1",
+   "CR4.K",
+   "CR5.K",
+   "R13.1",
+   "F1.1",
+   "R25.1"
+  ],
+  "V_BUS": [
+   "R26.2",
+   "R27.1",
+   "C22.1",
+   "J_HDR.20"
+  ],
+  "V_BUS_M": [
+   "R25.2",
+   "R26.1"
+  ],
+  "V_CIN": [
+   "R23.2",
+   "R24.1",
+   "C21.1",
+   "J_HDR.17"
+  ],
+  "V_CIN_M": [
+   "R22.2",
+   "R23.1"
+  ],
+  "V_PV": [
+   "R20.2",
+   "R21.1",
+   "C20.1",
+   "J_HDR.18"
+  ],
+  "V_PV_M": [
+   "R19.2",
+   "R20.1"
+  ]
+ }
+}
