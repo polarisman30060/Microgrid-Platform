@@ -1,0 +1,144 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:"Liberation Sans",Arial,sans-serif;color:#1d232b}
+#w{position:relative;width:1200px;height:800px;overflow:hidden;background:#fff}
+h1{position:absolute;left:32px;top:22px;margin:0;font-size:25px;font-weight:700}h2{position:absolute;left:32px;top:55px;margin:0;font-size:16px;font-weight:400;color:#56606c}
+canvas{position:absolute;left:0;top:0}svg{position:absolute;left:0;top:0}
+.n{position:absolute;right:32px;bottom:14px;font-size:12.5px;color:#7a838d}
+.cap{position:absolute;text-align:center;font-size:15px;line-height:1.25;width:210px}.cap b{display:block;width:26px;height:26px;border-radius:13px;background:#1d232b;color:#fff;margin:0 auto 6px;line-height:26px;font-size:15px}
+.tb{position:absolute;font-size:15px;line-height:1.3}.tb div{padding:7px 0;border-top:1px solid #dfe3e7}.tb span{display:block;color:#66707b;font-size:13px}
+</style><div id=w></div>
+<script type=importmap>{"imports":{"three":"./three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+const W=1200,H=800,root=document.getElementById('w');
+const V=(x,y,z)=>new T.Vector3(x,y,z), smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+let ren;
+function stripes(col){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const b=new T.Color(col);
+ g.fillStyle='#'+b.getHexString();g.fillRect(0,0,64,64);const dk=b.clone().multiplyScalar(.62),lt=b.clone().lerp(new T.Color('#fff'),.28);
+ for(let i=-1;i<5;i++){for(const [o,w,k] of [[0,4,dk],[7,3,lt]]){g.strokeStyle='#'+k.getHexString();g.lineWidth=w;g.beginPath();g.moveTo(i*16+o-16,80);g.lineTo(i*16+o+16+16,-16+0);g.stroke()}}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
+const mats={};const rope=(col,plain)=>mats[col+plain]??=new T.MeshStandardMaterial(plain?{color:col,roughness:.35,metalness:.45}:{map:stripes(col),roughness:.5,metalness:.2});
+const mat=(col,o=1,r=.75)=>new T.MeshStandardMaterial({color:col,roughness:r,transparent:o<1,opacity:o,side:T.DoubleSide,depthWrite:o>=.6});
+const CORE=()=>mat('#4b5058',1,.8),G10=()=>mat('#b9c98a',1),MARG=()=>mat('#f1ead2'),SHIM=()=>mat('#3f8f6b');
+function sweep(p,d,rs=12,plain=false,col='#c9793a'){ // parallel transport
+ const n=p.length,pos=[],nor=[],uv=[],ix=[];let t=p[1].clone().sub(p[0]).normalize(),N=Math.abs(t.y)<.9?V(0,1,0):V(1,0,0);N.sub(t.clone().multiplyScalar(N.dot(t))).normalize();let L=0;
+ for(let i=0;i<n;i++){const a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)];t=b.clone().sub(a).normalize();N.sub(t.clone().multiplyScalar(N.dot(t))).normalize();const B=t.clone().cross(N);if(i)L+=p[i].distanceTo(p[i-1]);
+  for(let j=0;j<=rs;j++){const a=j/rs*2*Math.PI,q=N.clone().multiplyScalar(Math.cos(a)).addScaledVector(B,Math.sin(a));nor.push(q.x,q.y,q.z);pos.push(p[i].x+q.x*d/2,p[i].y+q.y*d/2,p[i].z+q.z*d/2);uv.push(j/rs,L/(d*2.6))}}
+ for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*(rs+1)+j,b=a+rs+1;ix.push(a,b,a+1,b,b+1,a+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);
+ const m=new T.Group();m.add(new T.Mesh(g,rope(col,plain)));
+ for(const [e,f] of [[p[0],p[1]],[p[n-1],p[n-2]]]){const c=new T.Mesh(new T.CircleGeometry(d/2,rs),new T.MeshStandardMaterial({color:'#e8b07a',metalness:.6,roughness:.4,side:T.DoubleSide}));c.position.copy(e);c.lookAt(e.clone().multiplyScalar(2).sub(f));m.add(c)}
+ return m}
+function fillet(k,r){const o=[k[0]];for(let i=1;i<k.length-1;i++){const a=k[i-1],b=k[i],c=k[i+1],u=a.clone().sub(b),v=c.clone().sub(b),q=Math.min(r,u.length()*.48,v.length()*.48);const s=b.clone().addScaledVector(u.normalize(),q),e=b.clone().addScaledVector(v.normalize(),q);for(let j=0;j<=8;j++){const t=j/8;o.push(s.clone().multiplyScalar((1-t)*(1-t)).addScaledVector(b,2*t*(1-t)).addScaledVector(e,t*t))}}o.push(k[k.length-1]);return o}
+// rounded rectangle, starts mid +z face, heads to +x (anticlockwise seen from the top)
+function rr(hx,hz,r){const a=hx-r,b=hz-r,q=Math.PI*r/2,P=4*a+4*b+4*q;return{P,at(s){s=((s%P)+P)%P;const seg=[[a,s=>[s,hz]],[q,s=>[a+r*Math.sin(s/r),b+r*Math.cos(s/r)]],[2*b,s=>[hx,b-s]],[q,s=>[a+r*Math.cos(s/r),-b-r*Math.sin(s/r)]],[2*a,s=>[a-s,-hz]],[q,s=>[-a-r*Math.sin(s/r),-b-r*Math.cos(s/r)]],[2*b,s=>[-hx,-b+s]],[q,s=>[-a-r*Math.cos(s/r),b+r*Math.sin(s/r)]],[a+1e-6,s=>[-a+s,hz]]];for(const [l,f] of seg){if(s<=l)return f(s);s-=l}return[0,hz]}}}
+function shell(S,ro,t,y0,y1,m,side,gap){const i=rr(S.bout[0]/2+ro,S.bout[1]/2+ro,2+ro),o=rr(S.bout[0]/2+ro+t,S.bout[1]/2+ro+t,2+ro+t);const n=160,sh=new T.Shape();
+ const pt=(R,f)=>{const [x,z]=R.at(f*R.P);return side<0?[-x,z]:[x,-z]}; // extrude z -> y
+ if(gap){const g=gap/2,A=[],B=[];for(let k=0;k<=n;k++){A.push(pt(o,(g+(o.P-2*g)*k/n)/o.P));B.push(pt(i,(g+(i.P-2*g)*k/n)/i.P))}[...A,...B.reverse()].forEach((p,k)=>k?sh.lineTo(...p):sh.moveTo(...p))}
+ else{for(let k=0;k<n;k++){const p=pt(o,k/n);k?sh.lineTo(...p):sh.moveTo(...p)}const h=new T.Path();for(let k=0;k<n;k++){const p=pt(i,k/n);k?h.lineTo(...p):h.moveTo(...p)}sh.holes.push(h)}
+ const g=new T.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,y0,0);return new T.Mesh(g,m)}
+function box(w,h,d,x,y,z,m){const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);return b}
+const isU=S=>S.kind=='UU';
+function bobbin(S){const g=new T.Group(),h=S.bh/2,ft=S.ft;const tube=new T.Shape();const R=(s,a,b,hole)=>{s.moveTo(-a,-b);s.lineTo(a,-b);s.lineTo(a,b);s.lineTo(-a,b);s.closePath()};
+ R(tube,S.bout[0]/2,S.bout[1]/2);const ho=new T.Path();R(ho,S.bin[0]/2,S.bin[1]/2);tube.holes.push(ho);let e=new T.ExtrudeGeometry(tube,{depth:S.bh,bevelEnabled:false});e.rotateX(-Math.PI/2);e.translate(0,-h,0);const m=isU(S)?G10():mat('#33383f');g.add(new T.Mesh(e,m));
+ const a=S.fl[0]/2,b=S.fl[1]/2,n=10,c=S.bout[1]/2,f=new T.Shape();const P=isU(S)?[[-a,-b],[-n,-b],[-n,-c],[n,-c],[n,-b],[a,-b],[a,b],[n,b],[n,c],[-n,c],[-n,b],[-a,b]]:[[-a,-b],[a,-b],[a,b],[-a,b]];P.forEach((p,i)=>i?f.lineTo(...p):f.moveTo(...p));const h2=new T.Path();R(h2,S.bin[0]/2,S.bin[1]/2);f.holes.push(h2);
+ for(const y of [-h,h-ft]){e=new T.ExtrudeGeometry(f,{depth:ft,bevelEnabled:false});e.rotateX(-Math.PI/2);e.translate(0,y,0);g.add(new T.Mesh(e,m))}return g}
+function wind(S,p,ro,tags){const g=new T.Group(),nr=p.ropes,wide=nr/p.deep,pitch=p.layers==2?p.turnw:Math.min(S.zone/p.turns,p.turnw*1.07),N=p.turns,tot=N*p.layers,y1=-(N-1)/2*pitch,sd=p.side;
+ for(let i=0;i<nr;i++){const c=i%wide,dr=Math.floor(i/wide),dy=(c-(wide-1)/2)*(p.turnw/wide),r0=ro+p.d/2+dr*p.d,step=p.d+.1;
+  const loops=[rr(S.bout[0]/2+r0,S.bout[1]/2+r0,2+r0),rr(S.bout[0]/2+r0+step,S.bout[1]/2+r0+step,2+r0+step)],z0=S.bout[1]/2+r0,U=isU(S);
+  let xs,xf;const rk=U?i:(p.deep-1-dr)+ (p.deep==1?i:0),D=p.d*1.08;
+  if(p.layers==2){xs=4+rk*D;xf=-4-rk*D}else{xs=-4-rk*D;xf=4+(U?(nr-1-i):rk)*D}
+  const a=8.5,yl=u=>{let y=y1,rad=0;for(let k=1;k<tot;k++){const q=smooth((u-k)*P/(2*a)+.5);if(k<N)y+=pitch*q;else if(k==N)rad+=q;else y-=pitch*q}return[y+dy,rad]};const P=loops[0].P;
+  const pts=[],s0=xs+p.d*.7,s1=tot*P+xf-p.d*.7,n=Math.ceil((s1-s0)/1.6);for(let k=0;k<=n;k++){const s=s0+(s1-s0)*k/n,u=s/P,[y,rad]=yl(u);const A=loops[0].at(s),B=loops[1].at(u*loops[1].P);pts.push(V(A[0]+(B[0]-A[0])*rad,y,A[1]+(B[1]-A[1])*rad))}
+  const ya=pts[0].y,yb=pts[n].y,zb=pts[n].z,h=S.bh/2,zl=S.fl[1]/2+(U?34:26);let st,en;
+  if(U){const o=h+6+p.d/2;st=[V(xs,-o,zl),V(xs,-o,z0),V(xs,ya,z0),pts[0]];en=[pts[n],V(xf,yb,zb),V(xf,o,zb),V(xf,o,zl)]}else{st=[V(xs,ya,zl),V(xs,ya,z0),pts[0]];en=[pts[n],V(xf,yb,zb),V(xf,yb,zl)]}
+  const F=p.d*1.3;let all=[...fillet(st,F).slice(0,-1),...pts,...fillet(en,F).slice(1)];if(sd<0)all=all.map(q=>V(-q.x,q.y,-q.z));
+  // drop near-duplicate points
+  all=all.filter((q,k)=>!k||q.distanceTo(all[k-1])>1e-3);g.add(sweep(all,p.d*.985,12,false,p.colors[i%p.colors.length]));
+  if(tags){const nl=p.leads.length;if(nl==4){tags.push([p.leads[i*2],all[0],p.colors[i]],[p.leads[i*2+1],all[all.length-1],p.colors[i]])}else if(i==0){tags.push([p.leads[0],all[0],p.colors[0]],[p.leads[1],all[all.length-1],p.colors[0]])}}}
+ return g}
+const thick=p=>p.k=='tape'?p.t:p.d*p.deep*p.layers+(p.layers-1)*.1;
+function coil(S,upto,tags){const g=new T.Group();g.add(bobbin(S));let ro=0,h=S.bh/2-S.ft-.05;S.passes.forEach((p,i)=>{if(i<upto){if(p.k=='tape')g.add(shell(S,ro+.02,p.t,-h,h,mat(p.color)));else{g.add(wind(S,p,ro,tags));if(S.margin)for(const y of [-h,h-S.margin])g.add(shell(S,ro+.01,p.d-.05,y,y+S.margin,MARG(),p.side,2*p.d*p.ropes+18))}}ro+=thick(p)});return g}
+function half(S,top){const s=new T.Shape(),e=S.shim/2;if(isU(S)){[[-14,0],[14,0],[14,48],[51,48],[51,0],[79,0],[79,76],[-14,76]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p))}else{[[-27.5,0],[-18.75,0],[-18.75,18.5],[-8.6,18.5],[-8.6,0],[8.6,0],[8.6,18.5],[18.75,18.5],[18.75,0],[27.5,0],[27.5,27.8],[-27.5,27.8]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p))}
+ const d=isU(S)?30:21,g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:-.01,bevelThickness:.01});g.translate(0,0,-d/2);const m=new T.Mesh(g,CORE());m.position.y=e;const q=new T.Group();q.add(m);if(!top)q.rotation.x=Math.PI;return q}
+function shims(S){const g=new T.Group();if(isU(S))for(const x of [0,65])g.add(box(28,S.shim,30,x,0,0,SHIM()));else for(const [x,w] of [[-23.1,8.7],[0,17.2],[23.1,8.7]])g.add(box(w,S.shim,21,x,0,0,SHIM()));return g}
+function clamp(S,ghost){const g=new T.Group(),U=isU(S),y=(U?76:27.8)+S.shim/2+3,cx=U?(S.rods[0][0]+S.rods[2][0])/2:0;for(const s of [-1,1])g.add(box(S.plate[0],6,S.plate[1],cx,s*y,0,mat('#b9c98a',ghost?.45:1)));const L=U?95:47;for(const [x,z] of S.rods){const c=new T.Mesh(new T.CylinderGeometry(3,3,2*L,20),new T.MeshStandardMaterial({color:'#c3c9cf',metalness:.75,roughness:.35}));c.position.set(x,0,z);g.add(c);for(const s of [-1,1]){const n=new T.Mesh(new T.CylinderGeometry(5.8,5.8,5,6),new T.MeshStandardMaterial({color:'#aeb5bc',metalness:.7,roughness:.4}));n.position.set(x,s*(y+5.5),z);g.add(n)}}return g}
+// ---- rings
+const RH=S=>S.h*S.stack;
+function ringLayer(S,li,ex=0){const g=new T.Group(),lay=S.layers[li],dv=S.d,ro=S.wrap+dv/2+li*(dv+S.ltape),ri=S.id/2-ro,re=S.od/2+ro,hy=RH(S)/2+ro,c=1+ro;const w=re-ri,R=rr(w/2,hy,Math.min(c,w/2-.01)); // x radial, z vertical
+ const two=lay.segs.length==2;g.ends=[];lay.segs.forEach((sg,si)=>{let[a,b,n,col]=sg;const sgn=two&&si==0?-1:1;for(let k=0;k<S.ropes;k++){const off=(k-(S.ropes-1)/2)*(dv*1.03)/ri;const per=dv<1?28:44,pts=[];for(let i=0;i<=n*per;i++){const u=i/per,th=(a+(b-a)*u/n)*Math.PI/180+off;
+   // start on outer face middle
+   const s=(sgn*u+0)*R.P,[z,x]=(()=>{const q=R.at(s+R.P*0);return[q[0],q[1]]})();
+   // rotate so that u=0 is the outer mid: use loop with radial axis = second coord
+   const Rr=S._loop??=0;const L=rr(hy,w/2,Math.min(c,w/2-.01),0).at(s);let rad=(ri+re)/2+L[1],y=L[0];if(li&&u<.22){const q=(1-smooth(u/.22))*(dv+S.ltape);rad-=q}pts.push(V(rad*Math.sin(th),y,rad*Math.cos(th)))}
+   if(li&&!two&&S.layers[li-1].segs[0][1]!=a){const e=S.layers[li-1].segs[0][1]-360,r0=re-dv-S.ltape,X=[];for(let i=0;i<24;i++){const t=(e+(a-e)*i/24)*Math.PI/180;X.push(V(r0*Math.sin(t),0,r0*Math.cos(t)))}pts.unshift(...X)}g.add(sweep(pts,dv*(dv<1?1:.985),dv<1?6:12,dv<2,col));g.ends.push([pts[0],pts[pts.length-1],col,re])}});return g}
+function lathe(ri,re,h,m){const q=Math.min(1.2,(re-ri)/4),p=[[ri+q,-h/2],[re-q,-h/2],[re,-h/2+q],[re,h/2-q],[re-q,h/2],[ri+q,h/2],[ri,h/2-q],[ri,-h/2+q],[ri+q,-h/2]].map(a=>new T.Vector2(...a));return new T.Mesh(new T.LatheGeometry(p,96),m)}
+function ringCore(S){const g=new T.Group();for(let i=0;i<S.stack;i++){const c=lathe(S.id/2,S.od/2,S.h-.25,mat(S.core,1,.7));c.position.y=(i-(S.stack-1)/2)*S.h;g.add(c)}return g}
+const wrapM=()=>mat('#d9a441',1,.6);
+function ringTape(S,li){const o=S.wrap+li*(S.d+S.ltape);return lathe(S.id/2-o,S.od/2+o,RH(S)+2*o,wrapM())}
+function tail(p,out,up,d,col,plain){const r=Math.hypot(p.x,p.z),q=V(p.x/r,0,p.z/r);return fillet([p,p.clone().addScaledVector(q,out*.35).add(V(0,up*.2,0)),p.clone().addScaledVector(q,out).add(V(0,up,0))],out*.25)}
+function ringCoil(S,upto,tags,tape0=true){const g=new T.Group();g.add(ringCore(S));if(tape0&&S.wrap)g.add(ringTape(S,0));let first,last;S.layers.forEach((l,i)=>{if(i>=upto)return;const L=ringLayer(S,i);g.add(L);if(i==0)first=L;last=L});
+ if(tags&&first){const two=S.layers[0].segs.length==2,plain=S.d<2,o=S.od*.28,E=[];
+  const nR=S.ropes;const segN=last.ends.length/nR;let A,B;if(two){A=last.ends.slice(0,nR).map(e=>[e[1],e[2]]);B=last.ends.slice(nR).map(e=>[e[1],e[2]])}else{A=[[first.ends[0][0],first.ends[0][2]]];B=[[last.ends[0][1],last.ends[0][2]]];}
+  const dd=S.d<1?.5:S.d;const add=(arr,lab)=>arr.forEach(([p,c],i)=>{const q=tail(p,o,S.h*.25,dd);g.add(sweep(q,dd,8,plain,S.d<1?(lab==S.leads[0]?'#c0392b':'#2b2f36'):c));if(!i)tags.push([lab,q[q.length-1],S.d<1?(lab==S.leads[0]?'#c0392b':'#2b2f36'):c])});
+  if(S.ref=='CT1'){ // finish is brought back over the tape to 30 deg
+    const [p]=B[0];const r=Math.hypot(p.x,p.z)+.5,a0=Math.atan2(p.x,p.z),pts=[p];let a1=20*Math.PI/180;let a=a0<0?a0+2*Math.PI:a0;for(let i=1;i<=40;i++){const t=a+(a1+0-a)*i/40;pts.push(V(r*Math.sin(t),RH(S)/2*.5,r*Math.cos(t)))}g.add(sweep(pts,dd,8,true,'#2b2f36'));B=[[pts[40],'#2b2f36']]}
+  add(A,S.leads[0]);add(B,S.leads[1])}
+ return g}
+function ringTape2(S,i){return ringTape(S,i)}
+function passLead(S,L=34,tags){const g=new T.Group(),p=S.passw,off=p.n==1?[[0,0]]:p.n==2?[[-p.d/2,0],[p.d/2,0]]:[0,1,2].map(k=>[p.d*.58*Math.sin(k*2.094),p.d*.58*Math.cos(k*2.094)]);for(const [x,z] of off)g.add(sweep([V(x,-L,z),V(x,0,z),V(x,L,z)],p.d*.98,14,false,p.color));const R=p.n==1?p.d/2+.9:p.n==2?p.d+.9:p.d*1.08+.9;const s=new T.Mesh(new T.CylinderGeometry(R,R,L*1.25,32,1,true),mat('#d8dde2',.42));if(p.n==2)s.scale.z=.6;g.add(s);if(tags)tags.push([p.name,V(0,L,0),p.color]);return g}
+// ---- LEM window
+function lem(S,rowsN,tags){const g=new T.Group(),b=new T.Shape();[[-20,-15],[20,-15],[20,15],[-20,15]].forEach((p,i)=>i?b.lineTo(...p):b.moveTo(...p));const h=new T.Path();[[-7.5,-4],[7.5,-4],[7.5,4],[-7.5,4]].forEach((p,i)=>i?h.lineTo(...p):h.moveTo(...p));b.holes.push(h);const e=new T.ExtrudeGeometry(b,{depth:12,bevelEnabled:false});e.translate(0,0,-6);g.add(new T.Mesh(e,mat('#39424d')));
+ const arrow=new T.Group();const c=new T.Mesh(new T.ConeGeometry(2,5,20),mat('#fff'));c.rotation.x=-Math.PI/2;c.position.set(14,15.6,-2);g.add(c);const sh=box(1.2,.6,6,14,15.4,3,mat('#fff'));g.add(sh);
+ if(rowsN){const pts=[];let first=true;for(let r=0;r<rowsN;r++)for(let i=0;i<5;i++){const x=(r%2?-1:1)*(-5.2+i*2.6),y=r?1.4:-1.4,o=(r?0:0);const top=r; // go through toward -z, return round the outside (below for row 1, above for row 2)
+   const yo=top?18+0:-18;pts.push(V(x,y,14),V(x,y,-14),V(x+(r%2?-1.3:1.3)*.5,yo,-14));const nx=i<4?x+(r%2?-2.6:2.6):x;if(!(r==rowsN-1&&i==4))pts.push(V(i<4?nx:x,i<4?yo:yo,14))}
+  pts[0].z=34;pts.pop();pts[pts.length-1].z=-34;const f=fillet(pts,3);g.add(sweep(f,2.3,12,true,'#e8e8e4'));if(tags){tags.push(['From L_BAL finish (enter)',f[0],'#c9793a'],['To HV_MID (leave)',f[f.length-1],'#2b2f36'])}}
+ return g}
+// ---- scenes
+function stage(groups,dir,fit,rect,exact){const sc=new T.Scene();sc.background=new T.Color('#fff');groups.forEach(g=>sc.add(g));sc.add(new T.HemisphereLight('#ffffff','#b8bec6',2.1));const cam=new T.OrthographicCamera(-1,1,1,-1,-5000,5000);const D=V(...dir).normalize();cam.position.copy(D.clone().multiplyScalar(1000));cam.lookAt(0,0,0);cam.updateMatrixWorld();
+ for(const [v,i] of [[[-.5,.9,.6],2.2],[[.8,.3,.2],.9]]){const l=new T.DirectionalLight('#fff',i);const e=V(...v).applyQuaternion(cam.quaternion);l.position.copy(e.multiplyScalar(500).add(D.clone().multiplyScalar(400)));sc.add(l)}
+ sc.updateMatrixWorld(true);const inv=cam.matrixWorldInverse,b=new T.Box3(),v=V(0,0,0);groups.forEach(g=>g.traverse(m=>{if(!m.isMesh)return;const P=m.geometry.attributes.position,st=Math.max(1,Math.floor(P.count/3000));for(let i=0;i<P.count;i+=st){v.fromBufferAttribute(P,i).applyMatrix4(m.matrixWorld).applyMatrix4(inv);b.expandByPoint(v)}}));
+ const [x0,y0,x1,y1]=rect,w=b.max.x-b.min.x,h=b.max.y-b.min.y,s=Math.max(w/(x1-x0),h/(y1-y0));const cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2,ox=((x0+x1)/2-W/2)*s,oy=(H/2-(y0+y1)/2)*s;cam.left=cx-ox-W/2*s;cam.right=cx-ox+W/2*s;cam.top=cy-oy+H/2*s;cam.bottom=cy-oy-H/2*s;cam.near=-3000;cam.far=5000;cam.updateProjectionMatrix();
+ ren??=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(2);ren.setSize(W,H);ren.toneMapping=T.NoToneMapping;root.appendChild(ren.domElement);ren.render(sc,cam);return p=>{const q=p.clone().project(cam);return[(q.x+1)/2*W,(1-q.y)/2*H]}}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function head(S,sub){root.insertAdjacentHTML('beforeend',`<h1>${esc(S.title)}</h1><h2>${sub}</h2><div class=n>Prototype design, calculated only. Not to scale for making parts: use the numbers in the build guide.</div>`)}
+function table(S,x,y,w){root.insertAdjacentHTML('beforeend',`<div class=tb style="left:${x}px;top:${y}px;width:${w}px">${S.rows.map(r=>`<div><span>${esc(r[0])}</span>${esc(r[1])}</div>`).join('')}</div>`)}
+function tagsSvg(tags,proj,cx,yl=[100,740]){let L=[],R=[];for(const t of tags){const p=proj(t[1]);(p[0]<cx?L:R).push([...t,p])}let o='';for(const[side,A]of[[-1,L],[1,R]]){A.sort((a,b)=>a[3][1]-b[3][1]);let y=-1e9;for(const a of A){let[px,py]=a[3];let ty=Math.max(py,y+27);ty=Math.min(yl[1],Math.max(yl[0],ty));y=ty;const w=a[0].length*8.3+34,tx=px+side*24,x=side<0?tx-w:tx;o+=`<path d="M${px} ${py}L${tx} ${ty}" stroke="#1d232b" stroke-width="1.5" fill="none"/><rect x="${x}" y="${ty-12.5}" width="${w}" height="25" rx="4" fill="#fff" stroke="#1d232b"/><circle cx="${x+13}" cy="${ty}" r="5" fill="${a[2]}"/><text x="${x+24}" y="${ty+5}" font-size="15">${esc(a[0])}</text>`}}
+ root.insertAdjacentHTML('beforeend',`<svg width=${W} height=${H}>${o}</svg>`)}
+function assembled(S){const tags=[];if(isU(S)||S.kind=='EE'){const g=new T.Group();g.add(coil(S,99,tags),half(S,1),half(S,0),shims(S),clamp(S,true));const pr=stage([g],isU(S)?[-1,.42,.3]:[.42,.45,1],0,[isU(S)?200:150,110,isU(S)?670:640,745]);head(S,'Finished part');tagsSvg(tags,pr,isU(S)?435:395);table(S,860,120,308)}
+ else if(S.kind=='RING'){const g=new T.Group();g.add(ringCoil(S,9,tags));if(S.passw)g.add(passLead(S,30,tags));const pr=stage([g],[.12,.8,1],0,[190,120,650,735]);head(S,S.passw?'Finished part, with the primary lead passing through the hole':'Finished part');tagsSvg(tags,pr,420);table(S,860,120,308)}
+ else{const g=lem(S,2,tags),pr=stage([g],[-.7,.5,1],0,[230,150,610,700]);head(S,'Finished winding');tagsSvg(tags,pr,410);table(S,860,120,308)}}
+function exploded(S){const G=[],caps=[];let dir,sp;const add=(g,c)=>{G.push(g);caps.push(c)};
+ if(isU(S)||S.kind=='EE'){dir=isU(S)?[-1,.42,.45]:[.5,.5,1];add(coil(S,0),['Bobbin',isU(S)?'Two slots for each set of leads':'Pins cut off']);S.passes.forEach((p,i)=>{add(coil(S,i+1),[p.short,p.k=='tape'?p.name.split(': ')[1]:isU(S)?'Margin strips at both ends. Leads leave through the slots':p.layers==2?'Up, one layer of Kapton, then back down':'Leads leave on the open side'])});
+  const g=new T.Group(),U=isU(S),up=U?62:26;const t=half(S,1),b=half(S,0),s=shims(S),s2=shims(S);t.position.y+=up+(U?48:22);b.position.y-=up+(U?48:22);s.position.y=U?70:29;g.add(coil(S,99),t,b,s);add(g,['Core and shims',`${S.shim} mm shim in every joint. Clamp outside the core`]);sp=U?118:64}
+ else if(S.kind=='RING'){dir=[.12,.75,1];const c=ringCore(S);if(S.stack>1)c.children.forEach((m,i)=>m.position.y*=1.5);add(c,[S.stack>1?`${S.stack} rings`:'Ring','Stacked with the edges in line'.slice(0,S.stack>1?99:0)]);const w=new T.Group();w.add(ringCore(S),ringTape(S,0));add(w,['Wrap',S.wrap>=.3?'Glass or Kapton tape, 0.3 mm':S.ref=='CT'?'Coated ring: tape is optional':'Half-lapped Kapton']);S.layers.forEach((l,i)=>{add(ringCoil(S,i+1,i==S.layers.length-1?[]:null),[l.name.split(': ')[0],(l.name.split(': ')[1]??'')+(i<S.layers.length-1?'. Then tape (not shown)':'')])});if(S.layers.length==1)caps[caps.length-1]=['Winding','200 turns, side by side. Leave the gap open'];if(S.passw){const g=new T.Group();g.add(ringCoil(S,9,[]),passLead(S,30));add(g,['Tape, then primary lead','Once through the hole, sleeved'])}sp=S.od*1.42}
+ else{dir=[-.7,.5,1];add(lem(S,0),['Sensor','15 x 8 mm window']);add(lem(S,1),['First row','5 turns through the window']);add(lem(S,2),['Second row','5 more, the same way: 10 in all']);sp=62}
+ const D=V(...dir).normalize(),right=V(0,1,0).cross(D).normalize();G.forEach((g,i)=>{const h=new T.Group();h.add(g);G[i]=h;h.position.copy(right.clone().multiplyScalar(i*sp))});
+ const pr=stage(G,dir,0,[40,110,1160,620]);head(S,'Build order, left to right');caps.forEach((c,i)=>{const x=pr(right.clone().multiplyScalar(i*sp+(isU(S)&&i==caps.length-1?18:0)))[0],w=Math.min(210,Math.abs(pr(right.clone().multiplyScalar(sp))[0]-pr(V(0,0,0))[0])-10);root.insertAdjacentHTML('beforeend',`<div class=cap style="left:${x-w/2}px;top:630px;width:${w}px"><b>${i+1}</b><strong>${esc(c[0])}</strong><br><span style="font-size:13px;color:#56606c">${esc(c[1])}</span></div>`)})}
+function section(S){let o='';const T_=(x,y,t,a='start',s=14,c='#1d232b')=>o+=`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${c}">${esc(t)}</text>`;
+ const dimV=(x,y0,y1,t,side=-1)=>{o+=`<path d="M${x-5} ${y0}h10M${x-5} ${y1}h10M${x} ${y0}V${y1}" stroke="#1d5fa8" stroke-width="1.3"/>`;o+=`<text transform="translate(${x+side*7},${(y0+y1)/2}) rotate(-90)" text-anchor="middle" font-size="13.5" fill="#1d5fa8" dy="${side<0?0:11}">${esc(t)}</text>`};
+ const dimH=(y,x0,x1,t,dy=-6)=>{o+=`<path d="M${x0} ${y-5}v10M${x1} ${y-5}v10M${x0} ${y}H${x1}" stroke="#1d5fa8" stroke-width="1.3"/>`;T_((x0+x1)/2,y+dy,t,'middle',13.5,'#1d5fa8')};
+ const call=(px,py,tx,ty,t)=>{o+=`<path d="M${px} ${py}L${tx} ${ty}" stroke="#1d232b" stroke-width="1.1"/><circle cx="${px}" cy="${py}" r="2.6" fill="#1d232b"/>`;T_(tx+(tx<px?-6:6),ty+5,t,tx<px?'end':'start',14)};
+ if(isU(S)||S.kind=='EE'){const U=isU(S),k=U?3.72:9.6,cx=U?420:440,cy=425,X=x=>cx+x*k,Y=y=>cy-y*k,e=S.shim/2,R=(x,y,w,h,f,st='#1d232b')=>o+=`<rect x="${X(x)}" y="${Y(y+h)}" width="${w*k}" height="${h*k}" fill="${f}" stroke="${st}" stroke-width=".7"/>`;
+  const P=U?[[-14,0],[14,0],[14,48],[51,48],[51,0],[79,0],[79,76],[-14,76]]:[[-27.5,0],[-18.75,0],[-18.75,18.5],[-8.6,18.5],[-8.6,0],[8.6,0],[8.6,18.5],[18.75,18.5],[18.75,0],[27.5,0],[27.5,27.8],[-27.5,27.8]];
+  for(const s of [1,-1])o+=`<path d="M${P.map(p=>X(p[0])+' '+Y(s*(p[1]+e))).join('L')}Z" fill="#8b9198" stroke="#1d232b"/>`;
+  for(const [x,w] of U?[[-14,28],[51,28]]:[[-27.5,8.75],[-8.6,17.2],[18.75,8.75]])R(x,-e,w,2*e,'#3f8f6b');
+  const h=S.bh/2,bo=S.bout[0]/2,bi=S.bin[0]/2,h2=h-S.ft;const mk=[];
+  for(const s of [-1,1]){const rx=(x,w,y,hh,f)=>R(s>0?x:-x-w,y,w,hh,f);rx(bi,bo-bi,-h,2*h,U?'#c8d59d':'#5a626c');for(const y of [-h,h2])rx(bo,S.fl[0]/2-bo,y,S.ft,U?'#c8d59d':'#5a626c');let ro=0;S.passes.forEach((p,pi)=>{const t=thick(p);if(p.k=='tape')rx(bo+ro,t,-h2,2*h2,p.color);else{if(S.margin)for(const y of [-h2,h2-S.margin])rx(bo+ro,t,y,S.margin,'#f1ead2');const wide=p.ropes/p.deep,pitch=p.layers==2?p.turnw:Math.min(S.zone/p.turns,p.turnw*1.07);for(let l=0;l<p.layers;l++)for(let n=0;n<p.turns;n++)for(let i=0;i<p.ropes;i++){const c=i%wide,dr=Math.floor(i/wide),y=(n-(p.turns-1)/2)*pitch+(c-(wide-1)/2)*(p.turnw/wide),x=bo+ro+p.d/2+dr*p.d+l*(p.d+.1);o+=`<circle cx="${X(s*x)}" cy="${Y(y)}" r="${p.d/2*k*.97}" fill="${p.colors[i%p.colors.length]}" stroke="#1d232b" stroke-width=".6"/>`}}if(s<0)mk.push([-(bo+ro+(p.k=='tape'?t/2:p.d/2)),p.short,p.k=='tape'?-12.5:(p.turns%2?0:p.turnw/2)]);ro+=t})}
+  const tx=U?232:128;const ys=U?[210,300,390,480,560,640]:[330,430,520];call(X(-(bo+bi)/2),Y(h2*.93),tx,U?140:210,U?'Bobbin, 3 mm G10':'Bobbin');mk.forEach((m,i)=>call(X(m[0]),Y(U?26-i*17:m[2]),tx,ys[i],m[1]));
+  if(U){call(X(-bo-2),Y(-h2+4),tx,700,'8 mm margin, both ends');dimV(X(79)+26,Y(37.4),Y(-37.4),'74.8 mm to wind in',1);dimH(Y(-76)+26,X(14),X(51),'37 (34.6 min)',18);call(X(66),Y(0),X(58)+0,Y(-22),'');T_(X(65),Y(-26),`${S.shim} mm shim`,'middle');T_(X(65),Y(-31),'in both joints','middle')}
+  else{dimV(X(27.5)+24,Y(16.7),Y(-16.7),'33.4 mm to wind in',1);call(X(23),Y(0),X(23),Y(-20.5),'');T_(X(26.6),Y(-23.4),`${S.shim} mm shim, all three legs`,'end',14,'#1d232b')}
+  head(S,'Section through the middle, wire sizes to scale');table(S,860,120,308)}
+ else if(S.kind=='RING'){const maxr=S.od/2+S.wrap+S.layers.length*(S.d+S.ltape),k=265/maxr,cx=430,cy=430;o+=`<circle cx="${cx}" cy="${cy}" r="${(S.od/2+S.wrap)*k}" fill="#e3b95f" stroke="#1d232b" stroke-width=".7"/><circle cx="${cx}" cy="${cy}" r="${S.od/2*k}" fill="#8b9198" stroke="#1d232b" stroke-width=".7"/><circle cx="${cx}" cy="${cy}" r="${S.id/2*k}" fill="#e3b95f" stroke="#1d232b" stroke-width=".7"/><circle cx="${cx}" cy="${cy}" r="${(S.id/2-S.wrap)*k}" fill="#fff" stroke="#1d232b" stroke-width=".7"/>`;
+  const at=(r,d)=>{const a=d*Math.PI/180;return[cx+r*k*Math.sin(a),cy-r*k*Math.cos(a)]};
+  S.layers.forEach((l,i)=>{const f=S.wrap+S.d/2+i*(S.d+S.ltape);l.segs.forEach(([a,b,n,c])=>{for(let j=0;j<n;j++)for(let q=0;q<S.ropes;q++){const off=(q-(S.ropes-1)/2)*S.d*1.03/(S.id/2-f)*57.3,th=a+(b-a)*(j+.5)/n+off;for(const r of [S.id/2-f,S.od/2+f]){const p=at(r,th);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${S.d/2*k*.96}" fill="${c}" stroke="#1d232b" stroke-width="${S.d<1?.25:.6}"/>`}}})});
+  const g=S.gap/2;for(const s of [-g,g]){const a=at(S.id/2*.55,s),b=at(maxr+4*(S.od/75),s);o+=`<path d="M${a}L${b}" stroke="#1d5fa8" stroke-width="1.3" stroke-dasharray="6 4"/>`}T_(cx,cy-maxr*k-34,`${S.gap}° gap, left open`,'middle',14.5,'#1d5fa8');
+  if(S.passw){const p=S.passw,off=p.n==1?[[0,0]]:p.n==2?[[-p.d/2,0],[p.d/2,0]]:[0,1,2].map(q=>[p.d*.58*Math.sin(q*2.094),p.d*.58*Math.cos(q*2.094)]);for(const[x,z]of off)o+=`<circle cx="${cx+x*k}" cy="${cy-z*k}" r="${p.d/2*k*.97}" fill="${p.color}" stroke="#1d232b"/>`;T_(cx,cy+(p.n==3?p.d*1.35:p.d*.75)*k+16,'Primary lead','middle',13.5)}
+  else{T_(cx,cy-4,`${S.layers.map(l=>l.segs.reduce((a,b)=>a+b[2],0)).join(' + ')} turns`,'middle',17);if(S.layers[0].segs.length==2){T_(cx,cy+20,'begin at the bottom,','middle',13);T_(cx,cy+37,'half goes each way','middle',13)}}
+  let y=738;S.layers.forEach((l,i)=>T_(60,y+(i-S.layers.length+1)*21,(S.layers.length>1&&l.segs.length==1?(i?'● ':'● '):'')+l.name,'start',14,'#1d232b'));if(S.layers.length>1&&S.layers[0].segs.length==1)S.layers.forEach((l,i)=>o+=`<circle cx="65" cy="${y+(i-S.layers.length+1)*21-5}" r="6" fill="${l.segs[0][3]}" stroke="#1d232b" stroke-width=".6"/>`);
+  head(S,'Section through the ring, seen from above, wire sizes to scale');table(S,860,120,308)}
+ else{const k=30,cx=420,cy=420;o+=`<rect x="${cx-11.5*k}" y="${cy-8*k}" width="${23*k}" height="${16*k}" rx="8" fill="#5a626c"/><rect x="${cx-7.5*k}" y="${cy-4*k}" width="${15*k}" height="${8*k}" fill="#fff" stroke="#1d232b"/>`;let n=1;for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=cx+(r?1:-1)*(5.2-i*2.6)*k,y=cy+(r?-1:1)*1.4*k;o+=`<circle cx="${x}" cy="${y}" r="${1.25*k}" fill="#e8e8e4" stroke="#1d232b"/><circle cx="${x}" cy="${y}" r="${.69*k}" fill="${COPC}" stroke="#1d232b"/>`;T_(x,y+5,n++,'middle',15,'#fff')}dimH(cy+4*k+24,cx-7.5*k,cx+7.5*k,'15 mm window',18);o=o.replace(/fill="#1d5fa8">15 mm/,'fill="#fff">15 mm');T_(cx,cy-8*k-14,'Looking into the window: all 10 wires go away from you','middle',15);head(S,'Section through the sensor window');table(S,860,120,308)}
+ root.insertAdjacentHTML('beforeend',`<svg width=${W} height=${H}>${o}</svg>`)}
+const COPC='#c9793a';
+window.go=(S,v)=>{root.innerHTML='';({assembled,exploded,section})[v](S)};window.ready=true;
+</script>

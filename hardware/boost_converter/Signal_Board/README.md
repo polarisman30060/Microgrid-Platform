@@ -81,6 +81,6 @@ There are 11. The script checks that only the isolators join them.
 1. **Discharge resistor fire risk.** If `Q_ISOL` welds shut and its 24 V is lost, the local 10 Ω resistor stays across the 96 V bus at about 920 W. Firmware cannot stop it. Fit a thermal cut-off or fuse in series with the resistor.
 2. Set the shorted-switch trip with a double-pulse test. On-resistance when hot is estimated here.
 3. One distributor lists `MGJ2D241505SC` as "not recommended for new designs", another as in production. Check with Murata before ordering. The generator board uses the same part.
-4. `AFB1224VH` fans: confirm the exact version has speed control and speed output.
+4. Fans: `AFB1224VH` has two wires only (Delta's drawing), so it gives no speed control or speed signal. Choose a 4-wire 24 V fan.
 5. The heatsink and magnetics sensors must be insulated from the 96 V and 200 V parts they touch.
 6. Have a power-electronics engineer review the trips and the isolation spacing before ordering boards: [review list](./Engineer_Review.md).

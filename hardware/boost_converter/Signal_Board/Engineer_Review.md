@@ -39,4 +39,4 @@ The 24 V coil supply changes layers through 5 parallel vias. Coils draw up to 3.
 ## 4. Parts to confirm
 
 - `MGJ2D241505SC`: one distributor lists it as not recommended for new designs. Ask Murata.
-- `AFB1224VH` fans: confirm the exact version has speed control and speed output.
+- Fans: choose a 4-wire 24 V type. `AFB1224VH` has two wires only, so no speed control or speed output.

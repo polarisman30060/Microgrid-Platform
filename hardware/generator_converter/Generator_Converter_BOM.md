@@ -1,6 +1,6 @@
 # 5 kW Generator Converter: Bill of Materials
 
-Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [integrated genset](./Genset_Integration.md). **Do not order everything yet:** see the last section.
+Status: Rev 0.4 draft (2026-12-26). Covers one complete converter inside the [integrated genset](./Genset_Integration.md). **Do not order everything yet:** see the last section.
 
 - **Boost** = also used in the [Boost module](../boost_converter/Boost_Converter_BOM.md); prices copied from there (checked 2026-11-22). Blank prices have not been checked.
 - **Choose** = a type to match, not a checked part number.
@@ -26,7 +26,8 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | :--- | :--- | ---: | ---: | :--- |
 | Transformer core | TDK `B67345B0001X087`, `U93/76/30` half | 2 | 28.43 | Boost |
 | Inductor core | TDK `B66335G0000X187`, `E55/28/21` half | 2 | 5.44 | Boost |
-| Inductor bobbin | For `E55/28/21` | 1 | | Choose |
+| Inductor bobbin | TDK `B66252B0000M001`, for `E55/28/21` | 1 | | Cut off the 14 pins |
+| Current transformer wire | 32 AWG heavy build, 11 m | 1 | | |
 | Magnet wire | 26 AWG heavy build, 200 °C (`MW35-C`), 2 lb spool | 1 | 35–45 | ~600 m used |
 | G10/FR4 sheet, 300 × 300 mm | 1.6, 3 and 6 mm | 1 each | | Bobbin, flanges, clamp plates |
 | Gap shims | FR4 or Nomex: 1.5 mm, plus 0.1–0.25 mm | Set | | |
@@ -63,7 +64,7 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | Card standoffs | M3, **11 mm**: 3 brass, 1 nylon | 4 | | Nylon goes nearest the CAN plug |
 | Bus current sensor | LEM `HO 100-S-0100` | 1 | | |
 | Input current sensor | LEM `HO 50-S-0100` | 1 | 19.99 | Boost |
-| Tank current transformer | TDK `B64290L0048X087` core, 200 turns of 32 AWG | 1 | 6.52 | Boost |
+| Tank current transformer | TDK `B64290L0048X087` core, 200 turns of 32 AWG | 1 | 6.52 | Boost. **Being withdrawn: last orders 2027-03-19** |
 | Current sensor plugs | JST `PHR-5` housing | 2 | | Contacts `SPH-002T-P0.5S`, 14 with spares |
 | Temperature sensor plugs | JST `PHR-2` housing | 2 | | Same contacts |
 | Fan plug | Molex 4-pin fan housing for `47053-1000` | 1 | | |
@@ -97,7 +98,7 @@ Status: Rev 0.3 draft (2026-12-24). Covers one complete converter inside the [in
 | Throttle servo | 6 V, metal gear, sealed, at least 1 N·m | 1 | | Choose after measuring the governor arm |
 | Servo bracket, link, return spring | | 1 set | | Made to suit |
 | Fuel valve | **24 VDC**, normally closed, petrol-rated, 1/4 in hose ends | 1 | | Position contact optional |
-| Heatsink fans | Delta `AFB1224VH`, 120 × 25 mm, or a splash-proof equal | 2 | 20.62 | Boost |
+| Heatsink fans | 24 VDC, 120 × 25 mm, **4-wire** (speed control and speed signal), splash-proof | 2 | | Choose. `AFB1224VH` has two wires only |
 | Stirring fan | 80 mm, 24 VDC, 105 °C air | 1 | | Inside the box |
 
 ## 8. Bars, cable and terminals

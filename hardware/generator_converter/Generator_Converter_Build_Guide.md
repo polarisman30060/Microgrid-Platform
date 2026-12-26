@@ -1,10 +1,12 @@
 # 5 kW Generator Converter: Build Guide
 
-Status: Rev 0.1 draft (2026-12-24). **Calculated only; nobody has built this yet.** Expect to adjust gaps and lengths as you measure. Design and limits: [architecture](./Generator_Converter_Architecture.md). Parts: [BOM](./Generator_Converter_BOM.md). Next: [signal board assembly](./Signal_Board/Assembly_Guide.md), then [enclosure and wiring](./Genset_Enclosure_and_Wiring_Guide.md).
+Status: Rev 0.2 draft (2026-12-26). **Calculated only; nobody has built this yet.** Expect to adjust gaps and lengths as you measure. Design and limits: [architecture](./Generator_Converter_Architecture.md). Parts: [BOM](./Generator_Converter_BOM.md). Next: [signal board assembly](./Signal_Board/Assembly_Guide.md), then [enclosure and wiring](./Genset_Enclosure_and_Wiring_Guide.md).
 
 > **This can kill.** The input reaches 275 V, and 342 V if the engine overspeeds. It stays live whenever the shaft turns, and the input capacitors hold a lethal charge after it stops. Have a power-electronics engineer review the design and your work before connecting the generator.
 
 **Not ready yet:** the converter's control firmware has not been written. You can build and measure the transformer and inductor now (Parts 1–4). Powering the bridge (Part 7) needs that firmware.
+
+> **Changed in Rev 0.2. Do not wind from Rev 0.1: the secondary does not fit.** The bobbin leaves 74.8 mm to wind in, not 80 mm, and the old secondary needs about 81 mm. `SEC1` and `SEC2` now use 60 strands instead of 78, which adds about 2.5 W of copper loss. The bobbin opening and `L_r` rope also changed. Sizes and fit checks: [`windings.json`](./Magnetics/windings.json).
 
 ## Before you wind anything
 
@@ -30,22 +32,26 @@ Tools: LCR meter (10 or 100 kHz), signal generator and oscilloscope, 1000 V insu
 
 ## 2. Transformer `T1`
 
+![T1 finished](./Magnetics/T1_assembled.png)
+![T1 build order](./Magnetics/T1_exploded.png)
+![T1 section](./Magnetics/T1_section.png)
+
 **12 turns primary; 6 + 6 turns secondary, centre-tapped.** The core, bobbin and barrier are the same as the Boost transformer, and [its guide](../boost_converter/Boost_Converter_Magnetics_Build_Guide.md) describes that shop work. The turns and wire differ, so use the numbers here.
 
 | Winding | Rope | Length to cut | Size | Width used |
 | :--- | :--- | :--- | :--- | :--- |
-| Primary, 12 turns | 60 strands: 3 ropes of 20, twisted together | 2.5 m | ~5.5 mm round, 7.7 mm² | ~66 of 80 mm |
-| `SEC1`, 6 turns | 78 strands: 3 ropes of 26, twisted together | 2.0 m | ~6.3 mm round, 10 mm² | ~76 of 80 mm with `SEC2` |
+| Primary, 12 turns | 60 strands: 3 ropes of 20, twisted together | 2.5 m | ~5.6 mm round, 7.7 mm² | ~68 of 74.8 mm |
+| `SEC1`, 6 turns | 60 strands: 3 ropes of 20, twisted together | 2.0 m | ~5.6 mm round, 7.7 mm² | ~70 of 74.8 mm with `SEC2` |
 | `SEC2`, 6 turns | Same as `SEC1` | 2.0 m | Same | Shares the layer |
 
-Wind a short trial of each rope first. Hand-twisted ropes vary in size, and the secondary has little width to spare.
+Wind a short trial of each rope first. Hand-twisted ropes vary in size. **Reject a rope over 5.9 mm.**
 
-1. **Bobbin.** Make a tube from 3 mm G10: 28.5 × 30.5 mm inside, 94 mm tall. Glue a 1.6 mm flange, about 62 × 62 mm, on each end. The 3 mm wall keeps copper away from the hot field at the core gap, so do not thin it.
-2. **Margins.** Wrap 8 mm margin tape against both flanges. This leaves about 80 mm to wind in.
+1. **Bobbin.** Make a tube from 3 mm G10: **29.0 × 31.2 mm inside**, 94 mm tall. Glue a 1.6 mm flange, 66 × 68 mm, on each end. In the left and right edge of each flange, cut a slot 20 mm wide from the rim to the tube. The 3 mm wall keeps copper away from the hot field at the core gap, so do not thin it.
+2. **Margins.** Wrap 8 mm margin tape against both flanges. This leaves **74.8 mm** to wind in. Leave gaps in the margin at the slots, for the leads.
 3. **Ropes.** Twist each small rope gently, about one turn per 25–30 mm. Then twist three together the opposite way.
-4. **Primary.** Wind 12 turns side by side in one layer. Bring both ends out on the **left**, in sleeving. Tape down.
-5. **Barrier.** Fill the margins level with the winding. Wrap one full turn of 0.5 mm Nomex with 15 mm overlap, then three full layers of Kapton. Both must cover the full width, flange to flange.
-6. **Secondary.** Mark the ropes `SEC1` (red) and `SEC2` (black). Wind both together, side by side, for 6 turns in one layer, in the same direction. Bring all four ends out on the **right**, in sleeving that starts under the tape.
+4. **Primary.** Wind 12 turns side by side in one layer. Bring both ends out through the **left** slots, in sleeving. Tape down.
+5. **Barrier.** Fill the margins level with the winding. Wrap one full turn of 0.5 mm Nomex with 15 mm overlap, then three full layers of Kapton. Both must cover the full width, flange to flange. Never cut the barrier to let a wire through.
+6. **Secondary.** Mark the ropes `SEC1` (red) and `SEC2` (black). Wind both together, side by side, for 6 turns in one layer, in the same direction. Bring all four ends out through the **right** slots, in sleeving that starts under the tape.
 7. **Outer wrap.** Two layers of Kapton and one of Nomex. Fix one thermal disc and the `J_NTC_T1` sensor on the outside, never on bare copper.
 8. **Ends.** Strip and tin each bundle until every strand is soldered, then fit lugs. A few missed strands cause extra heating.
 9. **Join the centre tap:** `SEC1` **end** + `SEC2` **start** in one lug.
@@ -73,9 +79,13 @@ The insulation tester does not prove the 4 kV barrier. That needs a proper withs
 
 ## 4. Resonant inductor `L_r`
 
+![L_r finished](./Magnetics/L_r_assembled.png)
+![L_r build order](./Magnetics/L_r_exploded.png)
+![L_r section](./Magnetics/L_r_section.png)
+
 **8 turns on the `E55/28/21` pair, about 10 µH.** Leakage plus this inductor must total **14.3 µH**.
 
-1. Cut three ropes of 20 strands, 2 m long. Lay them **flat side by side** and wrap with Kapton, making a ribbon about 8 × 2.6 mm. The round transformer rope does not fit this core.
+1. Use the TDK `B66252B0000M001` bobbin, pins cut off. Cut **two ropes of 30 strands**, 2 m long. Lay them **flat side by side** and wrap with Kapton, making a ribbon about 6.5 × 3.3 mm. The round transformer rope does not fit this core.
 2. Wind 4 turns, one layer of Kapton, then 4 more turns.
 3. Shim all three legs equally, starting at about **1.5 mm**. Thicker shim lowers the inductance.
 4. Connect it in series with the transformer primary, wired as in the finished converter. Short one secondary half and measure the whole loop. Trim the shim until it reads **14.3 µH ± 3%**.
@@ -83,6 +93,14 @@ The insulation tester does not prove the 4 kV barrier. That needs a proper withs
 6. Glue the shims, clamp, measure again, and fit the second thermal disc.
 
 Then measure the capacitor bank. Eleven 68 nF parts give **0.748 µF**; with 14.3 µH that resonates at **48.7 kHz**.
+
+### Tank current transformer
+
+![CT finished](./Magnetics/CT_assembled.png)
+![CT build order](./Magnetics/CT_exploded.png)
+![CT section](./Magnetics/CT_section.png)
+
+Wind **200 turns** of 32 AWG (11 m) in one layer round the `B64290L0048X087` ring. Leave a 30° gap between start and end. Cover with four layers of Kapton. Pass the primary rope through once, in 4 kV sleeving. Expect about 110 mH ± 25%. **Never run the converter with it unplugged.** TDK is withdrawing this ring: last orders are 2027-03-19.
 
 ## 5. Power stage
 
@@ -94,7 +112,7 @@ Then measure the capacitor bank. Eleven 68 nF parts give **0.748 µF**; with 14.
 ```
 
 - **Enclosure:** everything below mounts in the box on top of the generator. Build and test it on its panel on the bench first.
-- **Heatsink:** `Q1–Q4`, the output diode and the input bridge give off roughly 200 W together. The Boost's 250 × 300 mm heatsink with two 120 mm fans is sized for 187 W; confirm it for your fans. Earth it.
+- **Heatsink:** `Q1–Q4`, the output diode and the input bridge give off roughly 200 W together. The Boost's 250 × 300 mm heatsink with two 120 mm fans is sized for 187 W; confirm it for your fans. The fans need four wires; `AFB1224VH` has only two. Earth it.
 - **Semiconductors:** thin thermal grease. Follow the makers' torque figures.
 - **Input capacitors:** mount the film capacitors right at the bridge. Run + and − as wide copper bars on top of each other, with Nomex or G10 between that extends at least 8 mm past the copper.
 - **Bleeder:** 10 kΩ permanently across `C_IN`, with no switch. It needs about 27 s to reach 48 V and about a minute to fall to about 5 V. **Always measure before touching.**

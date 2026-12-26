@@ -77,7 +77,7 @@ Not to scale. `[G1]`–`[G8]` are the gate terminals `J_G1`–`J_G8`. Length is 
 - **Heatsink Sizing:** For `ΔT_hs = 25 °C` (`T_hs = 65 °C` at `40 °C` ambient) with `187 W` continuous semiconductor dissipation:
   $$R_{\text{th,hs}} \le \frac{25\,^\circ\text{C}}{187\text{ W}} = \mathbf{0.134\,^\circ\text{C/W}}$$
   - Select an extruded or bonded-fin aluminum heatsink **`~250 mm wide × 300 mm long × 40–50 mm fin height`** (typical forced-air `R_th ≈ 0.08–0.11 °C/W` at `3–4 m/s` air velocity), mounted with a simple sheet-metal shroud so all fan airflow passes strictly through the fins and over the `U93` magnetics deck.
-- **Fan Sizing (`2× 120 mm` `24 VDC` PWM, e.g., `Delta AFB1224VH` / `Sunon MEC0382V1`):**
+- **Fan Sizing (`2× 120 mm` `24 VDC`, 4-wire with PWM and tachometer; to choose. `AFB1224VH` has two wires only):**
   - Combined `~120–160 CFM` (`2× 60–80 CFM`) driven by `FAN_PWM` (`TIM4_CH1`, `J_POWER_COMMS:1`) with tachometer monitored on `FAN_TACH` (`J_POWER_COMMS:2`).
   - Bulk air temperature rise across `300 W` at `120 CFM`: $\Delta T_{\text{air}} = \frac{1.76 \times 300}{120} = \mathbf{4.4\,^\circ\text{C}}$ (only `8.8 °C` even if one fan fails!).
 

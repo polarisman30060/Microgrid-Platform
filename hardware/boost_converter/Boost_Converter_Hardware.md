@@ -5,6 +5,7 @@ The Boost module isolates and steps the `96 VDC` Energy Bus up to the `400 VDC` 
 | Topic | Where it is specified |
 | :--- | :--- |
 | Ratings, topology, resonant tank, magnetics summary, gate drive, digital control, bus connection & fault policy (no pre-charge, cold-bus close, local input-bank discharge) | [`Boost_Converter_Architecture.md`](./Boost_Converter_Architecture.md) |
+| Building and testing the module, step by step | [`Boost_Converter_Build_Guide.md`](./Boost_Converter_Build_Guide.md) |
 | Tank verification script and SPICE model | [`Simulations/`](./Simulations/) |
 | Transformer and resonant-inductor winding and LCR calibration | [`Boost_Converter_Magnetics_Build_Guide.md`](./Boost_Converter_Magnetics_Build_Guide.md) |
 | Heatsink, busbars, mechanical layout, thermal budget | [`Boost_Converter_Mechanical_and_Power.md`](./Boost_Converter_Mechanical_and_Power.md) |
