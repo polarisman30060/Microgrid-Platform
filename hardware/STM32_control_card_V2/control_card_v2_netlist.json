@@ -1,0 +1,3841 @@
+{
+ "card": "STM32 control card V2 (Rev 3.0 proposal)",
+ "frame": "mm from the lower-left corner, seen from the top",
+ "parts": {
+  "J_ANALOG": {
+   "value": "2x10 pin header",
+   "block": "1 Host headers",
+   "what": "Same place and pins as Rev 2.1",
+   "x": 7.62,
+   "y": 20.43,
+   "rot": 0,
+   "pins": {
+    "1": "AIN_16",
+    "2": "AIN_15",
+    "3": "AIN_14",
+    "4": "AIN_13",
+    "5": "GND_CTRL",
+    "6": "GND_CTRL",
+    "7": "AIN_08",
+    "8": "AIN_07",
+    "9": "AIN_06",
+    "10": "AIN_05",
+    "11": "AIN_04",
+    "12": "AIN_03",
+    "13": "AIN_02",
+    "14": "AIN_01",
+    "15": "GND_CTRL",
+    "16": "GND_CTRL",
+    "17": "AIN_12",
+    "18": "AIN_11",
+    "19": "AIN_10",
+    "20": "AIN_09"
+   },
+   "footprint": "2x10 2.54 bottom side",
+   "box": [
+    5.07,
+    7.73,
+    10.17,
+    33.13
+   ],
+   "height": 0
+  },
+  "J_GPIO": {
+   "value": "2x10 pin header",
+   "block": "1 Host headers",
+   "what": "Same place and pins as Rev 2.1",
+   "x": 7.62,
+   "y": 50.91,
+   "rot": 0,
+   "pins": {
+    "1": "NC",
+    "2": "FLT3_AUX",
+    "3": "ENG_IGN_EN",
+    "4": "ENG_PWM2",
+    "5": "ENG_PWM1",
+    "6": "ENG_CAP2",
+    "7": "GND_CTRL",
+    "8": "GND_CTRL",
+    "9": "ENG_RPM_CAP",
+    "10": "NC",
+    "11": "FAULT_LATCH_RST",
+    "12": "ENG_STRT_EN",
+    "13": "NC",
+    "14": "NC",
+    "15": "NC",
+    "16": "NC",
+    "17": "GND_CTRL",
+    "18": "GND_CTRL",
+    "19": "NC",
+    "20": "NC"
+   },
+   "footprint": "2x10 2.54 bottom side",
+   "box": [
+    5.07,
+    38.21,
+    10.17,
+    63.61
+   ],
+   "height": 0
+  },
+  "J_PWM": {
+   "value": "2x10 pin header",
+   "block": "1 Host headers",
+   "what": "Same place and pins as Rev 2.1",
+   "x": 88.9,
+   "y": 15.350000000000001,
+   "rot": 0,
+   "pins": {
+    "1": "SYNC_OUT",
+    "2": "GND_CTRL",
+    "3": "PWM_C1",
+    "4": "PWM_C2",
+    "5": "PWM_D1",
+    "6": "PWM_D2",
+    "7": "SYNC_IN",
+    "8": "GND_CTRL",
+    "9": "PWM_F1_FLD",
+    "10": "PWM_F2",
+    "11": "PWM_E1",
+    "12": "PWM_E2",
+    "13": "PWM_A1",
+    "14": "PWM_A2",
+    "15": "PWM_B1",
+    "16": "PWM_B2",
+    "17": "FLT1_TRIP",
+    "18": "GND_CTRL",
+    "19": "GATE_EN",
+    "20": "GND_CTRL"
+   },
+   "footprint": "2x10 2.54 bottom side",
+   "box": [
+    86.35,
+    2.65,
+    91.45,
+    28.05
+   ],
+   "height": 0
+  },
+  "J_POWER_COMMS": {
+   "value": "2x10 pin header",
+   "block": "1 Host headers",
+   "what": "Same place and pins as Rev 2.1",
+   "x": 88.9,
+   "y": 43.29,
+   "rot": 0,
+   "pins": {
+    "1": "FAN_PWM",
+    "2": "FAN_TACH",
+    "3": "CONT_CMD3",
+    "4": "HOST_UART4_TX",
+    "5": "HOST_UART4_RX",
+    "6": "HOST_SPI3_MOSI",
+    "7": "CONT_CMD1",
+    "8": "BMS_DE",
+    "9": "BMS_TX",
+    "10": "BMS_RX",
+    "11": "CONT_CMD2",
+    "12": "CONT_FB1",
+    "13": "CONT_FB2",
+    "14": "CONT_FB3",
+    "15": "GND_CTRL",
+    "16": "3V3_HOST",
+    "17": "GND_CTRL",
+    "18": "GND_CTRL",
+    "19": "+24V_IN",
+    "20": "+24V_IN"
+   },
+   "footprint": "2x10 2.54 bottom side",
+   "box": [
+    86.35,
+    30.59,
+    91.45,
+    55.99
+   ],
+   "height": 0
+  },
+  "J3": {
+   "value": "2x12 pin header",
+   "block": "1 Host headers",
+   "what": "Same place and pins as Rev 2.1",
+   "x": 48.26,
+   "y": 5.1899999999999995,
+   "rot": 0,
+   "pins": {
+    "1": "NC",
+    "2": "NC",
+    "3": "NC",
+    "4": "NC",
+    "5": "GPIO_PC5",
+    "6": "GND_CTRL",
+    "7": "GPIO_PB2",
+    "8": "NC",
+    "9": "GPIO_PE7",
+    "10": "NC",
+    "11": "GPIO_PE8",
+    "12": "NC",
+    "13": "GPIO_PE9",
+    "14": "NC",
+    "15": "GPIO_PE10",
+    "16": "NC",
+    "17": "NC",
+    "18": "NC",
+    "19": "GND_CTRL",
+    "20": "GND_CTRL",
+    "21": "NC",
+    "22": "NC",
+    "23": "GND_CTRL",
+    "24": "GND_CTRL"
+   },
+   "footprint": "2x12 2.54 bottom side",
+   "box": [
+    33.01,
+    2.64,
+    63.51,
+    7.74
+   ],
+   "height": 0
+  },
+  "U1": {
+   "value": "STM32G474VET6",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "Same MCU and same pin for every host signal as Rev 2.1",
+   "x": 47,
+   "y": 31,
+   "rot": 0,
+   "pins": {
+    "56": "U1_AIN_16",
+    "55": "U1_AIN_15",
+    "45": "U1_AIN_14",
+    "32": "U1_AIN_13",
+    "29": "U1_AIN_08",
+    "28": "U1_AIN_07",
+    "27": "U1_AIN_06",
+    "26": "U1_AIN_05",
+    "25": "U1_AIN_04",
+    "22": "U1_AIN_03",
+    "21": "U1_AIN_02",
+    "20": "U1_AIN_01",
+    "18": "U1_AIN_12",
+    "17": "U1_AIN_11",
+    "16": "U1_AIN_10",
+    "15": "U1_AIN_09",
+    "47": "U1_FLT3_AUX",
+    "19": "U1_ENG_IGN_EN",
+    "11": "U1_ENG_PWM2",
+    "10": "U1_ENG_PWM1",
+    "3": "U1_ENG_CAP2",
+    "2": "U1_ENG_RPM_CAP",
+    "7": "U1_FAULT_LATCH_RST",
+    "4": "U1_ENG_STRT_EN",
+    "33": "U1_SYNC_OUT",
+    "51": "U1_PWM_C1",
+    "52": "U1_PWM_C2",
+    "53": "U1_PWM_D1",
+    "54": "U1_PWM_D2",
+    "93": "U1_SYNC_IN",
+    "65": "U1_PWM_F1_FLD",
+    "66": "U1_PWM_F2",
+    "67": "U1_PWM_E1",
+    "68": "U1_PWM_E2",
+    "69": "U1_PWM_A1",
+    "70": "U1_PWM_A2",
+    "71": "U1_PWM_B1",
+    "72": "U1_PWM_B2",
+    "73": "U1_FLT1_TRIP",
+    "62": "GATE_REQ",
+    "59": "U1_FAN_PWM",
+    "60": "U1_FAN_TACH",
+    "44": "U1_CONT_CMD3",
+    "79": "U1_HOST_UART4_TX",
+    "80": "U1_HOST_UART4_RX",
+    "81": "U1_HOST_SPI3_MOSI",
+    "50": "U1_CONT_CMD1",
+    "86": "U1_BMS_DE",
+    "87": "U1_BMS_TX",
+    "88": "U1_BMS_RX",
+    "43": "U1_CONT_CMD2",
+    "46": "U1_CONT_FB1",
+    "57": "U1_CONT_FB2",
+    "42": "U1_CONT_FB3",
+    "31": "U1_GPIO_PC5",
+    "34": "U1_GPIO_PB2",
+    "38": "U1_GPIO_PE7",
+    "39": "U1_GPIO_PE8",
+    "40": "U1_GPIO_PE9",
+    "41": "U1_GPIO_PE10",
+    "24": "3V3_DIG",
+    "49": "3V3_DIG",
+    "64": "3V3_DIG",
+    "75": "3V3_DIG",
+    "100": "3V3_DIG",
+    "6": "3V3_DIG",
+    "23": "GND_CTRL",
+    "48": "GND_CTRL",
+    "63": "GND_CTRL",
+    "74": "GND_CTRL",
+    "99": "GND_CTRL",
+    "35": "GND_CTRL",
+    "36": "VREF+",
+    "37": "VDDA",
+    "14": "NRST",
+    "12": "OSC_IN",
+    "13": "OSC_OUT",
+    "95": "BOOT0",
+    "76": "SWDIO",
+    "77": "SWCLK",
+    "90": "SWO",
+    "82": "CAN_RX",
+    "83": "CAN_TX",
+    "30": "LED_STATUS",
+    "1": "U1_LCD_SCK",
+    "5": "U1_LCD_MOSI",
+    "91": "LCD_DC",
+    "98": "LCD_RST",
+    "94": "LCD_BL",
+    "97": "LCD_CS",
+    "78": "I2C_SCL",
+    "96": "I2C_SDA",
+    "92": "KEY_INT_N",
+    "85": "WD_KICK",
+    "84": "GATE_EN_RB",
+    "89": "CAN_STB",
+    "58": "SENSE_24V",
+    "61": "SENSE_5V",
+    "8": "HOST_3V3_FLT_N",
+    "9": "CAN_PWR_FLT_N"
+   },
+   "footprint": "LQFP100 0.5",
+   "box": [
+    38.7,
+    22.7,
+    55.3,
+    39.3
+   ],
+   "height": 1.6
+  },
+  "C1": {
+   "value": "100nF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 36.6,
+   "y": 20.4,
+   "rot": 90,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    35.85,
+    18.9,
+    37.35,
+    21.9
+   ],
+   "height": 1.3
+  },
+  "C2": {
+   "value": "100nF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 57.6,
+   "y": 20.4,
+   "rot": 90,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    56.85,
+    18.9,
+    58.35,
+    21.9
+   ],
+   "height": 1.3
+  },
+  "C3": {
+   "value": "100nF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 58.0,
+   "y": 41.6,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    56.5,
+    40.85,
+    59.5,
+    42.35
+   ],
+   "height": 1.3
+  },
+  "C4": {
+   "value": "100nF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 52.4,
+   "y": 42.2,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    50.9,
+    41.45,
+    53.9,
+    42.95
+   ],
+   "height": 1.3
+  },
+  "C5": {
+   "value": "100nF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 36.4,
+   "y": 41.9,
+   "rot": 90,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    35.65,
+    40.4,
+    37.15,
+    43.4
+   ],
+   "height": 1.3
+  },
+  "C6": {
+   "value": "10uF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 48.2,
+   "y": 42.2,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    46.7,
+    41.45,
+    49.7,
+    42.95
+   ],
+   "height": 1.3
+  },
+  "Y1": {
+   "value": "24MHz 10pF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 34.6,
+   "y": 31.6,
+   "rot": 90,
+   "pins": {
+    "1": "OSC_IN",
+    "2": "GND_CTRL",
+    "3": "OSC_OUT",
+    "4": "GND_CTRL"
+   },
+   "footprint": "SMD3225-4",
+   "box": [
+    33.15,
+    29.8,
+    36.05,
+    33.4
+   ],
+   "height": 0.8
+  },
+  "C7": {
+   "value": "15pF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 34.6,
+   "y": 34.9,
+   "rot": 0,
+   "pins": {
+    "1": "OSC_IN",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    33.1,
+    34.15,
+    36.1,
+    35.65
+   ],
+   "height": 1.3
+  },
+  "C8": {
+   "value": "15pF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 34.6,
+   "y": 28.4,
+   "rot": 0,
+   "pins": {
+    "1": "OSC_OUT",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    33.1,
+    27.65,
+    36.1,
+    29.15
+   ],
+   "height": 1.3
+  },
+  "U2": {
+   "value": "TLV803S",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "Holds the MCU in reset below 2.93 V",
+   "x": 24.5,
+   "y": 17,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "NRST",
+    "3": "3V3_DIG"
+   },
+   "footprint": "SOT-23",
+   "box": [
+    23.05,
+    15.5,
+    25.95,
+    18.5
+   ],
+   "height": 1.1
+  },
+  "C9": {
+   "value": "100nF",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 28.4,
+   "y": 14.2,
+   "rot": 90,
+   "pins": {
+    "1": "NRST",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    27.65,
+    12.7,
+    29.15,
+    15.7
+   ],
+   "height": 1.3
+  },
+  "R1": {
+   "value": "10k",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "",
+   "x": 56.7,
+   "y": 44.4,
+   "rot": 0,
+   "pins": {
+    "1": "BOOT0",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    55.2,
+    43.65,
+    58.2,
+    45.15
+   ],
+   "height": 0.6
+  },
+  "SW1": {
+   "value": "B3F-1000",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "Reset",
+   "x": 18.5,
+   "y": 11,
+   "rot": 0,
+   "pins": {
+    "1": "NRST",
+    "2": "NRST",
+    "3": "GND_CTRL",
+    "4": "GND_CTRL"
+   },
+   "footprint": "6x6 button",
+   "box": [
+    14.5,
+    7.75,
+    22.5,
+    14.25
+   ],
+   "height": 4.3
+  },
+  "J5": {
+   "value": "2x5 box header",
+   "block": "2 MCU, clock, reset, debug",
+   "what": "SWD, as Rev 2.1",
+   "x": 74.5,
+   "y": 5.2,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "SWDIO",
+    "3": "GND_CTRL",
+    "4": "SWCLK",
+    "5": "GND_CTRL",
+    "6": "SWO",
+    "7": "NC",
+    "8": "NC",
+    "9": "GND_CTRL",
+    "10": "NRST"
+   },
+   "footprint": "2x5 2.54 keyed",
+   "box": [
+    64.3,
+    0.75,
+    84.7,
+    9.65
+   ],
+   "height": 9.0
+  },
+  "RN1": {
+   "value": "220x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 30.3,
+   "y": 28.5,
+   "rot": 0,
+   "pins": {
+    "1": "U1_AIN_09",
+    "8": "AIN_09",
+    "2": "U1_AIN_10",
+    "7": "AIN_10",
+    "3": "U1_AIN_11",
+    "6": "AIN_11",
+    "4": "U1_AIN_12",
+    "5": "AIN_12"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    28.9,
+    26.8,
+    31.7,
+    30.2
+   ],
+   "height": 0.5
+  },
+  "RN2": {
+   "value": "220x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 32.6,
+   "y": 24.3,
+   "rot": 0,
+   "pins": {
+    "1": "U1_AIN_01",
+    "8": "AIN_01",
+    "2": "U1_AIN_02",
+    "7": "AIN_02",
+    "3": "U1_AIN_03",
+    "6": "AIN_03",
+    "4": "U1_AIN_04",
+    "5": "AIN_04"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    31.2,
+    22.6,
+    34.0,
+    26.0
+   ],
+   "height": 0.5
+  },
+  "RN3": {
+   "value": "220x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 28.6,
+   "y": 22.5,
+   "rot": 0,
+   "pins": {
+    "1": "U1_AIN_05",
+    "8": "AIN_05",
+    "2": "U1_AIN_06",
+    "7": "AIN_06",
+    "3": "U1_AIN_07",
+    "6": "AIN_07",
+    "4": "U1_AIN_08",
+    "5": "AIN_08"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    27.2,
+    20.8,
+    30.0,
+    24.2
+   ],
+   "height": 0.5
+  },
+  "RN4": {
+   "value": "220x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 62.6,
+   "y": 21.9,
+   "rot": 0,
+   "pins": {
+    "1": "U1_AIN_13",
+    "8": "AIN_13",
+    "2": "U1_AIN_14",
+    "7": "AIN_14",
+    "3": "U1_AIN_15",
+    "6": "AIN_15",
+    "4": "U1_AIN_16",
+    "5": "AIN_16"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    61.2,
+    20.2,
+    64.0,
+    23.6
+   ],
+   "height": 0.5
+  },
+  "RN5": {
+   "value": "33x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 59.4,
+   "y": 26.2,
+   "rot": 0,
+   "pins": {
+    "1": "U1_PWM_C1",
+    "8": "PWM_C1",
+    "2": "U1_PWM_C2",
+    "7": "PWM_C2",
+    "3": "U1_PWM_D1",
+    "6": "PWM_D1",
+    "4": "U1_PWM_D2",
+    "5": "PWM_D2"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    58.0,
+    24.5,
+    60.8,
+    27.9
+   ],
+   "height": 0.5
+  },
+  "RN6": {
+   "value": "33x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 59.4,
+   "y": 30.1,
+   "rot": 0,
+   "pins": {
+    "1": "U1_PWM_F1_FLD",
+    "8": "PWM_F1_FLD",
+    "2": "U1_PWM_F2",
+    "7": "PWM_F2",
+    "3": "U1_PWM_E1",
+    "6": "PWM_E1",
+    "4": "U1_PWM_E2",
+    "5": "PWM_E2"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    58.0,
+    28.4,
+    60.8,
+    31.8
+   ],
+   "height": 0.5
+  },
+  "RN7": {
+   "value": "33x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 59.4,
+   "y": 34,
+   "rot": 0,
+   "pins": {
+    "1": "U1_PWM_A1",
+    "8": "PWM_A1",
+    "2": "U1_PWM_A2",
+    "7": "PWM_A2",
+    "3": "U1_PWM_B1",
+    "6": "PWM_B1",
+    "4": "U1_PWM_B2",
+    "5": "PWM_B2"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    58.0,
+    32.3,
+    60.8,
+    35.7
+   ],
+   "height": 0.5
+  },
+  "RN8": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 30.3,
+   "y": 38.5,
+   "rot": 0,
+   "pins": {
+    "1": "U1_ENG_RPM_CAP",
+    "8": "ENG_RPM_CAP",
+    "2": "U1_ENG_CAP2",
+    "7": "ENG_CAP2",
+    "3": "U1_ENG_STRT_EN",
+    "6": "ENG_STRT_EN",
+    "4": "U1_FAULT_LATCH_RST",
+    "5": "FAULT_LATCH_RST"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    28.9,
+    36.8,
+    31.7,
+    40.2
+   ],
+   "height": 0.5
+  },
+  "RN9": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 26.6,
+   "y": 34.4,
+   "rot": 0,
+   "pins": {
+    "1": "U1_ENG_PWM1",
+    "8": "ENG_PWM1",
+    "2": "U1_ENG_PWM2",
+    "7": "ENG_PWM2",
+    "3": "U1_ENG_IGN_EN",
+    "6": "ENG_IGN_EN",
+    "4": "U1_FLT3_AUX",
+    "5": "FLT3_AUX"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    25.2,
+    32.7,
+    28.0,
+    36.1
+   ],
+   "height": 0.5
+  },
+  "RN10": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 64.2,
+   "y": 33.2,
+   "rot": 0,
+   "pins": {
+    "1": "U1_SYNC_OUT",
+    "8": "SYNC_OUT",
+    "2": "U1_SYNC_IN",
+    "7": "SYNC_IN",
+    "3": "U1_FLT1_TRIP",
+    "6": "FLT1_TRIP",
+    "4": "U1_BMS_DE",
+    "5": "BMS_DE"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    62.8,
+    31.5,
+    65.6,
+    34.9
+   ],
+   "height": 0.5
+  },
+  "RN11": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 71.0,
+   "y": 41.2,
+   "rot": 0,
+   "pins": {
+    "1": "U1_FAN_PWM",
+    "8": "FAN_PWM",
+    "2": "U1_FAN_TACH",
+    "7": "FAN_TACH",
+    "3": "U1_HOST_UART4_TX",
+    "6": "HOST_UART4_TX",
+    "4": "U1_HOST_UART4_RX",
+    "5": "HOST_UART4_RX"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    69.6,
+    39.5,
+    72.4,
+    42.9
+   ],
+   "height": 0.5
+  },
+  "RN12": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 74.8,
+   "y": 41.2,
+   "rot": 0,
+   "pins": {
+    "1": "U1_BMS_TX",
+    "8": "BMS_TX",
+    "2": "U1_BMS_RX",
+    "7": "BMS_RX",
+    "3": "U1_HOST_SPI3_MOSI",
+    "6": "HOST_SPI3_MOSI",
+    "4": "U1_CONT_FB3",
+    "5": "CONT_FB3"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    73.4,
+    39.5,
+    76.2,
+    42.9
+   ],
+   "height": 0.5
+  },
+  "RN13": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 66.6,
+   "y": 21.9,
+   "rot": 0,
+   "pins": {
+    "1": "U1_CONT_CMD1",
+    "8": "CONT_CMD1",
+    "2": "U1_CONT_CMD2",
+    "7": "CONT_CMD2",
+    "3": "U1_CONT_CMD3",
+    "6": "CONT_CMD3",
+    "4": "U1_CONT_FB1",
+    "5": "CONT_FB1"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    65.2,
+    20.2,
+    68.0,
+    23.6
+   ],
+   "height": 0.5
+  },
+  "RN14": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 53.2,
+   "y": 18.9,
+   "rot": 0,
+   "pins": {
+    "1": "U1_CONT_FB2",
+    "8": "CONT_FB2",
+    "2": "U1_GPIO_PC5",
+    "7": "GPIO_PC5",
+    "3": "U1_GPIO_PB2",
+    "6": "GPIO_PB2",
+    "4": "U1_GPIO_PE7",
+    "5": "GPIO_PE7"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    51.8,
+    17.2,
+    54.6,
+    20.6
+   ],
+   "height": 0.5
+  },
+  "RN15": {
+   "value": "100x4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 49.4,
+   "y": 18.9,
+   "rot": 0,
+   "pins": {
+    "1": "U1_GPIO_PE8",
+    "8": "GPIO_PE8",
+    "2": "U1_GPIO_PE9",
+    "7": "GPIO_PE9",
+    "3": "U1_GPIO_PE10",
+    "6": "GPIO_PE10",
+    "4": "NC",
+    "5": "NC"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    48.0,
+    17.2,
+    50.8,
+    20.6
+   ],
+   "height": 0.5
+  },
+  "RN16": {
+   "value": "10kx4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 81.4,
+   "y": 36.6,
+   "rot": 0,
+   "pins": {
+    "1": "CONT_CMD1",
+    "8": "GND_CTRL",
+    "2": "CONT_CMD2",
+    "7": "GND_CTRL",
+    "3": "CONT_CMD3",
+    "6": "GND_CTRL",
+    "4": "BMS_DE",
+    "5": "GND_CTRL"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    80.0,
+    34.9,
+    82.8,
+    38.3
+   ],
+   "height": 0.5
+  },
+  "RN17": {
+   "value": "10kx4",
+   "block": "3 Series resistors and safe pull-downs",
+   "what": "",
+   "x": 14.5,
+   "y": 42.5,
+   "rot": 0,
+   "pins": {
+    "1": "ENG_IGN_EN",
+    "8": "GND_CTRL",
+    "2": "ENG_STRT_EN",
+    "7": "GND_CTRL",
+    "3": "ENG_PWM1",
+    "6": "GND_CTRL",
+    "4": "ENG_PWM2",
+    "5": "GND_CTRL"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    13.1,
+    40.8,
+    15.9,
+    44.2
+   ],
+   "height": 0.5
+  },
+  "U4": {
+   "value": "SN74LVC1G123",
+   "block": "4 Watchdog and gate enable",
+   "what": "Watchdog: output stays high only while firmware keeps kicking",
+   "x": 66.8,
+   "y": 28.2,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "WD_KICK",
+    "3": "NRST",
+    "4": "GND_CTRL",
+    "5": "WD_OK",
+    "6": "WD_C",
+    "7": "WD_RC",
+    "8": "3V3_DIG"
+   },
+   "footprint": "SSOP-8 0.65",
+   "box": [
+    64.5,
+    26.5,
+    69.1,
+    29.9
+   ],
+   "height": 1.3
+  },
+  "R2": {
+   "value": "10k",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 71.6,
+   "y": 25.4,
+   "rot": 90,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "WD_RC"
+   },
+   "footprint": "0805",
+   "box": [
+    70.85,
+    23.9,
+    72.35,
+    26.9
+   ],
+   "height": 0.6
+  },
+  "C10": {
+   "value": "100nF",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 71.6,
+   "y": 21.7,
+   "rot": 90,
+   "pins": {
+    "1": "WD_C",
+    "2": "WD_RC"
+   },
+   "footprint": "0805",
+   "box": [
+    70.85,
+    20.2,
+    72.35,
+    23.2
+   ],
+   "height": 1.3
+  },
+  "R3": {
+   "value": "10k",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 69.6,
+   "y": 32.4,
+   "rot": 0,
+   "pins": {
+    "1": "WD_KICK",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    68.1,
+    31.65,
+    71.1,
+    33.15
+   ],
+   "height": 0.6
+  },
+  "C11": {
+   "value": "100nF",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 69.6,
+   "y": 34.6,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    68.1,
+    33.85,
+    71.1,
+    35.35
+   ],
+   "height": 1.3
+  },
+  "U5": {
+   "value": "SN74LVC1G11",
+   "block": "4 Watchdog and gate enable",
+   "what": "GATE_EN = request AND watchdog AND host 3.3 V good",
+   "x": 82.2,
+   "y": 23.4,
+   "rot": 0,
+   "pins": {
+    "1": "GATE_REQ",
+    "2": "GND_CTRL",
+    "3": "WD_OK",
+    "4": "GATE_AND",
+    "5": "3V3_DIG",
+    "6": "HOST_3V3_FLT_N"
+   },
+   "footprint": "SOT-23-6",
+   "box": [
+    80.5,
+    21.7,
+    83.9,
+    25.1
+   ],
+   "height": 1.2
+  },
+  "C12": {
+   "value": "100nF",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 82.2,
+   "y": 20.4,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    19.65,
+    83.7,
+    21.15
+   ],
+   "height": 1.3
+  },
+  "R4": {
+   "value": "33",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 82.2,
+   "y": 26.4,
+   "rot": 0,
+   "pins": {
+    "1": "GATE_AND",
+    "2": "GATE_EN"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    25.65,
+    83.7,
+    27.15
+   ],
+   "height": 0.6
+  },
+  "R5": {
+   "value": "10k",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 82.2,
+   "y": 28.6,
+   "rot": 0,
+   "pins": {
+    "1": "GATE_EN",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    27.85,
+    83.7,
+    29.35
+   ],
+   "height": 0.6
+  },
+  "R6": {
+   "value": "10k",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 82.2,
+   "y": 18.2,
+   "rot": 0,
+   "pins": {
+    "1": "GATE_REQ",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    17.45,
+    83.7,
+    18.95
+   ],
+   "height": 0.6
+  },
+  "R7": {
+   "value": "1k",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 82.2,
+   "y": 30.8,
+   "rot": 0,
+   "pins": {
+    "1": "GATE_EN",
+    "2": "GATE_EN_RB"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    30.05,
+    83.7,
+    31.55
+   ],
+   "height": 0.6
+  },
+  "R8": {
+   "value": "1k",
+   "block": "4 Watchdog and gate enable",
+   "what": "",
+   "x": 82.2,
+   "y": 13.2,
+   "rot": 0,
+   "pins": {
+    "1": "GATE_AND",
+    "2": "LED_G"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    12.45,
+    83.7,
+    13.95
+   ],
+   "height": 0.6
+  },
+  "LED3": {
+   "value": "LED orange",
+   "block": "4 Watchdog and gate enable",
+   "what": "GATE_EN is on",
+   "x": 82.2,
+   "y": 11.0,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "LED_G"
+   },
+   "footprint": "0805",
+   "box": [
+    80.7,
+    10.25,
+    83.7,
+    11.75
+   ],
+   "height": 0.8
+  },
+  "J4": {
+   "value": "2x20 pin header",
+   "block": "5 Display, keys and memory",
+   "what": "Waveshare 1.3 inch LCD HAT with joystick, same place as Rev 2.1",
+   "x": 47,
+   "y": 52,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "NC",
+    "3": "NC",
+    "4": "NC",
+    "5": "NC",
+    "6": "GND_CTRL",
+    "7": "NC",
+    "8": "NC",
+    "9": "GND_CTRL",
+    "10": "NC",
+    "11": "NC",
+    "12": "NC",
+    "13": "LCD_RST",
+    "14": "GND_CTRL",
+    "15": "NC",
+    "16": "NC",
+    "17": "3V3_DIG",
+    "18": "LCD_BL",
+    "19": "LCD_MOSI",
+    "20": "GND_CTRL",
+    "21": "NC",
+    "22": "LCD_DC",
+    "23": "LCD_SCK",
+    "24": "LCD_CS",
+    "25": "GND_CTRL",
+    "26": "NC",
+    "27": "NC",
+    "28": "NC",
+    "29": "JOY_LEFT",
+    "30": "GND_CTRL",
+    "31": "JOY_UP",
+    "32": "NC",
+    "33": "JOY_PRESS",
+    "34": "GND_CTRL",
+    "35": "JOY_DOWN",
+    "36": "KEY3",
+    "37": "JOY_RIGHT",
+    "38": "KEY2",
+    "39": "GND_CTRL",
+    "40": "KEY1"
+   },
+   "footprint": "2x20 2.54",
+   "box": [
+    21.6,
+    49.45,
+    72.4,
+    54.55
+   ],
+   "height": 2.5
+  },
+  "R9": {
+   "value": "33",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 44.2,
+   "y": 44.6,
+   "rot": 0,
+   "pins": {
+    "1": "U1_LCD_SCK",
+    "2": "LCD_SCK"
+   },
+   "footprint": "0805",
+   "box": [
+    42.7,
+    43.85,
+    45.7,
+    45.35
+   ],
+   "height": 0.6
+  },
+  "R10": {
+   "value": "33",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 40.6,
+   "y": 44.6,
+   "rot": 0,
+   "pins": {
+    "1": "U1_LCD_MOSI",
+    "2": "LCD_MOSI"
+   },
+   "footprint": "0805",
+   "box": [
+    39.1,
+    43.85,
+    42.1,
+    45.35
+   ],
+   "height": 0.6
+  },
+  "R11": {
+   "value": "10k",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 48.2,
+   "y": 46.8,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "LCD_CS"
+   },
+   "footprint": "0805",
+   "box": [
+    46.7,
+    46.05,
+    49.7,
+    47.55
+   ],
+   "height": 0.6
+  },
+  "R12": {
+   "value": "10k",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 40.6,
+   "y": 46.8,
+   "rot": 0,
+   "pins": {
+    "1": "LCD_RST",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    39.1,
+    46.05,
+    42.1,
+    47.55
+   ],
+   "height": 0.6
+  },
+  "U6": {
+   "value": "TCA9554",
+   "block": "5 Display, keys and memory",
+   "what": "Reads the 3 keys and 5 joystick contacts",
+   "x": 63.4,
+   "y": 45.4,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "GND_CTRL",
+    "3": "GND_CTRL",
+    "4": "KEY1",
+    "5": "KEY2",
+    "6": "KEY3",
+    "7": "JOY_UP",
+    "8": "GND_CTRL",
+    "9": "JOY_DOWN",
+    "10": "JOY_LEFT",
+    "11": "JOY_RIGHT",
+    "12": "JOY_PRESS",
+    "13": "KEY_INT_N",
+    "14": "I2C_SCL",
+    "15": "I2C_SDA",
+    "16": "3V3_DIG"
+   },
+   "footprint": "TSSOP-16",
+   "box": [
+    59.9,
+    42.8,
+    66.9,
+    48.0
+   ],
+   "height": 1.2
+  },
+  "C13": {
+   "value": "100nF",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 58.0,
+   "y": 47.2,
+   "rot": 90,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    57.25,
+    45.7,
+    58.75,
+    48.7
+   ],
+   "height": 1.3
+  },
+  "U7": {
+   "value": "FM24V02A",
+   "block": "5 Display, keys and memory",
+   "what": "32 KB memory without wear-out: settings, calibration, fault log, energy counters",
+   "x": 64.6,
+   "y": 39.4,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "GND_CTRL",
+    "3": "GND_CTRL",
+    "4": "GND_CTRL",
+    "5": "I2C_SDA",
+    "6": "I2C_SCL",
+    "7": "GND_CTRL",
+    "8": "3V3_DIG"
+   },
+   "footprint": "SOIC-8",
+   "box": [
+    61.3,
+    36.8,
+    67.9,
+    42.0
+   ],
+   "height": 1.7
+  },
+  "C14": {
+   "value": "100nF",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 70.2,
+   "y": 37.6,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    68.7,
+    36.85,
+    71.7,
+    38.35
+   ],
+   "height": 1.3
+  },
+  "RN18": {
+   "value": "10kx4",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 24.2,
+   "y": 41.5,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "8": "KEY_INT_N",
+    "2": "3V3_DIG",
+    "7": "HOST_3V3_FLT_N",
+    "3": "3V3_DIG",
+    "6": "CAN_PWR_FLT_N",
+    "4": "NC",
+    "5": "NC"
+   },
+   "footprint": "0603x4 array",
+   "box": [
+    22.8,
+    39.8,
+    25.6,
+    43.2
+   ],
+   "height": 0.5
+  },
+  "R13": {
+   "value": "4.7k",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 73.6,
+   "y": 45.4,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "I2C_SCL"
+   },
+   "footprint": "0805",
+   "box": [
+    72.1,
+    44.65,
+    75.1,
+    46.15
+   ],
+   "height": 0.6
+  },
+  "R14": {
+   "value": "4.7k",
+   "block": "5 Display, keys and memory",
+   "what": "",
+   "x": 73.6,
+   "y": 47.6,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "I2C_SDA"
+   },
+   "footprint": "0805",
+   "box": [
+    72.1,
+    46.85,
+    75.1,
+    48.35
+   ],
+   "height": 0.6
+  },
+  "F1": {
+   "value": "1812L050/60",
+   "block": "6 Supplies and reference",
+   "what": "Resettable fuse, 0.5 A hold",
+   "x": 71.4,
+   "y": 58.6,
+   "rot": 0,
+   "pins": {
+    "1": "+24V_IN",
+    "2": "24V_F"
+   },
+   "footprint": "1812",
+   "box": [
+    68.5,
+    56.8,
+    74.3,
+    60.4
+   ],
+   "height": 1.8
+  },
+  "D1": {
+   "value": "SS16",
+   "block": "6 Supplies and reference",
+   "what": "Reversed supply",
+   "x": 64.4,
+   "y": 58.6,
+   "rot": 0,
+   "pins": {
+    "A": "24V_F",
+    "K": "24V_P"
+   },
+   "footprint": "SMA",
+   "box": [
+    61.2,
+    57.2,
+    67.6,
+    60.0
+   ],
+   "height": 2.3
+  },
+  "D2": {
+   "value": "SMBJ30A",
+   "block": "6 Supplies and reference",
+   "what": "Surge clamp",
+   "x": 64.4,
+   "y": 63.2,
+   "rot": 0,
+   "pins": {
+    "K": "24V_P",
+    "A": "GND_CTRL"
+   },
+   "footprint": "SMB",
+   "box": [
+    61.1,
+    61.25,
+    67.7,
+    65.15
+   ],
+   "height": 2.4
+  },
+  "C15": {
+   "value": "47uF 50V",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 65.0,
+   "y": 71.2,
+   "rot": 0,
+   "pins": {
+    "1": "24V_P",
+    "2": "GND_CTRL"
+   },
+   "footprint": "SMD D8x6.2",
+   "box": [
+    60.2,
+    66.9,
+    69.8,
+    75.5
+   ],
+   "height": 6.2
+  },
+  "C16": {
+   "value": "10uF 50V",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 55.6,
+   "y": 69.0,
+   "rot": 90,
+   "pins": {
+    "1": "24V_P",
+    "2": "GND_CTRL"
+   },
+   "footprint": "1210",
+   "box": [
+    54.15,
+    66.9,
+    57.05,
+    71.1
+   ],
+   "height": 2.5
+  },
+  "C17": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 52.6,
+   "y": 69.8,
+   "rot": 90,
+   "pins": {
+    "1": "24V_P",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    51.85,
+    68.3,
+    53.35,
+    71.3
+   ],
+   "height": 1.3
+  },
+  "U8": {
+   "value": "LMR51610XF",
+   "block": "6 Supplies and reference",
+   "what": "24 V to 5 V, 1 A",
+   "x": 48.8,
+   "y": 70.6,
+   "rot": 0,
+   "pins": {
+    "1": "BUCK_CB",
+    "2": "GND_CTRL",
+    "3": "BUCK_FB",
+    "4": "BUCK_EN",
+    "5": "24V_P",
+    "6": "BUCK_SW"
+   },
+   "footprint": "SOT-23-6",
+   "box": [
+    47.1,
+    68.9,
+    50.5,
+    72.3
+   ],
+   "height": 1.2
+  },
+  "C18": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 48.8,
+   "y": 74.2,
+   "rot": 0,
+   "pins": {
+    "1": "BUCK_CB",
+    "2": "BUCK_SW"
+   },
+   "footprint": "0805",
+   "box": [
+    47.3,
+    73.45,
+    50.3,
+    74.95
+   ],
+   "height": 1.3
+  },
+  "R15": {
+   "value": "274k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 50.4,
+   "y": 66.6,
+   "rot": 0,
+   "pins": {
+    "1": "24V_P",
+    "2": "BUCK_EN"
+   },
+   "footprint": "0805",
+   "box": [
+    48.9,
+    65.85,
+    51.9,
+    67.35
+   ],
+   "height": 0.6
+  },
+  "R16": {
+   "value": "20k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 50.4,
+   "y": 64.4,
+   "rot": 0,
+   "pins": {
+    "1": "BUCK_EN",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    48.9,
+    63.65,
+    51.9,
+    65.15
+   ],
+   "height": 0.6
+  },
+  "L1": {
+   "value": "33uH",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 41.4,
+   "y": 72.0,
+   "rot": 0,
+   "pins": {
+    "1": "BUCK_SW",
+    "2": "5V_CTRL"
+   },
+   "footprint": "8x8x4",
+   "box": [
+    37.2,
+    67.9,
+    45.6,
+    76.1
+   ],
+   "height": 4.2
+  },
+  "C19": {
+   "value": "22uF 25V",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 34.6,
+   "y": 69.2,
+   "rot": 90,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "1210",
+   "box": [
+    33.15,
+    67.1,
+    36.05,
+    71.3
+   ],
+   "height": 2.5
+  },
+  "C20": {
+   "value": "22uF 25V",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 31.2,
+   "y": 69.2,
+   "rot": 90,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "1210",
+   "box": [
+    29.75,
+    67.1,
+    32.65,
+    71.3
+   ],
+   "height": 2.5
+  },
+  "R17": {
+   "value": "52.3k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 46.4,
+   "y": 66.6,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "BUCK_FB"
+   },
+   "footprint": "0805",
+   "box": [
+    44.9,
+    65.85,
+    47.9,
+    67.35
+   ],
+   "height": 0.6
+  },
+  "R18": {
+   "value": "10k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 46.4,
+   "y": 64.4,
+   "rot": 0,
+   "pins": {
+    "1": "BUCK_FB",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    44.9,
+    63.65,
+    47.9,
+    65.15
+   ],
+   "height": 0.6
+  },
+  "U9": {
+   "value": "TLV76133",
+   "block": "6 Supplies and reference",
+   "what": "5 V to 3.3 V",
+   "x": 24.6,
+   "y": 69.6,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "3V3_DIG",
+    "3": "5V_CTRL"
+   },
+   "footprint": "SOT-223",
+   "box": [
+    21.1,
+    65.9,
+    28.1,
+    73.3
+   ],
+   "height": 1.8
+  },
+  "C21": {
+   "value": "1uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 24.6,
+   "y": 75.0,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    23.1,
+    74.25,
+    26.1,
+    75.75
+   ],
+   "height": 1.3
+  },
+  "C22": {
+   "value": "10uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 18.6,
+   "y": 69.6,
+   "rot": 90,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    17.85,
+    68.1,
+    19.35,
+    71.1
+   ],
+   "height": 1.3
+  },
+  "U10": {
+   "value": "TLV75801",
+   "block": "6 Supplies and reference",
+   "what": "Analog supply, 3.43 V; starts after the 3.3 V",
+   "x": 35.8,
+   "y": 13.4,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL",
+    "3": "3V3_DIG",
+    "4": "VDDA_FB",
+    "5": "VDDA"
+   },
+   "footprint": "SOT-23-5",
+   "box": [
+    34.1,
+    11.7,
+    37.5,
+    15.1
+   ],
+   "height": 1.2
+  },
+  "R19": {
+   "value": "57.6k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 40.0,
+   "y": 14.4,
+   "rot": 0,
+   "pins": {
+    "1": "VDDA",
+    "2": "VDDA_FB"
+   },
+   "footprint": "0805",
+   "box": [
+    38.5,
+    13.65,
+    41.5,
+    15.15
+   ],
+   "height": 0.6
+  },
+  "R20": {
+   "value": "11k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 40.0,
+   "y": 12.2,
+   "rot": 0,
+   "pins": {
+    "1": "VDDA_FB",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    38.5,
+    11.45,
+    41.5,
+    12.95
+   ],
+   "height": 0.6
+  },
+  "C23": {
+   "value": "1uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 35.8,
+   "y": 10.4,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    34.3,
+    9.65,
+    37.3,
+    11.15
+   ],
+   "height": 1.3
+  },
+  "C24": {
+   "value": "1uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 40.0,
+   "y": 16.6,
+   "rot": 0,
+   "pins": {
+    "1": "VDDA",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    38.5,
+    15.85,
+    41.5,
+    17.35
+   ],
+   "height": 1.3
+  },
+  "C25": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 43.0,
+   "y": 21.0,
+   "rot": 90,
+   "pins": {
+    "1": "VDDA",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    42.25,
+    19.5,
+    43.75,
+    22.5
+   ],
+   "height": 1.3
+  },
+  "U11": {
+   "value": "REF3433",
+   "block": "6 Supplies and reference",
+   "what": "ADC reference, 3.300 V, 0.05 %",
+   "x": 46.0,
+   "y": 13.0,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "GND_CTRL",
+    "3": "VDDA",
+    "4": "5V_CTRL",
+    "5": "VREF+",
+    "6": "VREF+"
+   },
+   "footprint": "SOT-23-6",
+   "box": [
+    44.3,
+    11.3,
+    47.7,
+    14.7
+   ],
+   "height": 1.2
+  },
+  "C26": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 49.8,
+   "y": 11.2,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    48.3,
+    10.45,
+    51.3,
+    11.95
+   ],
+   "height": 1.3
+  },
+  "C27": {
+   "value": "10uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 46.0,
+   "y": 16.4,
+   "rot": 0,
+   "pins": {
+    "1": "VREF+",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    44.5,
+    15.65,
+    47.5,
+    17.15
+   ],
+   "height": 1.3
+  },
+  "C28": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 45.2,
+   "y": 21.0,
+   "rot": 90,
+   "pins": {
+    "1": "VREF+",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    44.45,
+    19.5,
+    45.95,
+    22.5
+   ],
+   "height": 1.3
+  },
+  "D3": {
+   "value": "BAT54WS",
+   "block": "6 Supplies and reference",
+   "what": "Reference never above VDDA at switch-off",
+   "x": 49.8,
+   "y": 13.4,
+   "rot": 0,
+   "pins": {
+    "A": "VREF+",
+    "K": "VDDA"
+   },
+   "footprint": "SOD-323",
+   "box": [
+    48.2,
+    12.6,
+    51.4,
+    14.2
+   ],
+   "height": 1.1
+  },
+  "U12": {
+   "value": "TPS2553",
+   "block": "6 Supplies and reference",
+   "what": "Current limit for the module board",
+   "x": 81.4,
+   "y": 47.4,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL",
+    "3": "3V3_DIG",
+    "4": "HOST_3V3_FLT_N",
+    "5": "HOST_ILIM",
+    "6": "3V3_HOST"
+   },
+   "footprint": "SOT-23-6",
+   "box": [
+    79.7,
+    45.7,
+    83.1,
+    49.1
+   ],
+   "height": 1.2
+  },
+  "R21": {
+   "value": "100k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 81.4,
+   "y": 50.4,
+   "rot": 0,
+   "pins": {
+    "1": "HOST_ILIM",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    79.9,
+    49.65,
+    82.9,
+    51.15
+   ],
+   "height": 0.6
+  },
+  "C29": {
+   "value": "1uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 81.4,
+   "y": 44.4,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    79.9,
+    43.65,
+    82.9,
+    45.15
+   ],
+   "height": 1.3
+  },
+  "C30": {
+   "value": "1uF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 81.4,
+   "y": 42.2,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_HOST",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    79.9,
+    41.45,
+    82.9,
+    42.95
+   ],
+   "height": 1.3
+  },
+  "R22": {
+   "value": "100k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 57.4,
+   "y": 64.4,
+   "rot": 0,
+   "pins": {
+    "1": "24V_P",
+    "2": "SENSE_24V"
+   },
+   "footprint": "0805",
+   "box": [
+    55.9,
+    63.65,
+    58.9,
+    65.15
+   ],
+   "height": 0.6
+  },
+  "R23": {
+   "value": "10k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 57.4,
+   "y": 62.2,
+   "rot": 0,
+   "pins": {
+    "1": "SENSE_24V",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    55.9,
+    61.45,
+    58.9,
+    62.95
+   ],
+   "height": 0.6
+  },
+  "C31": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 59.5,
+   "y": 39.2,
+   "rot": 0,
+   "pins": {
+    "1": "SENSE_24V",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    58.0,
+    38.45,
+    61.0,
+    39.95
+   ],
+   "height": 1.3
+  },
+  "R24": {
+   "value": "10k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 31.2,
+   "y": 64.0,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "SENSE_5V"
+   },
+   "footprint": "0805",
+   "box": [
+    29.7,
+    63.25,
+    32.7,
+    64.75
+   ],
+   "height": 0.6
+  },
+  "R25": {
+   "value": "10k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 31.2,
+   "y": 61.8,
+   "rot": 0,
+   "pins": {
+    "1": "SENSE_5V",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    29.7,
+    61.05,
+    32.7,
+    62.55
+   ],
+   "height": 0.6
+  },
+  "C32": {
+   "value": "100nF",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 59.5,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "SENSE_5V",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    58.0,
+    36.25,
+    61.0,
+    37.75
+   ],
+   "height": 1.3
+  },
+  "R26": {
+   "value": "1k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 18.5,
+   "y": 5.2,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "LED_P"
+   },
+   "footprint": "0805",
+   "box": [
+    17.0,
+    4.45,
+    20.0,
+    5.95
+   ],
+   "height": 0.6
+  },
+  "LED1": {
+   "value": "LED green",
+   "block": "6 Supplies and reference",
+   "what": "Power",
+   "x": 14.6,
+   "y": 5.2,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "LED_P"
+   },
+   "footprint": "0805",
+   "box": [
+    13.1,
+    4.45,
+    16.1,
+    5.95
+   ],
+   "height": 0.8
+  },
+  "R27": {
+   "value": "1k",
+   "block": "6 Supplies and reference",
+   "what": "",
+   "x": 28.0,
+   "y": 5.2,
+   "rot": 0,
+   "pins": {
+    "1": "LED_STATUS",
+    "2": "LED_S"
+   },
+   "footprint": "0805",
+   "box": [
+    26.5,
+    4.45,
+    29.5,
+    5.95
+   ],
+   "height": 0.6
+  },
+  "LED2": {
+   "value": "LED green",
+   "block": "6 Supplies and reference",
+   "what": "Status, set by firmware",
+   "x": 24.1,
+   "y": 5.2,
+   "rot": 0,
+   "pins": {
+    "1": "GND_CTRL",
+    "2": "LED_S"
+   },
+   "footprint": "0805",
+   "box": [
+    22.6,
+    4.45,
+    25.6,
+    5.95
+   ],
+   "height": 0.8
+  },
+  "U3": {
+   "value": "ISOW1044B",
+   "block": "7 Isolated CAN",
+   "what": "Isolated CAN FD with its own isolated supply",
+   "x": 78.0,
+   "y": 80.5,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL",
+    "3": "CAN_TX",
+    "4": "CAN_STB",
+    "5": "CAN_RX",
+    "6": "GND_CTRL",
+    "7": "NC",
+    "8": "CAN_PWR_FLT_N",
+    "9": "5V_CTRL",
+    "10": "GND_CTRL",
+    "11": "GND_CAN_ISO",
+    "12": "5V_CAN_ISO",
+    "13": "5V_CAN_ISO",
+    "14": "NC",
+    "15": "GND_CAN_ISO",
+    "16": "GND_CAN_ISO",
+    "17": "GND_CAN_ISO",
+    "18": "CANL_T",
+    "19": "CANH_T",
+    "20": "5V_CAN_ISO"
+   },
+   "footprint": "SOIC-20 wide",
+   "box": [
+    72.55,
+    74.1,
+    83.45,
+    86.9
+   ],
+   "height": 3.55
+  },
+  "R28": {
+   "value": "10k",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 68.4,
+   "y": 82.6,
+   "rot": 0,
+   "pins": {
+    "1": "CAN_STB",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    66.9,
+    81.85,
+    69.9,
+    83.35
+   ],
+   "height": 0.6
+  },
+  "C33": {
+   "value": "100nF",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 68.4,
+   "y": 87.0,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    66.9,
+    86.25,
+    69.9,
+    87.75
+   ],
+   "height": 1.3
+  },
+  "C34": {
+   "value": "10nF 0402",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 71.4,
+   "y": 75.0,
+   "rot": 90,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0402",
+   "box": [
+    71.0,
+    74.15,
+    71.8,
+    75.85
+   ],
+   "height": 0.5
+  },
+  "C35": {
+   "value": "10uF",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 72.0,
+   "y": 72.0,
+   "rot": 0,
+   "pins": {
+    "1": "5V_CTRL",
+    "2": "GND_CTRL"
+   },
+   "footprint": "0805",
+   "box": [
+    70.5,
+    71.25,
+    73.5,
+    72.75
+   ],
+   "height": 1.3
+  },
+  "R29": {
+   "value": "10k",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 68.4,
+   "y": 84.8,
+   "rot": 0,
+   "pins": {
+    "1": "3V3_DIG",
+    "2": "CAN_TX"
+   },
+   "footprint": "0805",
+   "box": [
+    66.9,
+    84.05,
+    69.9,
+    85.55
+   ],
+   "height": 0.6
+  },
+  "C36": {
+   "value": "10nF 0402",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 84.6,
+   "y": 75.0,
+   "rot": 90,
+   "pins": {
+    "1": "5V_CAN_ISO",
+    "2": "GND_CAN_ISO"
+   },
+   "footprint": "0402",
+   "box": [
+    84.2,
+    74.15,
+    85.0,
+    75.85
+   ],
+   "height": 0.5
+  },
+  "C37": {
+   "value": "10uF",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 85.2,
+   "y": 71.4,
+   "rot": 90,
+   "pins": {
+    "1": "5V_CAN_ISO",
+    "2": "GND_CAN_ISO"
+   },
+   "footprint": "0805",
+   "box": [
+    84.45,
+    69.9,
+    85.95,
+    72.9
+   ],
+   "height": 1.3
+  },
+  "C38": {
+   "value": "100nF",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 85.2,
+   "y": 88.4,
+   "rot": 90,
+   "pins": {
+    "1": "5V_CAN_ISO",
+    "2": "GND_CAN_ISO"
+   },
+   "footprint": "0805",
+   "box": [
+    84.45,
+    86.9,
+    85.95,
+    89.9
+   ],
+   "height": 1.3
+  },
+  "L2": {
+   "value": "ACT45B-510",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 87.2,
+   "y": 92.4,
+   "rot": 0,
+   "pins": {
+    "1": "CANH_T",
+    "4": "CANH",
+    "2": "CANL_T",
+    "3": "CANL"
+   },
+   "footprint": "4.5x3.2",
+   "box": [
+    84.25,
+    90.7,
+    90.15,
+    94.1
+   ],
+   "height": 2.8
+  },
+  "D4": {
+   "value": "NUP2105L",
+   "block": "7 Isolated CAN",
+   "what": "Surge clamp",
+   "x": 87.2,
+   "y": 96.4,
+   "rot": 0,
+   "pins": {
+    "1": "CANH",
+    "2": "CANL",
+    "3": "GND_CAN_ISO"
+   },
+   "footprint": "SOT-23",
+   "box": [
+    85.75,
+    94.9,
+    88.65,
+    97.9
+   ],
+   "height": 1.1
+  },
+  "SW2": {
+   "value": "DSHP02",
+   "block": "7 Isolated CAN",
+   "what": "End-of-bus resistor: both on at the two ends only",
+   "x": 94.8,
+   "y": 67.7,
+   "rot": 90,
+   "pins": {
+    "1": "CANH",
+    "2": "CANL",
+    "3": "TERM_L",
+    "4": "TERM_H"
+   },
+   "footprint": "2-way DIP switch",
+   "box": [
+    91.6,
+    64.9,
+    98.0,
+    70.5
+   ],
+   "height": 2.5
+  },
+  "R30": {
+   "value": "60.4",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 90.2,
+   "y": 66.4,
+   "rot": 90,
+   "pins": {
+    "1": "TERM_H",
+    "2": "TERM_M"
+   },
+   "footprint": "0805",
+   "box": [
+    89.45,
+    64.9,
+    90.95,
+    67.9
+   ],
+   "height": 0.6
+  },
+  "R31": {
+   "value": "60.4",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 88.0,
+   "y": 66.4,
+   "rot": 90,
+   "pins": {
+    "1": "TERM_M",
+    "2": "TERM_L"
+   },
+   "footprint": "0805",
+   "box": [
+    87.25,
+    64.9,
+    88.75,
+    67.9
+   ],
+   "height": 0.6
+  },
+  "C39": {
+   "value": "4.7nF",
+   "block": "7 Isolated CAN",
+   "what": "",
+   "x": 85.2,
+   "y": 66.9,
+   "rot": 90,
+   "pins": {
+    "1": "TERM_M",
+    "2": "GND_CAN_ISO"
+   },
+   "footprint": "0805",
+   "box": [
+    84.45,
+    65.4,
+    85.95,
+    68.4
+   ],
+   "height": 1.3
+  },
+  "J_CAN": {
+   "value": "1757255",
+   "block": "7 Isolated CAN",
+   "what": "Same connector and place as Rev 2.1",
+   "x": 94.9,
+   "y": 79.7,
+   "rot": 0,
+   "pins": {
+    "1": "CANH",
+    "2": "CANL",
+    "3": "GND_CAN_ISO"
+   },
+   "footprint": "3-way 5.08 plug-in",
+   "box": [
+    88.8,
+    71.0,
+    101.0,
+    88.4
+   ],
+   "height": 8.6
+  }
+ },
+ "nets": {
+  "AIN_16": [
+   "J_ANALOG.1",
+   "RN4.5"
+  ],
+  "AIN_15": [
+   "J_ANALOG.2",
+   "RN4.6"
+  ],
+  "AIN_14": [
+   "J_ANALOG.3",
+   "RN4.7"
+  ],
+  "AIN_13": [
+   "J_ANALOG.4",
+   "RN4.8"
+  ],
+  "GND_CTRL": [
+   "J_ANALOG.5",
+   "J_ANALOG.6",
+   "J_ANALOG.15",
+   "J_ANALOG.16",
+   "J_GPIO.7",
+   "J_GPIO.8",
+   "J_GPIO.17",
+   "J_GPIO.18",
+   "J_PWM.2",
+   "J_PWM.8",
+   "J_PWM.18",
+   "J_PWM.20",
+   "J_POWER_COMMS.15",
+   "J_POWER_COMMS.17",
+   "J_POWER_COMMS.18",
+   "J3.6",
+   "J3.19",
+   "J3.20",
+   "J3.23",
+   "J3.24",
+   "U1.23",
+   "U1.48",
+   "U1.63",
+   "U1.74",
+   "U1.99",
+   "U1.35",
+   "C1.2",
+   "C2.2",
+   "C3.2",
+   "C4.2",
+   "C5.2",
+   "C6.2",
+   "Y1.2",
+   "Y1.4",
+   "C7.2",
+   "C8.2",
+   "U2.1",
+   "C9.2",
+   "R1.2",
+   "SW1.3",
+   "SW1.4",
+   "J5.3",
+   "J5.5",
+   "J5.9",
+   "RN16.8",
+   "RN16.7",
+   "RN16.6",
+   "RN16.5",
+   "RN17.8",
+   "RN17.7",
+   "RN17.6",
+   "RN17.5",
+   "U4.1",
+   "U4.4",
+   "R3.2",
+   "C11.2",
+   "U5.2",
+   "C12.2",
+   "R5.2",
+   "R6.2",
+   "LED3.1",
+   "J4.6",
+   "J4.9",
+   "J4.14",
+   "J4.20",
+   "J4.25",
+   "J4.30",
+   "J4.34",
+   "J4.39",
+   "R12.2",
+   "U6.1",
+   "U6.2",
+   "U6.3",
+   "U6.8",
+   "C13.2",
+   "U7.1",
+   "U7.2",
+   "U7.3",
+   "U7.4",
+   "U7.7",
+   "C14.2",
+   "D2.A",
+   "C15.2",
+   "C16.2",
+   "C17.2",
+   "U8.2",
+   "R16.2",
+   "C19.2",
+   "C20.2",
+   "R18.2",
+   "U9.1",
+   "C21.2",
+   "C22.2",
+   "U10.2",
+   "R20.2",
+   "C23.2",
+   "C24.2",
+   "C25.2",
+   "U11.1",
+   "U11.2",
+   "C26.2",
+   "C27.2",
+   "C28.2",
+   "U12.2",
+   "R21.2",
+   "C29.2",
+   "C30.2",
+   "R23.2",
+   "C31.2",
+   "R25.2",
+   "C32.2",
+   "LED1.1",
+   "LED2.1",
+   "U3.2",
+   "U3.6",
+   "U3.10",
+   "R28.2",
+   "C33.2",
+   "C34.2",
+   "C35.2"
+  ],
+  "AIN_08": [
+   "J_ANALOG.7",
+   "RN3.5"
+  ],
+  "AIN_07": [
+   "J_ANALOG.8",
+   "RN3.6"
+  ],
+  "AIN_06": [
+   "J_ANALOG.9",
+   "RN3.7"
+  ],
+  "AIN_05": [
+   "J_ANALOG.10",
+   "RN3.8"
+  ],
+  "AIN_04": [
+   "J_ANALOG.11",
+   "RN2.5"
+  ],
+  "AIN_03": [
+   "J_ANALOG.12",
+   "RN2.6"
+  ],
+  "AIN_02": [
+   "J_ANALOG.13",
+   "RN2.7"
+  ],
+  "AIN_01": [
+   "J_ANALOG.14",
+   "RN2.8"
+  ],
+  "AIN_12": [
+   "J_ANALOG.17",
+   "RN1.5"
+  ],
+  "AIN_11": [
+   "J_ANALOG.18",
+   "RN1.6"
+  ],
+  "AIN_10": [
+   "J_ANALOG.19",
+   "RN1.7"
+  ],
+  "AIN_09": [
+   "J_ANALOG.20",
+   "RN1.8"
+  ],
+  "FLT3_AUX": [
+   "J_GPIO.2",
+   "RN9.5"
+  ],
+  "ENG_IGN_EN": [
+   "J_GPIO.3",
+   "RN9.6",
+   "RN17.1"
+  ],
+  "ENG_PWM2": [
+   "J_GPIO.4",
+   "RN9.7",
+   "RN17.4"
+  ],
+  "ENG_PWM1": [
+   "J_GPIO.5",
+   "RN9.8",
+   "RN17.3"
+  ],
+  "ENG_CAP2": [
+   "J_GPIO.6",
+   "RN8.7"
+  ],
+  "ENG_RPM_CAP": [
+   "J_GPIO.9",
+   "RN8.8"
+  ],
+  "FAULT_LATCH_RST": [
+   "J_GPIO.11",
+   "RN8.5"
+  ],
+  "ENG_STRT_EN": [
+   "J_GPIO.12",
+   "RN8.6",
+   "RN17.2"
+  ],
+  "SYNC_OUT": [
+   "J_PWM.1",
+   "RN10.8"
+  ],
+  "PWM_C1": [
+   "J_PWM.3",
+   "RN5.8"
+  ],
+  "PWM_C2": [
+   "J_PWM.4",
+   "RN5.7"
+  ],
+  "PWM_D1": [
+   "J_PWM.5",
+   "RN5.6"
+  ],
+  "PWM_D2": [
+   "J_PWM.6",
+   "RN5.5"
+  ],
+  "SYNC_IN": [
+   "J_PWM.7",
+   "RN10.7"
+  ],
+  "PWM_F1_FLD": [
+   "J_PWM.9",
+   "RN6.8"
+  ],
+  "PWM_F2": [
+   "J_PWM.10",
+   "RN6.7"
+  ],
+  "PWM_E1": [
+   "J_PWM.11",
+   "RN6.6"
+  ],
+  "PWM_E2": [
+   "J_PWM.12",
+   "RN6.5"
+  ],
+  "PWM_A1": [
+   "J_PWM.13",
+   "RN7.8"
+  ],
+  "PWM_A2": [
+   "J_PWM.14",
+   "RN7.7"
+  ],
+  "PWM_B1": [
+   "J_PWM.15",
+   "RN7.6"
+  ],
+  "PWM_B2": [
+   "J_PWM.16",
+   "RN7.5"
+  ],
+  "FLT1_TRIP": [
+   "J_PWM.17",
+   "RN10.6"
+  ],
+  "GATE_EN": [
+   "J_PWM.19",
+   "R4.2",
+   "R5.1",
+   "R7.1"
+  ],
+  "FAN_PWM": [
+   "J_POWER_COMMS.1",
+   "RN11.8"
+  ],
+  "FAN_TACH": [
+   "J_POWER_COMMS.2",
+   "RN11.7"
+  ],
+  "CONT_CMD3": [
+   "J_POWER_COMMS.3",
+   "RN13.6",
+   "RN16.3"
+  ],
+  "HOST_UART4_TX": [
+   "J_POWER_COMMS.4",
+   "RN11.6"
+  ],
+  "HOST_UART4_RX": [
+   "J_POWER_COMMS.5",
+   "RN11.5"
+  ],
+  "HOST_SPI3_MOSI": [
+   "J_POWER_COMMS.6",
+   "RN12.6"
+  ],
+  "CONT_CMD1": [
+   "J_POWER_COMMS.7",
+   "RN13.8",
+   "RN16.1"
+  ],
+  "BMS_DE": [
+   "J_POWER_COMMS.8",
+   "RN10.5",
+   "RN16.4"
+  ],
+  "BMS_TX": [
+   "J_POWER_COMMS.9",
+   "RN12.8"
+  ],
+  "BMS_RX": [
+   "J_POWER_COMMS.10",
+   "RN12.7"
+  ],
+  "CONT_CMD2": [
+   "J_POWER_COMMS.11",
+   "RN13.7",
+   "RN16.2"
+  ],
+  "CONT_FB1": [
+   "J_POWER_COMMS.12",
+   "RN13.5"
+  ],
+  "CONT_FB2": [
+   "J_POWER_COMMS.13",
+   "RN14.8"
+  ],
+  "CONT_FB3": [
+   "J_POWER_COMMS.14",
+   "RN12.5"
+  ],
+  "3V3_HOST": [
+   "J_POWER_COMMS.16",
+   "U12.6",
+   "C30.1"
+  ],
+  "+24V_IN": [
+   "J_POWER_COMMS.19",
+   "J_POWER_COMMS.20",
+   "F1.1"
+  ],
+  "GPIO_PC5": [
+   "J3.5",
+   "RN14.7"
+  ],
+  "GPIO_PB2": [
+   "J3.7",
+   "RN14.6"
+  ],
+  "GPIO_PE7": [
+   "J3.9",
+   "RN14.5"
+  ],
+  "GPIO_PE8": [
+   "J3.11",
+   "RN15.8"
+  ],
+  "GPIO_PE9": [
+   "J3.13",
+   "RN15.7"
+  ],
+  "GPIO_PE10": [
+   "J3.15",
+   "RN15.6"
+  ],
+  "U1_AIN_16": [
+   "U1.56",
+   "RN4.4"
+  ],
+  "U1_AIN_15": [
+   "U1.55",
+   "RN4.3"
+  ],
+  "U1_AIN_14": [
+   "U1.45",
+   "RN4.2"
+  ],
+  "U1_AIN_13": [
+   "U1.32",
+   "RN4.1"
+  ],
+  "U1_AIN_08": [
+   "U1.29",
+   "RN3.4"
+  ],
+  "U1_AIN_07": [
+   "U1.28",
+   "RN3.3"
+  ],
+  "U1_AIN_06": [
+   "U1.27",
+   "RN3.2"
+  ],
+  "U1_AIN_05": [
+   "U1.26",
+   "RN3.1"
+  ],
+  "U1_AIN_04": [
+   "U1.25",
+   "RN2.4"
+  ],
+  "U1_AIN_03": [
+   "U1.22",
+   "RN2.3"
+  ],
+  "U1_AIN_02": [
+   "U1.21",
+   "RN2.2"
+  ],
+  "U1_AIN_01": [
+   "U1.20",
+   "RN2.1"
+  ],
+  "U1_AIN_12": [
+   "U1.18",
+   "RN1.4"
+  ],
+  "U1_AIN_11": [
+   "U1.17",
+   "RN1.3"
+  ],
+  "U1_AIN_10": [
+   "U1.16",
+   "RN1.2"
+  ],
+  "U1_AIN_09": [
+   "U1.15",
+   "RN1.1"
+  ],
+  "U1_FLT3_AUX": [
+   "U1.47",
+   "RN9.4"
+  ],
+  "U1_ENG_IGN_EN": [
+   "U1.19",
+   "RN9.3"
+  ],
+  "U1_ENG_PWM2": [
+   "U1.11",
+   "RN9.2"
+  ],
+  "U1_ENG_PWM1": [
+   "U1.10",
+   "RN9.1"
+  ],
+  "U1_ENG_CAP2": [
+   "U1.3",
+   "RN8.2"
+  ],
+  "U1_ENG_RPM_CAP": [
+   "U1.2",
+   "RN8.1"
+  ],
+  "U1_FAULT_LATCH_RST": [
+   "U1.7",
+   "RN8.4"
+  ],
+  "U1_ENG_STRT_EN": [
+   "U1.4",
+   "RN8.3"
+  ],
+  "U1_SYNC_OUT": [
+   "U1.33",
+   "RN10.1"
+  ],
+  "U1_PWM_C1": [
+   "U1.51",
+   "RN5.1"
+  ],
+  "U1_PWM_C2": [
+   "U1.52",
+   "RN5.2"
+  ],
+  "U1_PWM_D1": [
+   "U1.53",
+   "RN5.3"
+  ],
+  "U1_PWM_D2": [
+   "U1.54",
+   "RN5.4"
+  ],
+  "U1_SYNC_IN": [
+   "U1.93",
+   "RN10.2"
+  ],
+  "U1_PWM_F1_FLD": [
+   "U1.65",
+   "RN6.1"
+  ],
+  "U1_PWM_F2": [
+   "U1.66",
+   "RN6.2"
+  ],
+  "U1_PWM_E1": [
+   "U1.67",
+   "RN6.3"
+  ],
+  "U1_PWM_E2": [
+   "U1.68",
+   "RN6.4"
+  ],
+  "U1_PWM_A1": [
+   "U1.69",
+   "RN7.1"
+  ],
+  "U1_PWM_A2": [
+   "U1.70",
+   "RN7.2"
+  ],
+  "U1_PWM_B1": [
+   "U1.71",
+   "RN7.3"
+  ],
+  "U1_PWM_B2": [
+   "U1.72",
+   "RN7.4"
+  ],
+  "U1_FLT1_TRIP": [
+   "U1.73",
+   "RN10.3"
+  ],
+  "GATE_REQ": [
+   "U1.62",
+   "U5.1",
+   "R6.1"
+  ],
+  "U1_FAN_PWM": [
+   "U1.59",
+   "RN11.1"
+  ],
+  "U1_FAN_TACH": [
+   "U1.60",
+   "RN11.2"
+  ],
+  "U1_CONT_CMD3": [
+   "U1.44",
+   "RN13.3"
+  ],
+  "U1_HOST_UART4_TX": [
+   "U1.79",
+   "RN11.3"
+  ],
+  "U1_HOST_UART4_RX": [
+   "U1.80",
+   "RN11.4"
+  ],
+  "U1_HOST_SPI3_MOSI": [
+   "U1.81",
+   "RN12.3"
+  ],
+  "U1_CONT_CMD1": [
+   "U1.50",
+   "RN13.1"
+  ],
+  "U1_BMS_DE": [
+   "U1.86",
+   "RN10.4"
+  ],
+  "U1_BMS_TX": [
+   "U1.87",
+   "RN12.1"
+  ],
+  "U1_BMS_RX": [
+   "U1.88",
+   "RN12.2"
+  ],
+  "U1_CONT_CMD2": [
+   "U1.43",
+   "RN13.2"
+  ],
+  "U1_CONT_FB1": [
+   "U1.46",
+   "RN13.4"
+  ],
+  "U1_CONT_FB2": [
+   "U1.57",
+   "RN14.1"
+  ],
+  "U1_CONT_FB3": [
+   "U1.42",
+   "RN12.4"
+  ],
+  "U1_GPIO_PC5": [
+   "U1.31",
+   "RN14.2"
+  ],
+  "U1_GPIO_PB2": [
+   "U1.34",
+   "RN14.3"
+  ],
+  "U1_GPIO_PE7": [
+   "U1.38",
+   "RN14.4"
+  ],
+  "U1_GPIO_PE8": [
+   "U1.39",
+   "RN15.1"
+  ],
+  "U1_GPIO_PE9": [
+   "U1.40",
+   "RN15.2"
+  ],
+  "U1_GPIO_PE10": [
+   "U1.41",
+   "RN15.3"
+  ],
+  "3V3_DIG": [
+   "U1.24",
+   "U1.49",
+   "U1.64",
+   "U1.75",
+   "U1.100",
+   "U1.6",
+   "C1.1",
+   "C2.1",
+   "C3.1",
+   "C4.1",
+   "C5.1",
+   "C6.1",
+   "U2.3",
+   "J5.1",
+   "U4.8",
+   "R2.1",
+   "C11.1",
+   "U5.5",
+   "C12.1",
+   "J4.1",
+   "J4.17",
+   "R11.1",
+   "U6.16",
+   "C13.1",
+   "U7.8",
+   "C14.1",
+   "RN18.1",
+   "RN18.2",
+   "RN18.3",
+   "R13.1",
+   "R14.1",
+   "U9.2",
+   "C22.1",
+   "U10.3",
+   "U12.1",
+   "U12.3",
+   "C29.1",
+   "R26.1",
+   "U3.1",
+   "C33.1",
+   "R29.1"
+  ],
+  "VREF+": [
+   "U1.36",
+   "U11.5",
+   "U11.6",
+   "C27.1",
+   "C28.1",
+   "D3.A"
+  ],
+  "VDDA": [
+   "U1.37",
+   "U10.5",
+   "R19.1",
+   "C24.1",
+   "C25.1",
+   "U11.3",
+   "D3.K"
+  ],
+  "NRST": [
+   "U1.14",
+   "U2.2",
+   "C9.1",
+   "SW1.1",
+   "SW1.2",
+   "J5.10",
+   "U4.3"
+  ],
+  "OSC_IN": [
+   "U1.12",
+   "Y1.1",
+   "C7.1"
+  ],
+  "OSC_OUT": [
+   "U1.13",
+   "Y1.3",
+   "C8.1"
+  ],
+  "BOOT0": [
+   "U1.95",
+   "R1.1"
+  ],
+  "SWDIO": [
+   "U1.76",
+   "J5.2"
+  ],
+  "SWCLK": [
+   "U1.77",
+   "J5.4"
+  ],
+  "SWO": [
+   "U1.90",
+   "J5.6"
+  ],
+  "CAN_RX": [
+   "U1.82",
+   "U3.5"
+  ],
+  "CAN_TX": [
+   "U1.83",
+   "U3.3",
+   "R29.2"
+  ],
+  "LED_STATUS": [
+   "U1.30",
+   "R27.1"
+  ],
+  "U1_LCD_SCK": [
+   "U1.1",
+   "R9.1"
+  ],
+  "U1_LCD_MOSI": [
+   "U1.5",
+   "R10.1"
+  ],
+  "LCD_DC": [
+   "U1.91",
+   "J4.22"
+  ],
+  "LCD_RST": [
+   "U1.98",
+   "J4.13",
+   "R12.1"
+  ],
+  "LCD_BL": [
+   "U1.94",
+   "J4.18"
+  ],
+  "LCD_CS": [
+   "U1.97",
+   "J4.24",
+   "R11.2"
+  ],
+  "I2C_SCL": [
+   "U1.78",
+   "U6.14",
+   "U7.6",
+   "R13.2"
+  ],
+  "I2C_SDA": [
+   "U1.96",
+   "U6.15",
+   "U7.5",
+   "R14.2"
+  ],
+  "KEY_INT_N": [
+   "U1.92",
+   "U6.13",
+   "RN18.8"
+  ],
+  "WD_KICK": [
+   "U1.85",
+   "U4.2",
+   "R3.1"
+  ],
+  "GATE_EN_RB": [
+   "U1.84",
+   "R7.2"
+  ],
+  "CAN_STB": [
+   "U1.89",
+   "U3.4",
+   "R28.1"
+  ],
+  "SENSE_24V": [
+   "U1.58",
+   "R22.2",
+   "R23.1",
+   "C31.1"
+  ],
+  "SENSE_5V": [
+   "U1.61",
+   "R24.2",
+   "R25.1",
+   "C32.1"
+  ],
+  "HOST_3V3_FLT_N": [
+   "U1.8",
+   "U5.6",
+   "RN18.7",
+   "U12.4"
+  ],
+  "CAN_PWR_FLT_N": [
+   "U1.9",
+   "RN18.6",
+   "U3.8"
+  ],
+  "WD_OK": [
+   "U4.5",
+   "U5.3"
+  ],
+  "WD_C": [
+   "U4.6",
+   "C10.1"
+  ],
+  "WD_RC": [
+   "U4.7",
+   "R2.2",
+   "C10.2"
+  ],
+  "GATE_AND": [
+   "U5.4",
+   "R4.1",
+   "R8.1"
+  ],
+  "LED_G": [
+   "R8.2",
+   "LED3.2"
+  ],
+  "LCD_MOSI": [
+   "J4.19",
+   "R10.2"
+  ],
+  "LCD_SCK": [
+   "J4.23",
+   "R9.2"
+  ],
+  "JOY_LEFT": [
+   "J4.29",
+   "U6.10"
+  ],
+  "JOY_UP": [
+   "J4.31",
+   "U6.7"
+  ],
+  "JOY_PRESS": [
+   "J4.33",
+   "U6.12"
+  ],
+  "JOY_DOWN": [
+   "J4.35",
+   "U6.9"
+  ],
+  "KEY3": [
+   "J4.36",
+   "U6.6"
+  ],
+  "JOY_RIGHT": [
+   "J4.37",
+   "U6.11"
+  ],
+  "KEY2": [
+   "J4.38",
+   "U6.5"
+  ],
+  "KEY1": [
+   "J4.40",
+   "U6.4"
+  ],
+  "24V_F": [
+   "F1.2",
+   "D1.A"
+  ],
+  "24V_P": [
+   "D1.K",
+   "D2.K",
+   "C15.1",
+   "C16.1",
+   "C17.1",
+   "U8.5",
+   "R15.1",
+   "R22.1"
+  ],
+  "BUCK_CB": [
+   "U8.1",
+   "C18.1"
+  ],
+  "BUCK_FB": [
+   "U8.3",
+   "R17.2",
+   "R18.1"
+  ],
+  "BUCK_EN": [
+   "U8.4",
+   "R15.2",
+   "R16.1"
+  ],
+  "BUCK_SW": [
+   "U8.6",
+   "C18.2",
+   "L1.1"
+  ],
+  "5V_CTRL": [
+   "L1.2",
+   "C19.1",
+   "C20.1",
+   "R17.1",
+   "U9.3",
+   "C21.1",
+   "U10.1",
+   "C23.1",
+   "U11.4",
+   "C26.1",
+   "R24.1",
+   "U3.9",
+   "C34.1",
+   "C35.1"
+  ],
+  "VDDA_FB": [
+   "U10.4",
+   "R19.2",
+   "R20.1"
+  ],
+  "HOST_ILIM": [
+   "U12.5",
+   "R21.1"
+  ],
+  "LED_P": [
+   "R26.2",
+   "LED1.2"
+  ],
+  "LED_S": [
+   "R27.2",
+   "LED2.2"
+  ],
+  "GND_CAN_ISO": [
+   "U3.11",
+   "U3.15",
+   "U3.16",
+   "U3.17",
+   "C36.2",
+   "C37.2",
+   "C38.2",
+   "D4.3",
+   "C39.2",
+   "J_CAN.3"
+  ],
+  "5V_CAN_ISO": [
+   "U3.12",
+   "U3.13",
+   "U3.20",
+   "C36.1",
+   "C37.1",
+   "C38.1"
+  ],
+  "CANL_T": [
+   "U3.18",
+   "L2.2"
+  ],
+  "CANH_T": [
+   "U3.19",
+   "L2.1"
+  ],
+  "CANH": [
+   "L2.4",
+   "D4.1",
+   "SW2.1",
+   "J_CAN.1"
+  ],
+  "CANL": [
+   "L2.3",
+   "D4.2",
+   "SW2.2",
+   "J_CAN.2"
+  ],
+  "TERM_L": [
+   "SW2.3",
+   "R31.2"
+  ],
+  "TERM_H": [
+   "SW2.4",
+   "R30.1"
+  ],
+  "TERM_M": [
+   "R30.2",
+   "R31.1",
+   "C39.1"
+  ]
+ }
+}
