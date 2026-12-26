@@ -1,0 +1,791 @@
+{
+ "module": "Utility-tie charger",
+ "status": "Calculated only. Nothing has been wound and no engineer has reviewed it",
+ "units": "mm unless the name says otherwise",
+ "rope_size_basis": "Estimate: 26 AWG taken as 0.452 mm over enamel, twisted bundles 61% full. Wind a short trial first",
+ "sources": {
+  "u93": "TDK B67345 datasheet, October 2024",
+  "e55": "TDK B66335/B66252 datasheet, October 2024",
+  "ring": "Magnetics 0077735A7 datasheet, 7 October 2021",
+  "ct": "TDK B64290L0048 datasheet, May 2023"
+ },
+ "parts": [
+  {
+   "ref": "T1",
+   "name": "Second-stage transformer (T2 is identical, for the second stage)",
+   "qty": 1,
+   "qty_both_stages": 2,
+   "core": {
+    "part": "TDK B67345B0001X087",
+    "shape": "U93/76/30 pair, N87",
+    "pieces": 2,
+    "stack": 1,
+    "source": "TDK B67345 datasheet, October 2024",
+    "dims_mm": {
+     "half_width": 93,
+     "half_height": 76,
+     "depth": 30,
+     "leg_width": 28,
+     "window_width_min": 34.6,
+     "window_height_per_half": 48,
+     "window_height_pair_without_shims": 96
+    }
+   },
+   "gap": {
+    "shim_per_joint_mm": 1.5,
+    "joints": 2,
+    "note": "Same shim in both leg joints. Trim within about 1.5 to 1.7 mm to reach the inductance"
+   },
+   "bobbin": {
+    "type": "made from G10",
+    "on": "one leg",
+    "inside_mm": [
+     29.0,
+     31.2
+    ],
+    "outside_mm": [
+     35.0,
+     37.2
+    ],
+    "wall_mm": 3.0,
+    "height_mm": 94.0,
+    "flange_mm": {
+     "size": [
+      68,
+      70
+     ],
+     "thickness": 1.6,
+     "position": "slid over the tube, flush with each end"
+    },
+    "between_flanges_mm": 90.8,
+    "inside_axes": "29.0 across the window direction, 31.2 along the 30 mm core depth",
+    "slots": "Left face: one 9 mm slot in each flange. Right face: one 18 mm slot in each flange. Rim to tube"
+   },
+   "margin_mm": 8,
+   "winding_zone_mm": 74.8,
+   "face_convention": "Look at the bobbin from outside the core with the window behind it. Left and right are the two faces across the 30 mm core depth",
+   "layers": [
+    {
+     "kind": "winding",
+     "name": "PRI",
+     "turns": 12,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 3,
+      "strands_per_bundle": 20,
+      "strands_total": 60,
+      "copper_mm2": 7.73
+     },
+     "rope_od_mm": 5.58,
+     "parallel_ropes": 1,
+     "width_used_mm": 66.9,
+     "thickness_mm": 5.58,
+     "start_lead": "left, bottom",
+     "finish_lead": "left, top"
+    },
+    {
+     "kind": "insulation",
+     "name": "Margin fill, 8 mm each end, level with PRI",
+     "turns": null,
+     "width_used_mm": 8,
+     "thickness_mm": 5.58,
+     "note": "two strips"
+    },
+    {
+     "kind": "insulation",
+     "name": "Nomex 410, one turn, 15 mm overlap on the outer face",
+     "turns": null,
+     "width_used_mm": 90.8,
+     "thickness_mm": 0.5
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, three full layers",
+     "turns": null,
+     "width_used_mm": 90.8,
+     "thickness_mm": 0.21
+    },
+    {
+     "kind": "winding",
+     "name": "SEC1 (red) and SEC2 (black), wound side by side",
+     "turns": 6,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 3,
+      "strands_per_bundle": 20,
+      "strands_total": 60,
+      "copper_mm2": 7.73
+     },
+     "rope_od_mm": 5.58,
+     "parallel_ropes": 2,
+     "width_used_mm": 66.9,
+     "thickness_mm": 5.58,
+     "start_lead": "right, bottom",
+     "finish_lead": "right, top",
+     "note": "6 turns EACH; order from the bottom: SEC1, SEC2, SEC1, SEC2 ..."
+    },
+    {
+     "kind": "insulation",
+     "name": "Margin fill, 8 mm each end, level with the secondary",
+     "turns": null,
+     "width_used_mm": 8,
+     "thickness_mm": 5.58,
+     "note": "two strips"
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, two layers",
+     "turns": null,
+     "width_used_mm": 90.8,
+     "thickness_mm": 0.14
+    },
+    {
+     "kind": "insulation",
+     "name": "Nomex 410, one turn",
+     "turns": null,
+     "width_used_mm": 90.8,
+     "thickness_mm": 0.5
+    }
+   ],
+   "clamp": {
+    "plates": "two G10, 6 mm thick, 115 x 98 mm, on the outer yokes",
+    "rods": "four M6 stainless, about 190 mm long, outside the core",
+    "rod_centres_mm": "along the 93 mm core width, measured from the outer face of the wound leg: -10 and +85; across the depth: 41 each side of centre"
+   },
+   "sense": "All windings go the same way round. Dots: PRI start, SEC1 start, SEC2 start. Centre tap = SEC1 finish + SEC2 start",
+   "leads": {
+    "PRI start": "L_r",
+    "PRI finish": "C_r midpoint",
+    "SEC1 start": "D3 anode 1",
+    "SEC1 finish + SEC2 start": "LV_BUS-",
+    "SEC2 finish": "D3 anode 2"
+   },
+   "cut_lengths_m": {
+    "PRI": 2.7,
+    "SEC1": 2.1,
+    "SEC2": 2.1
+   },
+   "calculated_length_in_winding_m": {
+    "PRI": 1.94,
+    "SEC each": 1.21
+   },
+   "targets": {
+    "magnetising_uH": 50,
+    "magnetising_tolerance_pct": 5,
+    "turns_ratio": "12 : 6 + 6",
+    "leakage_uH": "2 to 5 expected, estimate; halves within 10% of each other"
+   },
+   "estimated_loss_W": 45,
+   "fit_checks": [
+    {
+     "check": "largest leg width in the tube",
+     "needed": 28.5,
+     "available": 29.0,
+     "spare": 0.5,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "largest leg depth in the tube",
+     "needed": 30.6,
+     "available": 31.2,
+     "spare": 0.6,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "bobbin height in the shortest window, 1.5 mm shims",
+     "needed": 94.0,
+     "available": 95.7,
+     "spare": 1.7,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "primary, 12 turns, including the sideways step",
+     "needed": 67.77,
+     "available": 74.8,
+     "spare": 7.03,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "secondary, 2 x 6 turns, including the sideways step",
+     "needed": 70.25,
+     "available": 74.8,
+     "spare": 4.55,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "winding build-up under the flange edge (window direction)",
+     "needed": 12.5,
+     "available": 16.5,
+     "spare": 4.0,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "winding build-up under the flange edge (depth direction)",
+     "needed": 12.5,
+     "available": 16.4,
+     "spare": 3.9,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "flange edge to the other core leg",
+     "needed": 20.0,
+     "available": 34.6,
+     "spare": 14.6,
+     "unit": "mm",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "ref": "LR1",
+   "name": "Resonant coil (LR2 is identical, for the second stage)",
+   "qty": 1,
+   "qty_both_stages": 2,
+   "core": {
+    "part": "TDK B66335G0000X187",
+    "shape": "E55/28/21 pair, N87, ungapped",
+    "pieces": 2,
+    "stack": 1,
+    "source": "TDK B66335/B66252 datasheet, October 2024",
+    "dims_mm": {
+     "width": 55,
+     "half_height": 27.8,
+     "depth": 21,
+     "centre_leg_width": 17.2,
+     "window_outer_width": 37.5,
+     "window_depth_per_half": 18.5
+    }
+   },
+   "gap": {
+    "shim_per_joint_mm": 1.5,
+    "joints": 3,
+    "note": "Starting value; same shim under all three legs. Trim, probably within 1.4 to 2.0 mm, for the total in targets"
+   },
+   "bobbin": {
+    "type": "bought former",
+    "part": "TDK B66252B0000M001",
+    "inside_mm": [
+     17.7,
+     21.7
+    ],
+    "outside_mm": [
+     20.3,
+     23.6
+    ],
+    "winding_width_mm": 33.4,
+    "height_mm": 35.4,
+    "flange_mm": {
+     "size": [
+      37,
+      44
+     ],
+     "thickness": 1.0
+    },
+    "winding_depth_mm": 8.35,
+    "note": "Pins not used",
+    "source": "TDK B66335/B66252 datasheet, October 2024"
+   },
+   "margin_mm": 0,
+   "winding_zone_mm": 33.4,
+   "face_convention": "Both leads leave at the same flange, on a face outside the core window",
+   "layers": [
+    {
+     "kind": "winding",
+     "name": "Layer 1",
+     "turns": 4,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 2,
+      "strands_per_bundle": 30,
+      "strands_total": 60,
+      "copper_mm2": 7.73
+     },
+     "rope_od_mm": 3.17,
+     "parallel_ropes": 2,
+     "width_used_mm": 25.9,
+     "thickness_mm": 3.31,
+     "start_lead": "left flange",
+     "finish_lead": "right flange, climbs to layer 2",
+     "ribbon_mm": [
+      6.48,
+      3.31
+     ],
+     "note": "two 30-strand ropes flat, side by side, wrapped in Kapton"
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, one layer",
+     "turns": null,
+     "width_used_mm": 33.4,
+     "thickness_mm": 0.07
+    },
+    {
+     "kind": "winding",
+     "name": "Layer 2",
+     "turns": 4,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 2,
+      "strands_per_bundle": 30,
+      "strands_total": 60,
+      "copper_mm2": 7.73
+     },
+     "rope_od_mm": 3.17,
+     "parallel_ropes": 2,
+     "width_used_mm": 25.9,
+     "thickness_mm": 3.31,
+     "start_lead": "right flange",
+     "finish_lead": "left flange",
+     "ribbon_mm": [
+      6.48,
+      3.31
+     ]
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, two layers",
+     "turns": null,
+     "width_used_mm": 33.4,
+     "thickness_mm": 0.14
+    }
+   ],
+   "clamp": {
+    "plates": "two G10, 6 mm thick, 80 x 30 mm",
+    "rods": "two M6 stainless, about 95 mm long, outside the core",
+    "rod_centres_mm": "34 each side of centre along the 55 mm width"
+   },
+   "sense": "Same direction in both layers. Polarity does not matter. Start goes to the CT1 side, finish to T1 PRI start",
+   "cut_lengths_m": {
+    "each of the two ropes": 2.0
+   },
+   "calculated_length_in_winding_m": 0.87,
+   "targets": {
+    "coil_plus_T1_leakage_uH": 14.3,
+    "tolerance_pct": 3,
+    "coil_alone_uH": "about 9 to 12, whatever completes the total"
+   },
+   "fit_checks": [
+    {
+     "check": "4 turns side by side, including the sideways step",
+     "needed": 27.21,
+     "available": 33.2,
+     "spare": 5.99,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "two layers, allowing 15% bulge",
+     "needed": 7.69,
+     "available": 8.35,
+     "spare": 0.66,
+     "unit": "mm",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "ref": "LB1",
+   "name": "Boost coil (LB2 is identical; both are needed for one stage)",
+   "qty": 2,
+   "qty_both_stages": 2,
+   "core": {
+    "part": "Magnetics 0077735A7",
+    "shape": "Kool Mu ring, 26u, 88 nH per turn squared",
+    "pieces": 2,
+    "stack": 2,
+    "source": "Magnetics 0077735A7 datasheet, 7 October 2021",
+    "dims_mm": {
+     "od": 74.09,
+     "id": 45.29,
+     "height": 35.0,
+     "coated_od_max": 75.21,
+     "coated_id_min": 44.4,
+     "coated_height_max": 35.92
+    }
+   },
+   "gap": null,
+   "bobbin": null,
+   "margin_mm": null,
+   "layers": [
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil over both rings, half-lapped, holding them together",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.1
+    },
+    {
+     "kind": "winding",
+     "name": "Inner layer",
+     "turns": 26,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 1,
+      "strands_per_bundle": 42,
+      "strands_total": 42,
+      "copper_mm2": 5.41
+     },
+     "rope_od_mm": 3.75,
+     "parallel_ropes": 1,
+     "width_used_mm": 97.5,
+     "thickness_mm": 3.75,
+     "start_lead": "middle of the rope at 180 degrees",
+     "finish_lead": "both ends of this layer, either side of the 30 degree gap",
+     "turns_per_half": [
+      13.0,
+      13.0
+     ],
+     "note": "width_used is measured round the hole"
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, one half-lapped layer",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.14
+    },
+    {
+     "kind": "winding",
+     "name": "Second layer",
+     "turns": 14,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 1,
+      "strands_per_bundle": 42,
+      "strands_total": 42,
+      "copper_mm2": 5.41
+     },
+     "rope_od_mm": 3.75,
+     "parallel_ropes": 1,
+     "width_used_mm": 52.5,
+     "thickness_mm": 3.75,
+     "start_lead": "either side of the gap",
+     "finish_lead": "winds back over the inner layer toward the middle",
+     "turns_per_half": [
+      7,
+      7
+     ]
+    }
+   ],
+   "positions": {
+    "gap_centre_deg": 0,
+    "gap_width_deg": 30,
+    "rope_middle_deg": 180,
+    "note": "Angles round the ring. Wind each half from 180 degrees to the gap, then back on top"
+   },
+   "sense": "Both halves must go through the hole in the same direction round the ring's core, so their fields add. The start goes to the input bridge, the finish to Q1 drain (LB1) or Q2 drain (LB2)",
+   "cut_lengths_m": {
+    "rope": 8.8
+   },
+   "calculated_length_in_winding_m": 7.82,
+   "targets": {
+    "inductance_uH": 282,
+    "tolerance_pct": 8,
+    "condition": "no DC current",
+    "calculated_at_33A_uH": 229
+   },
+   "fit_checks": [
+    {
+     "check": "inner layer, 26 ropes round the hole",
+     "needed": 97.52,
+     "available": 116.49,
+     "spare": 18.97,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "second layer, 14 ropes round the hole",
+     "needed": 52.51,
+     "available": 94.48,
+     "spare": 41.97,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "rope passing through the hole that is left",
+     "needed": 7.75,
+     "available": 29.06,
+     "spare": 21.31,
+     "unit": "mm",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "ref": "LDM",
+   "name": "Differential line choke (provisional: the filter is only an outline)",
+   "qty": 1,
+   "qty_both_stages": 1,
+   "core": {
+    "part": "Magnetics 0077735A7",
+    "shape": "Kool Mu ring, 26u, 88 nH per turn squared",
+    "pieces": 2,
+    "stack": 2,
+    "source": "Magnetics 0077735A7 datasheet, 7 October 2021",
+    "dims_mm": {
+     "od": 74.09,
+     "id": 45.29,
+     "height": 35.0,
+     "coated_od_max": 75.21,
+     "coated_id_min": 44.4,
+     "coated_height_max": 35.92
+    }
+   },
+   "gap": null,
+   "bobbin": null,
+   "margin_mm": null,
+   "layers": [
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil over both rings, half-lapped, holding them together",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.1
+    },
+    {
+     "kind": "winding",
+     "name": "Inner layer",
+     "turns": 14,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 1,
+      "strands_per_bundle": 42,
+      "strands_total": 42,
+      "copper_mm2": 5.41
+     },
+     "rope_od_mm": 3.75,
+     "parallel_ropes": 2,
+     "width_used_mm": 105.0,
+     "thickness_mm": 3.75,
+     "start_lead": "middle of the rope pair at 180 degrees",
+     "finish_lead": "both ends of this layer, either side of the 30 degree gap",
+     "turns_per_half": [
+      7.0,
+      7.0
+     ],
+     "note": "width_used is measured round the hole"
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, one half-lapped layer",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.14
+    },
+    {
+     "kind": "winding",
+     "name": "Second layer",
+     "turns": 11,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 1,
+      "strands_per_bundle": 42,
+      "strands_total": 42,
+      "copper_mm2": 5.41
+     },
+     "rope_od_mm": 3.75,
+     "parallel_ropes": 2,
+     "width_used_mm": 82.5,
+     "thickness_mm": 3.75,
+     "start_lead": "either side of the gap",
+     "finish_lead": "winds back over the inner layer toward the middle",
+     "turns_per_half": [
+      5,
+      6
+     ]
+    }
+   ],
+   "positions": {
+    "gap_centre_deg": 0,
+    "gap_width_deg": 30,
+    "rope_middle_deg": 180,
+    "note": "Angles round the ring. Wind each half from 180 degrees to the gap, then back on top"
+   },
+   "sense": "Both halves the same way round. Polarity does not matter",
+   "cut_lengths_m": {
+    "each of the two ropes": 5.8
+   },
+   "calculated_length_in_winding_m": 4.94,
+   "targets": {
+    "inductance_uH": 110,
+    "tolerance_pct": 8,
+    "condition": "no DC current",
+    "calculated_at_64A_uH": 83
+   },
+   "fit_checks": [
+    {
+     "check": "inner layer, 28 ropes round the hole",
+     "needed": 105.02,
+     "available": 116.49,
+     "spare": 11.47,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "second layer, 22 ropes round the hole",
+     "needed": 82.51,
+     "available": 94.48,
+     "spare": 11.97,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "rope passing through the hole that is left",
+     "needed": 11.5,
+     "available": 29.06,
+     "spare": 17.56,
+     "unit": "mm",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "ref": "CT1",
+   "name": "Tank current transformer (CT2 is identical, for the second stage)",
+   "qty": 1,
+   "qty_both_stages": 2,
+   "core": {
+    "part": "TDK B64290L0048X087",
+    "shape": "R34.0/20.5/12.5 ring, N87, epoxy coated",
+    "pieces": 1,
+    "stack": 1,
+    "source": "TDK B64290L0048 datasheet, May 2023",
+    "dims_mm": {
+     "od": 34.0,
+     "id": 20.5,
+     "height": 12.5,
+     "coated_od_max": 35.5,
+     "coated_id_min": 19.2,
+     "coated_height_max": 13.6
+    }
+   },
+   "gap": null,
+   "bobbin": null,
+   "margin_mm": null,
+   "layers": [
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, one half-lapped layer",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.1
+    },
+    {
+     "kind": "winding",
+     "name": "Inner layer",
+     "turns": 140,
+     "rope": {
+      "wire": "32 AWG heavy build, single wire",
+      "bundles": 1,
+      "strands_per_bundle": 1,
+      "strands_total": 1
+     },
+     "rope_od_mm": 0.241,
+     "parallel_ropes": 1,
+     "width_used_mm": 33.7,
+     "thickness_mm": 0.241,
+     "start_lead": "30 degrees",
+     "finish_lead": "330 degrees"
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, one half-lapped layer",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.14
+    },
+    {
+     "kind": "winding",
+     "name": "Second layer",
+     "turns": 60,
+     "rope": {
+      "wire": "32 AWG heavy build, single wire",
+      "bundles": 1,
+      "strands_per_bundle": 1,
+      "strands_total": 1
+     },
+     "rope_od_mm": 0.241,
+     "parallel_ropes": 1,
+     "width_used_mm": 14.5,
+     "thickness_mm": 0.241,
+     "start_lead": "330 degrees",
+     "finish_lead": "about 200 degrees, brought back over the tape to 30 degrees"
+    },
+    {
+     "kind": "insulation",
+     "name": "Kapton 2 mil, two half-lapped layers",
+     "turns": null,
+     "width_used_mm": null,
+     "thickness_mm": 0.2
+    },
+    {
+     "kind": "winding",
+     "name": "Tank conductor: ONE straight pass",
+     "turns": 1,
+     "rope": {
+      "wire": "26 AWG heavy build, 200 C (MW35-C)",
+      "bundles": 3,
+      "strands_per_bundle": 20,
+      "strands_total": 60,
+      "copper_mm2": 7.73
+     },
+     "rope_od_mm": 5.58,
+     "parallel_ropes": 1,
+     "width_used_mm": null,
+     "thickness_mm": null,
+     "start_lead": "switch node (Q3/Q4)",
+     "finish_lead": "LR1 start",
+     "note": "in 4 kV sleeving, wall up to 1.5 mm"
+    }
+   ],
+   "positions": {
+    "gap_centre_deg": 0,
+    "gap_width_deg": 60,
+    "start_deg": 30,
+    "finish_deg": 30
+   },
+   "sense": "Second layer continues the same way through the hole. Either polarity works, because the trip acts both ways",
+   "cut_lengths_m": {
+    "32 AWG wire": 10.5
+   },
+   "targets": {
+    "inductance_mH": 112,
+    "tolerance_pct": 25,
+    "turns_ratio": "1 : 200"
+   },
+   "fit_checks": [
+    {
+     "check": "inner layer, 140 turns of 32 AWG round the hole",
+     "needed": 33.74,
+     "available": 49.11,
+     "spare": 15.37,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "second layer, 60 turns",
+     "needed": 14.46,
+     "available": 47.48,
+     "spare": 33.02,
+     "unit": "mm",
+     "ok": true
+    },
+    {
+     "check": "tank rope in sleeving through the hole",
+     "needed": 8.58,
+     "available": 17.5,
+     "spare": 8.92,
+     "unit": "mm",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

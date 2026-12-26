@@ -1,7 +1,7 @@
 """Loss, heatsink and circuit-size estimates for the utility-tie charger (two half-bridge second stages).
 
 Hand formulas fed with the currents from the other scripts. On-resistance when hot, switching times, core loss and
-heatsink figures are ESTIMATES, not datasheet curves. Run: python hardware/utility_tie/Simulations/ut_losses.py
+heatsink figures are ESTIMATES, not datasheet curves. Winding resistances include field loss, from Magnetics/make_windings.py. Run: python hardware/utility_tie/Simulations/ut_losses.py
 """
 from math import pi, sqrt
 RHOT = .037          # IXFN150N65X2: 17 mohm cold, about 2.2x hot (estimate)
@@ -10,16 +10,16 @@ N87 = lambda f, b, vol=297: 375e-3*(f/100e3)**1.4*(b/.2)**2.5*vol     # W, N87 n
 def losses(vac, iac, stage2=2, vbus=96):
     ip = iac*2**.5/2; m = vac*2**.5/400; pin = vac*iac*.999            # per boost phase
     isw2 = ip*ip*(.5 - 4*m/(3*pi)); iavg = pin/400/2
-    L = {"filter, line contactor, wiring": iac**2*.010,
+    L = {"filter, line contactor, wiring": iac**2*.020,
          "input bridge": 2*(.85*iac*.9 + .004*iac**2),
          "boost switches (2)": 2*(isw2*RHOT + .5*400*ip*.637*110e-9*65e3 + 8),
          "boost diodes (2)": 2*iavg*1.35,
-         "boost coils (2)": 2*((iac/2)**2*.030 + 5),
+         "boost coils (2)": 2*((iac/2)**2*.033 + 5),
          "link capacitors, bleeders": (pin/400/2**.5)**2*.015 + 32 + 4}
     p2 = pin - sum(L.values()); ph = p2/stage2*.97; io = ph/vbus; it = 1.0*sqrt((io/2*1.11)**2 + 11**2)
     L.update({f"second-stage switches ({2*stage2})": stage2*(it*it*RHOT + 2*.5*400*25*40e-9*50e3 + 4),
-         f"transformers ({stage2})": stage2*(N87(50e3, .097) + it*it*.009 + (io*pi/4)**2*2*.0011),
-         f"resonant coils and capacitors ({stage2})": stage2*(it*it*.010 + 4),
+         f"transformers ({stage2})": stage2*(N87(50e3, .097) + it*it*.0147 + (io*pi/4)**2*2*.0067),
+         f"resonant coils and capacitors ({stage2})": stage2*(it*it*.014 + 4),
          f"output diodes ({stage2} dual)": stage2*io*1.40})
     iout = ph*stage2/vbus
     L["output capacitors, contactor, fuse, bars"] = iout**2*.0008 + stage2*6

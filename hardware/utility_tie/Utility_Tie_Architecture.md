@@ -1,8 +1,8 @@
 # Utility-Tie Charger: 120/240 VAC → 96 VDC Bus
 
-Status: Rev 0.2 draft (2026-12-25). **Calculated and simulated only; nothing is built or measured.** This is a prototype design that connects to the utility. It needs a power-electronics engineer's review before building and a licensed electrician before connection. No code or standards compliance is claimed.
+Status: Rev 0.3 draft (2026-12-26). **Calculated and simulated only; nothing is built or measured.** This is a prototype design that connects to the utility. It needs a power-electronics engineer's review before building and a licensed electrician before connection. No code or standards compliance is claimed.
 
-The owner's three choices are in §2. Signal board: [`Signal_Board/`](./Signal_Board/README.md). Parts: [`Utility_Tie_BOM.md`](./Utility_Tie_BOM.md). Changes needed in shared documents: [`Shared_Document_Proposals.md`](./Shared_Document_Proposals.md).
+The owner's three choices are in §2. Signal board: [`Signal_Board/`](./Signal_Board/README.md). Building it: [`Utility_Tie_Build_Guide.md`](./Utility_Tie_Build_Guide.md). Parts: [`Utility_Tie_BOM.md`](./Utility_Tie_BOM.md). Changes needed in shared documents: [`Shared_Document_Proposals.md`](./Shared_Document_Proposals.md).
 
 | Label | Meaning |
 | :--- | :--- |
@@ -18,18 +18,18 @@ The owner's three choices are in §2. Signal board: [`Signal_Board/`](./Signal_B
 | :--- | :--- | :--- |
 | Input | 240 VAC (L1/L2) or 120 VAC (L1/N), 60 Hz | Simulated from 211 to 264 V, and 108 to 120 V |
 | Line current limit | 45 A, or less to suit the breaker | Fixed at installation, never set over CAN |
-| Power | **10.8 kW in, about 10.1 kW out** at 240 V | See "Findings" below |
+| Power | **10.8 kW in, about 10.0 kW out** at 240 V | See "Findings" below |
 | Bus voltage | 91.2–100.8 V, tapering to zero at 102.5 V | Gates off above 108 V |
 | Bus current | 105 A at 96 V, 111 A maximum | |
 | Internal link | 400 VDC, 10.4 V peak-to-peak ripple | Simulated |
 | Power factor | 0.998 or better at 16 A and above | Simulated, perfect phase lock assumed |
-| Efficiency | about 93.6% at 240 V, 91% at 120 V | Estimated |
+| Efficiency | about 92.8% at 240 V, 90% at 120 V | Estimated |
 | Direction | Utility to bus only | The input bridge and output diodes both block reverse flow |
 | Isolation | `≥ 4 kVrms` barrier in the transformers | Same construction rules as the Boost |
 
 ### Findings: draft figures that did not hold
 
-1. **10.8 kW is input, not output.** 45 A × 240 V = 10.8 kW. Delivering 10.8 kW would take about 48 A at 240 V and more on low voltage, beyond the 80% rule of thumb for a 60 A breaker. The bus gets about 10.1 kW, not the 115 A in the safety document.
+1. **10.8 kW is input, not output.** 45 A × 240 V = 10.8 kW. Delivering 10.8 kW would take about 48 A at 240 V and more on low voltage, beyond the 80% rule of thumb for a 60 A breaker. The bus gets about 10.0 kW, not the 115 A in the safety document.
 2. **At 120 V it gives about 4.9 kW,** and only on a 60 A, 120 V circuit, which homes rarely have. A normal 20 A outlet gives 1.7 kW.
 3. **The draft had no way to charge the 400 V link gently.** Closing the main contactor onto 6.8 mF of empty capacitors would pass hundreds of amps. The draft used all three contactor outputs elsewhere.
 4. **`AMC1311` cannot read the AC line as drafted.** Its input covers 0–2 V only, and the line swings both ways. `AMC3330` (±1 V) suits.
@@ -85,7 +85,7 @@ The generator's converter could not be used as it is: its full bridge on 400 V w
 | Bridge | Single-phase module, ≥ 100 A, ≥ 1200 V, isolated base | 45 A rms, ~85 W (estimated) |
 | `Q1`, `Q2` | 2 × `IXFN150N65X2` | Generator part. 65 kHz each, half a cycle apart; ~42 W each (estimated) |
 | `D1`, `D2` | 1 × `GHXS100B065S-D3` | Two separate diodes in one block; 13.5 A average each |
-| Boost coils | 40 turns on two stacked 74 mm, 26µ sendust rings; 282 µH empty, ~240 µH at 33 A | One layer of ~5.6 mm² rope; ~20 W each (estimated) |
+| Boost coils | 40 turns on two stacked 74 mm, 26µ sendust rings; 282 µH empty, ~229 µH at 33 A | Two layers of 5.4 mm² rope (one layer does not fit); ~21 W each (estimated) |
 | Link capacitors | 10 × 680 µF, 450 V | 21 A rms in all (simulated), of which 19 A at 120 Hz; each can is rated 2.36 A at 120 Hz |
 | Bypass diode | Line-rated silicon, ≥ 60 A, ≥ 1000 V | Carries link charging and line surges around the coils and `D1`/`D2` |
 | Bleeders | 2 × 10 kΩ, 50 W | 16 W each. Down to 50 V in ~70 s, or ~2.5 min if one fails |
@@ -97,7 +97,7 @@ Ten cans, not fewer: ripple current sets the count. The link holds **544 J, whic
 | Part | Baseline |
 | :--- | :--- |
 | Switches | 2 × `IXFN150N65X2`, 300 ns dead time |
-| `T1`/`T2` | `U93/76/30`, 12 : 6 + 6 turns, 50 µH. [Generator build guide](../generator_converter/Generator_Converter_Build_Guide.md) §2 |
+| `T1`/`T2` | `U93/76/30`, 12 : 6 + 6 turns, 50 µH; ~45 W at 5 kW (estimated). [Build guide](./Utility_Tie_Build_Guide.md) §3 |
 | `L_r` | 14.3 µH including leakage, same guide §4 |
 | `C_r` | 11 × 68 nF, split 6 to link plus and 5 to link minus, so its midpoint is near half voltage before the first pulse. Peak ~445 V with loose windings (calculated) |
 | Output diodes | 1 × `GHXS100B065S-D3`, ~201–207 V reverse (simulated) |
@@ -205,12 +205,12 @@ PTC resistors limit themselves if the link is shorted. Ordinary resistors would 
 
 ## 7. Losses, cooling and circuit size (estimated)
 
-From [`ut_losses.py`](./Simulations/ut_losses.py). Hot on-resistance and switching times are not from datasheets.
+From [`ut_losses.py`](./Simulations/ut_losses.py). Hot on-resistance and switching times are not from datasheets. **Corrected 2026-12-26:** the transformer estimate rose from about 20 W to 45 W each, because the first figure left out most of the heating by the magnetic field between the strands.
 
 | | 240 V, 45 A | 120 V, 45 A, one stage |
 | :--- | ---: | ---: |
-| Out | 10.1 kW | 4.9 kW |
-| Lost | ~695 W | ~500 W |
+| Out | 10.0 kW | 4.9 kW |
+| Lost | ~775 W | ~550 W |
 | Heatsink 1: bridge and boost | 206 W, +27 °C | 201 W, +26 °C |
 | Heatsink 2: second stage | 269 W, +35 °C | 131 W, +17 °C |
 
@@ -221,8 +221,8 @@ From [`ut_losses.py`](./Simulations/ut_losses.py). Hot on-resistance and switchi
 | 20 A | 1.7 kW | 3.6 kW |
 | 30 A | 2.6 kW | 5.4 kW |
 | 40 A | 3.5 kW | 7.2 kW |
-| 50 A | 4.4 kW | 9.0 kW |
-| 60 A | 4.9 kW | 10.1 kW |
+| 50 A | 4.3 kW | 8.9 kW |
+| 60 A | 4.9 kW | 10.0 kW |
 
 These are output figures with the charger held to 80% of the breaker, 45 A at most. One second stage is limited to about 5 kW.
 

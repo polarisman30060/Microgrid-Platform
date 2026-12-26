@@ -20,3 +20,17 @@ Status: proposals only (2026-12-25). None of these files has been edited, becaus
 - `TELEM_GRID_INTERFACE` works as it is.
 - New fault codes to consider: link overvoltage, link charging timeout, boost coil overcurrent, second-stage tank overcurrent.
 - `FLT_GRD_ANTI_ISLAND`: this unit cannot feed the utility, so the code would only mean a ground fault or line disconnect. Consider renaming it.
+
+## Winding guides (2026-12-26, from [`make_windings.py`](./Magnetics/make_windings.py))
+
+Calculated from datasheet sizes and estimated rope sizes. Neither guide has been edited.
+
+| Document | Now | Finding |
+| :--- | :--- | :--- |
+| Generator build guide §2 | Secondary: two 78-strand ropes, 76 mm wide, in "about 80 mm" | The space is 74.8 mm: 94 mm, less two flanges and two 8 mm margins. **It does not fit.** 60-strand ropes do, with about the same heat |
+| Same | 62 × 62 mm flanges | 12.4 mm of edge for a ~12.5 mm deep winding in one direction. Use 68 × 70 mm |
+| Same, and Boost magnetics guide §3 | Tube 28.5 × 30.5 mm inside | A core at the top of TDK's tolerance is 28.5 × 30.6 mm. Use 29.0 × 31.2 mm |
+| Generator build guide §4 | Ribbon of three 20-strand ropes, 4 turns per layer | About 34 mm needed with the sideways step; the TDK former has 33.4 mm. Two 30-strand ropes need 27 mm |
+| Boost magnetics guide §3 | Winding zone 78–80 mm between 8 mm margins and flanges ~91 mm apart | That leaves about 75 mm; the primary is 77.4 mm and the secondary ~76 mm |
+| Same, §1 | AC resistance only 1.15–1.20 times DC | Likely too low for 26 AWG in this field. The same method gives this charger's transformer over twice its DC loss. Recheck the Boost losses |
+| All users of `B64290L0048X087` | In stock | TDK is withdrawing it with no substitute; last orders 2027-03-19 |
