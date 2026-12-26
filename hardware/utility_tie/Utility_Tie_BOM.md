@@ -119,7 +119,7 @@ Status: Rev 0.2 draft (2026-12-26), for the [design](./Utility_Tie_Architecture.
 | Part | Order code or type | One | Both | Unit USD | Mark | Notes |
 | :--- | :--- | ---: | ---: | ---: | :---: | :--- |
 | Heatsinks | ~300 × 250 × 45 mm, ≤ 0.13 °C/W with fans | 2 | 2 | ~65–90 | ✘ | Boost type; price is an estimate there |
-| Fans | Delta `AFB1224VH`, 120 mm, 24 V | 4 | 4 | 20.62 | ◐ | Confirm a version with speed control and speed signal |
+| Fans | Delta `AFB1224VH`, 120 mm, 24 V | 4 | 4 | 20.62 | ◐ | **Do not order: two wires only, no speed control or signal. Choose a 4-wire type.** |
 | Thermal grease | Non-conductive | 1 | 1 | — | ◐ | |
 
 ## 9. Copper, wire and connectors
