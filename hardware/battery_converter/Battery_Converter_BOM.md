@@ -102,7 +102,7 @@ The pack itself is not in this list.
 | Part | Order code or type | Qty | Unit USD | Mark | Notes |
 | :--- | :--- | ---: | ---: | :---: | :--- |
 | Heatsink | ≤ 0.2 °C/W with one fan, flat face for eight SOT-227 | 1 | | C | The Boost's 250 × 300 × 45 mm type is large enough |
-| Fan | Delta `AFB1224VH`, 120 × 25 mm, 24 V | 1 | 20.62 | A | Confirm speed control. Add a guard |
+| Fan | Delta `AFB1224VH`, 120 × 25 mm, 24 V | 1 | 20.62 | A | **Do not order: two wires only, no speed control or signal. Choose a 4-wire type.** Add a guard |
 | Thermal grease | Non-conductive | 1 | | B | |
 | Copper bar, pack side and tank | C110, 3 × 25 mm | 2 m | | B | 80 A |
 | Copper bar, 96 V side | C110, 3 × 20 mm | 1.5 m | | B | 33 A |
