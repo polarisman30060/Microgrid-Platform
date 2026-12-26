@@ -74,4 +74,4 @@ There are 9: control, `HV_MID` (all high-voltage sensing), the sync pair, and on
 2. Double-pulse test: gate resistors, dead time and shorted-switch level. The worst hot switch could trip at 91 A, by estimate.
 3. A broken `HV_MID` sense wire is not detected in hardware. Firmware should compare the rails with the bus.
 4. Confirm the gate supply `MGJ2D241505SC` tolerates this stage's fast edges, and check its production status with Murata.
-5. 43 of the 106 lines in the parts list have no order code yet. The parts drawn for them are [listed for approval](./Engineer_Review.md#5-parts-to-confirm). Prices and stock are unchecked throughout.
+5. The parts list now includes the 43 parts chosen while drawing the board. They still need [approval](./Engineer_Review.md#5-parts-to-confirm), and the 30.9 kΩ resistors have no LCSC number. Prices and stock are unchecked throughout.

@@ -8,6 +8,8 @@ Turns the ±200 V split bus into 120 VAC (Variant A) or 120/240 VAC (Variant B).
 | :--- | :--- |
 | [`Inverter_Architecture.md`](./Inverter_Architecture.md) | Converter design, protection, start and stop, card pins |
 | [`Inverter_Sync_Proposal.md`](./Inverter_Sync_Proposal.md) | 60 Hz sync between modules, and loss of the master |
+| [`Inverter_Build_Guide.md`](./Inverter_Build_Guide.md) | How to wind, assemble and first test it |
+| [`Magnetics/`](./Magnetics/windings.json) | Data for each hand-wound part, and the [script](./Magnetics/winding_check.py) that checks it fits |
 | [`Inverter_BOM.md`](./Inverter_BOM.md) | Parts list; prices and stock unchecked |
 | [`Shared_Document_Proposals.md`](./Shared_Document_Proposals.md) | Changes needed in documents other modules share |
 | [`Simulations/inverter_sim.py`](./Simulations/inverter_sim.py) | Circuit simulation, about 15 s |

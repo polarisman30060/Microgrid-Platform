@@ -29,8 +29,8 @@ sat = lambda i: 1 / (1 + (i / 123.5) ** 2.43)
 for i in (0, 28.3, 60, 85): print(f'{i:5.1f} A: {n*i/LE/79.58:4.0f} Oe, {AL*n*n*sat(i)*1e6:4.0f} uH (at least {.92*AL*n*n*sat(i)*1e6:.0f})')
 L = AL * n * n; pp = 2 * VR * .25 / (L * F); B = L * pp / 2 / (n * AE)
 vol = 43.4 * st; print(f'ripple {pp:.1f} A p-p at zero crossing, {B*1e3:.0f} mT; core loss at most {850*(B/.1)**2*vol/1e3:.0f} W')
-mlt = 2 * (14.3 + 15.9 * st) + 25; Rw = 1.72e-8 * 1.35 * n * mlt * 1e-3 / 8.4e-6
-print(f'copper 8.4 mm2, {n*mlt/1e3:.1f} m, {Rw*1e3:.0f} mohm hot, {400*Rw:.0f} W at 20 A; fills {n*8.4/1830*100:.0f}% of the window with bare copper')
+wl = 8.2; Rw = 1.72e-8 * 1.35 * wl / 4.64e-6      # wound length plus tails; turns and fit are in Magnetics/winding_check.py
+print(f'copper 4.64 mm2, {wl} m, {Rw*1e3:.0f} mohm hot, {400*Rw:.0f} W at 20 A; fills {n*4.64/1830*100:.0f}% of the window with bare copper')
 C = 10e-6; print(f'filter corner {1/(2*PI*math.sqrt(L*C)):.0f} Hz; output ripple {pp/(8*F*C):.1f} V p-p at zero crossing; capacitor current {120*W*C:.2f} A rms at 60 Hz')
 
 print('--- current drawn from one rail by one leg, 20 A rms, unity power factor')

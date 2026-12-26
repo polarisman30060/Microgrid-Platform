@@ -33,12 +33,12 @@ Variant B repeats `Q1`, `Q2`, `L`, `C_F` and `K_AC` for L2, with its reference 1
 | :--- | :--- | :--- |
 | Switching frequency | 50 kHz | Inaudible; low loss with SiC; time for one control step per cycle |
 | Dead time | 150 ns, from the HRTIM | [E] Confirm with a double-pulse test |
-| Inductor `L`, one per leg | 255 µH at zero, 249 at 28 A, 182 at 85 A | [C] 48 turns on three stacked Magnetics `78908A7`; ~8 W copper, up to 11 W core |
+| Inductor `L`, one per leg | 255 µH at zero, 249 at 28 A, 182 at 85 A | [C] 48 turns on three stacked Magnetics `78908A7`; ~16 W copper with the [rope that fits](./Inverter_Build_Guide.md#2-output-inductor-l1), up to 11 W core |
 | Inductor ripple | 7.8 A peak to peak at most | [C] |
 | Filter capacitor `C_F` | 10 µF, AC-rated film | [C] Corner 3.1 kHz, ripple 2 V peak to peak, 0.45 A RMS at 60 Hz |
 | Local bus capacitors, each rail | 470 µF + 20 µF film | [C] Film carries 6.8 A RMS at 50 kHz per leg |
 | Fuses | 50 A, 500 VDC, in both `HV+` and `HV-` | From the safety document |
-| Heat at 20 A | ~40 W per leg, ~98% efficient before fan and control power | [C] ±30% on switching loss |
+| Heat at 20 A | ~50 W per leg, ~98% efficient before fan and control power | [C] ±30% on switching loss |
 
 ## 3. Switch choice
 

@@ -1,0 +1,241 @@
+{
+ "module": "inverter",
+ "status": "Calculated only. Not reviewed, not wound.",
+ "transformers": 0,
+ "windings": [
+  {
+   "ref": "L1",
+   "name": "Output inductor (Variant B also winds an identical L2)",
+   "qty": {
+    "variant_A": 1,
+    "variant_B": 2
+   },
+   "core": {
+    "part": "Magnetics 78908A7 (XFlux, 26 u)",
+    "shape": "ring",
+    "stack": 3,
+    "bare_mm": {
+     "OD": 77.8,
+     "ID": 49.23,
+     "HT": 15.88
+    },
+    "coated_limit_mm": {
+     "OD_max": 78.94,
+     "ID_min": 48.21,
+     "HT_max": 17.02
+    },
+    "stack_height_max_mm": 51.06,
+    "gap_mm": 0,
+    "source": "Magnetics 0078908A7 datasheet, revision 6/15/2023, https://www.mag-inc.com/Media/Magnetics/Datasheets/0078908A7.pdf"
+   },
+   "core_wrap_mm": 0.3,
+   "wire": {
+    "type": "hand-twisted rope",
+    "strand": "26 AWG heavy build, 200 C (MW35-C), 0.405 mm bare, 0.452 mm over enamel",
+    "strands": 36,
+    "make_up": "3 ropes of 12 strands, twisted together the opposite way",
+    "copper_mm2": 4.64
+   },
+   "wire_od_mm": 4.3,
+   "wire_od_reject_above_mm": 4.5,
+   "turns": 48,
+   "winding_direction": "same way round the ring for both layers",
+   "layers": [
+    {
+     "layer": 1,
+     "turns": 28,
+     "room_for": 29,
+     "margin_turns": 1,
+     "angular_pitch_deg": 12.0,
+     "wire_centre_radius_in_hole_mm": 21.66,
+     "turn_length_mm": 149
+    },
+    {
+     "layer": 2,
+     "turns": 20,
+     "room_for": 23,
+     "margin_turns": 3,
+     "angular_pitch_deg": 16.8,
+     "wire_centre_radius_in_hole_mm": 17.21,
+     "turn_length_mm": 177
+    }
+   ],
+   "tape_between_layers_mm": 0.15,
+   "open_gap_deg": 24,
+   "hole_left_mm": 30.1,
+   "fit": "48 turns against room for 52: 8 % spare. At 4.5 mm wire there is room for 49",
+   "leads": {
+    "start": "0 deg, one edge of the 24 deg gap, leaving outward from the outside face at the top",
+    "finish": "336 deg, the other edge of the gap, leaving outward from the outside face at the top, over layer 2",
+    "crossover": "layer 1 ends at 336 deg, crosses the gap on the outside face and starts layer 2 at 0 deg",
+    "tail_mm": 250
+   },
+   "wound_length_m": 7.7,
+   "cut_length_m": 9.0,
+   "wound_size_mm": {
+    "OD": 97,
+    "HT": 69
+   },
+   "weight_kg": 1.2,
+   "inductance": {
+    "target_uH": 256,
+    "tolerance_pct": 8,
+    "accept_uH": [
+     235,
+     276
+    ],
+    "condition": "LCR meter, 10 kHz, 1 V or less, no DC, 20 C, wound and wrapped",
+    "calculated_uH_at": {
+     "A28": 249,
+     "A85": 182
+    }
+   },
+   "resistance_mohm_20C": 30.4,
+   "status": "calculated only, not reviewed, not wound"
+  },
+  {
+   "ref": "L_BAL",
+   "name": "Rail balancer inductor",
+   "qty": {
+    "variant_A": 1,
+    "variant_B": 1
+   },
+   "core": {
+    "part": "Magnetics 78908A7 (XFlux, 26 u)",
+    "shape": "ring",
+    "stack": 1,
+    "bare_mm": {
+     "OD": 77.8,
+     "ID": 49.23,
+     "HT": 15.88
+    },
+    "coated_limit_mm": {
+     "OD_max": 78.94,
+     "ID_min": 48.21,
+     "HT_max": 17.02
+    },
+    "stack_height_max_mm": 17.02,
+    "gap_mm": 0,
+    "source": "Magnetics 0078908A7 datasheet, revision 6/15/2023, https://www.mag-inc.com/Media/Magnetics/Datasheets/0078908A7.pdf"
+   },
+   "core_wrap_mm": 0.3,
+   "wire": {
+    "type": "single solid wire",
+    "strand": "16 AWG heavy build, 200 C (MW35-C), 1.291 mm bare, 1.384 mm over enamel",
+    "strands": 1,
+    "make_up": "none",
+    "copper_mm2": 1.309
+   },
+   "wire_od_mm": 1.38,
+   "wire_od_reject_above_mm": 1.45,
+   "turns": 164,
+   "winding_direction": "same way round the ring for both layers",
+   "layers": [
+    {
+     "layer": 1,
+     "turns": 90,
+     "room_for": 98,
+     "margin_turns": 8,
+     "angular_pitch_deg": 3.73,
+     "wire_centre_radius_in_hole_mm": 23.11,
+     "turn_length_mm": 72
+    },
+    {
+     "layer": 2,
+     "turns": 74,
+     "room_for": 91,
+     "margin_turns": 17,
+     "angular_pitch_deg": 4.54,
+     "wire_centre_radius_in_hole_mm": 21.58,
+     "turn_length_mm": 81
+    }
+   ],
+   "tape_between_layers_mm": 0.15,
+   "open_gap_deg": 24,
+   "hole_left_mm": 41.8,
+   "fit": "164 turns against room for 189: 15 % spare. At 1.45 mm wire there is room for 179",
+   "leads": {
+    "start": "0 deg, one edge of the 24 deg gap, leaving outward from the outside face at the top",
+    "finish": "336 deg, the other edge of the gap, leaving outward from the outside face at the top, over layer 2",
+    "crossover": "layer 1 ends at 336 deg, crosses the gap on the outside face and starts layer 2 at 0 deg",
+    "tail_mm": 250,
+    "note": "Cut the finish tail 1.1 m longer: it carries straight on as W_IBAL"
+   },
+   "wound_length_m": 12.4,
+   "cut_length_m": 15.3,
+   "wound_size_mm": {
+    "OD": 85,
+    "HT": 23
+   },
+   "weight_kg": 0.4,
+   "inductance": {
+    "target_uH": 995,
+    "tolerance_pct": 8,
+    "accept_uH": [
+     915,
+     1075
+    ],
+    "condition": "LCR meter, 10 kHz, 1 V or less, no DC, 20 C, wound and wrapped",
+    "calculated_uH_at": {
+     "A3": 995,
+     "A10": 953
+    }
+   },
+   "resistance_mohm_20C": 170.0,
+   "status": "calculated only, not reviewed, not wound"
+  },
+  {
+   "ref": "W_IBAL",
+   "name": "Balancer current-sensor winding: 10 turns through a bought sensor",
+   "qty": {
+    "variant_A": 1,
+    "variant_B": 1
+   },
+   "core": {
+    "part": "LEM HO 50-S-0100, complete sensor, not a bare core",
+    "shape": "rectangular window",
+    "stack": 1,
+    "window_mm": {
+     "width": 15,
+     "height": 8
+    },
+    "gap_mm": 0,
+    "source": "LEM HO-S series datasheet, aperture 15 x 8 mm"
+   },
+   "core_wrap_mm": 0,
+   "wire": {
+    "type": "single solid wire in sleeving",
+    "strand": "16 AWG heavy build, the finish tail of L_BAL",
+    "strands": 1,
+    "make_up": "PTFE sleeving, 600 V or better, at most 2.5 mm outside",
+    "copper_mm2": 1.309
+   },
+   "wire_od_mm": 2.5,
+   "turns": 10,
+   "layers": [
+    {
+     "layer": 1,
+     "turns": 5,
+     "room_for": 6,
+     "margin_turns": 1
+    },
+    {
+     "layer": 2,
+     "turns": 5,
+     "room_for": 6,
+     "margin_turns": 1
+    }
+   ],
+   "fit": "two rows of 5 need 12.5 x 5.0 mm of the 15 x 8 mm window: 2.5 mm spare in width, 3.0 mm in height",
+   "leads": {
+    "start": "from L_BAL finish, entering on the arrow side",
+    "finish": "leaving on the opposite side, to HV_MID",
+    "tail_mm": 250
+   },
+   "cut_length_m": 1.1,
+   "inductance": null,
+   "test": "1.0 A DC through the winding must move the sensor output 160 mV, and AIN_14 96 mV",
+   "status": "calculated only, not reviewed, not wound"
+  }
+ ]
+}

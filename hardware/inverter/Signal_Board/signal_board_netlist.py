@@ -353,6 +353,25 @@ for v in 'AB':
     show(f'Variant {v}: 5 V rail load (1 A supply)', i5[v], 'mA', None, 800)
     show(f'Variant {v}: 24 V load incl. card 0.5 A and fan 0.6 A', i5[v] * 5 / 24 / .9 / 1e3 + (4 if v == 'A' else 6) * (qg * 20 * 5e4 + .12) / 24 / .75 + .5 + .6 + .05, 'A', None, 2.25)
 
+# Parts chosen while drawing the board in EasyEDA (Engineer_Review.md, section 5): value -> maker, part, LCSC. Not price-checked.
+CHOSEN = {
+ '33pF C0G': ('SAMSUNG', 'CL21C330JBANNNC', 'C1814'), '220pF C0G': ('SAMSUNG', 'CL21C221JBANNNC', 'C61747'), '2.2nF C0G': ('SAMSUNG', 'CL21C222JBFNNNE', 'C28260'),
+ 'MMSZ4682 2.7 V zener, reversed': ('onsemi', 'MMSZ4682T1G', 'C236213'), 'TI SN74LVC1G00DBV': ('TI', 'SN74LVC1G00DBVR', 'C7826'),
+ 'TI AMC3330DWE': ('TI', 'AMC3330DWER', 'C2999368'), '30.9k 0.1% 1206': ('YAGEO', 'RT1206BRD0730K9L', 'none found'),
+ '499 0.1%': ('YAGEO', 'RT0805BRD07499RL', 'C865521'), '1.80k 0.1%': ('YAGEO', 'RT0805BRD071K8L', 'C706227'), '2.00k 0.1%': ('YAGEO', 'RT0805BRD072KL', 'C865384'),
+ '2.55k 0.1%': ('YAGEO', 'RT0805BRD072K55L', 'C728648'), '3.00k 0.1%': ('YAGEO', 'RT0805BRD073KL', 'C728652'), '4.22k 0.1%': ('YAGEO', 'RT0805BRD074K22L', 'C865526'),
+ '5.90k 0.1%': ('YAGEO', 'RT0805BRD075K9L', 'C865580'), '20.0k 0.1%': ('YAGEO', 'RT0805BRD0720KL', 'C469660'), '38.3k 0.1%': ('YAGEO', 'RT0805BRD0738K3L', 'C326641'),
+ '100k 0.1%': ('YAGEO', 'RT0805BRD07100KL', 'C122537'), '255k 0.1%': ('YAGEO', 'RT0805BRD07255KL', 'C865330'), '60.4': ('YAGEO', 'RC0805FR-0760R4L', 'C273897'), '1M': ('YAGEO', 'RC0805FR-071ML', 'C107700'),
+ '4.7nF 100V': ('', 'CC0805CG100V472JN', 'C54916695'), '1uF film 50V': ('', '50MU105MC14532', 'C3776011'),
+ 'ADI ADuM6020-5BRIZ': ('ADI', 'ADUM6020-5BRIZ', 'C661386'), 'TI ISO1042DWV': ('TI', 'ISO1042DWVR', 'C2671714'), 'NUP2105LT1G': ('onsemi', 'NUP2105LT1G', 'C14486')}
+def chosen(v, refs):      # connectors go by designator, because their value text describes the wiring
+    j = {'J_DC': ('', 'KF142R-7.62-5P', 'C7435830'), 'J_AC1': ('', 'GMKDS 3/ 2-7,62', 'C5183940'), 'J_AC2': ('', 'GMKDS 3/ 2-7,62', 'C5183940'), 'J_SYNC1': ('', '1715734', 'C480520'),
+         'J_LEAK': ('JST', 'B4B-PH-K-S(LF)(SN)', 'C131334'), 'J_TERM': ('', 'PZ254V-11-02P', 'C492401')}
+    if refs[0] in j: return j[refs[0]]
+    if re.match(r'J_(EXT|COIL\d|FB\d)$', refs[0]): return 'Phoenix Contact', '1715721', 'C480516'
+    if re.match(r'J_I(L|O|BAL)', refs[0]): return 'JST', 'B5B-PH-K-S(LF)(SN)', 'C157993'
+    return CHOSEN.get(v)
+
 def bom():
     known = {}
     for m in ('generator_converter/Signal_Board/Generator_Signal_Board_BOM.csv',):
@@ -363,7 +382,9 @@ def bom():
     with open(os.path.join(HERE, 'Inverter_Signal_Board_BOM.csv'), 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['Qty A', 'Qty B', 'Value', 'Manufacturer', 'Manufacturer part', 'LCSC part', 'Stock and price', 'Designators']); miss = 0
         for v, l in rows_.items():
-            k = known.get(v, {}); miss += not k
+            k = known.get(v, {}); c = chosen(v, l)
+            if c and not k: k = dict(zip(('Manufacturer', 'Manufacturer part', 'LCSC part'), c))
+            miss += not k
             w.writerow([sum('A' in P[r]['fit'] for r in l), len(l), v, k.get('Manufacturer', ''), k.get('Manufacturer part', 'to choose' if k else 'as value / to choose'), k.get('LCSC part', ''), 'unchecked', ' '.join(l)])
     return len(rows_), miss
 
