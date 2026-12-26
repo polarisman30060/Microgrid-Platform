@@ -14,8 +14,11 @@ Pad gaps and drawn outlines were measured on the finished PCB; the filled-copper
 | Inner layer 1, copper areas | `HV_MID` (±200 V rails) and `LVN` (96 V) | 6.2 mm filled copper (6.0 mm drawn outlines) | Enough between these two circuits? |
 | Inner layer 1, copper areas | Neighbouring gate-drive grounds, `KS1`–`KS8` | 5.2 mm filled copper (5.0 mm drawn outlines) | Enough for the voltage between switches? |
 | Inner layer 1, copper areas | `HV_MID` and `HV_NEG`, 200 V apart | 2.2 mm between drawn outlines | Joined through the divider, so not an isolation barrier. Is the spacing enough? |
+| DESAT diodes (`D6`, `D10`, … `D34`), top layer | Drain sense and its neighbour, up to about 450 V apart | 2.6 mm | Same circuit. The diode's own pads are 2.7 mm apart. Is the spacing enough? |
 
 The other gaps measured between isolated circuits are 7.8 mm or more. Confirm the insulation class, pollution degree and altitude to design for.
+
+The 24 V coil supply changes layers through 5 parallel vias. Coils draw up to 3.8 A at pull-in. Confirm the vias and the 2.5 mm track.
 
 ## 2. Trip levels
 
