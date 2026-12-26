@@ -93,7 +93,7 @@ The gate, sense, coil and feedback connectors on the board are screw terminals a
 | Part | Order code or requirement | A | B | Unit USD | Mark |
 | :--- | :--- | ---: | ---: | ---: | :--- |
 | Heatsink | With fan: ≤ 0.4 °C/W (A), ≤ 0.25 °C/W (B). The Boost's 300 × 250 × 45 mm type (≤ 0.13 °C/W) is more than enough | 1 | 1 | 65–90 | CHOOSE. Price is the Boost estimate |
-| Fan | Delta `AFB1224VH`, 120 × 25 mm, 24 V | 1 | 1 | 20.62 | Candidate. Confirm it has speed output and control wires |
+| Fan | Delta `AFB1224VH`, 120 × 25 mm, 24 V | 1 | 1 | 20.62 | **Do not order: two wires only, no speed control or signal. Choose a 4-wire type.** |
 | Thermal grease | | 1 | 1 | | CHOOSE |
 | Box | Earthed metal, lockable, ventilated. **Size not fixed:** lay the parts out on card first | 1 | 1 | | CHOOSE |
 | Mounting panel | To suit the box | 1 | 1 | | CHOOSE |
