@@ -12,7 +12,7 @@ Turns the ±200 V split bus into 120 VAC (Variant A) or 120/240 VAC (Variant B).
 | [`Shared_Document_Proposals.md`](./Shared_Document_Proposals.md) | Changes needed in documents other modules share |
 | [`Simulations/inverter_sim.py`](./Simulations/inverter_sim.py) | Circuit simulation, about 15 s |
 | [`Simulations/inverter_calc.py`](./Simulations/inverter_calc.py) | Hand calculations |
-| [`Signal_Board/`](./Signal_Board/README.md) | Signal board circuit, checked by script. Not drawn yet |
+| [`Signal_Board/`](./Signal_Board/README.md) | Signal board circuit and [EasyEDA project](./Schematic/Inverter_Signal_Board/README.md). Prototype, not reviewed |
 
 ## Decisions (owner, 2026-12-25)
 

@@ -32,7 +32,7 @@ Status: Rev 0.1 draft (2026-12-25). **Do not order yet.** All prices and stock a
 | Leakage | LEM `CTSR 0.3-P`, AC and DC, 20.1 mm hole | 1 | 1 | Checked; one per group when paralleled |
 | **Boards and cooling** | | | | |
 | Control card | Rev 2.1, [own parts list](../STM32_control_card/STM32_Control_Card_BOM.md) | 1 | 1 | |
-| Signal board | [Circuit](./Signal_Board/README.md) and [parts](./Signal_Board/Inverter_Signal_Board_BOM.csv): 472 parts (A), 595 (B). PCB not drawn | 1 | 1 | |
+| Signal board | [Circuit](./Signal_Board/README.md) and [parts](./Signal_Board/Inverter_Signal_Board_BOM.csv): 472 parts (A), 595 (B). [PCB](./Schematic/Inverter_Signal_Board/README.md) drawn, prototype, not reviewed | 1 | 1 | |
 | Gate supplies | Murata `MGJ2D241505SC`, +15/−5 V, counted with the signal board | 4 | 6 | As the generator board |
 | Heatsink and fan | ≤ 0.4 °C/W (A) or 0.25 °C/W (B), 24 V fan with speed signal | 1 | 1 | Estimated |
 

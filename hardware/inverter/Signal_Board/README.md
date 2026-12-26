@@ -1,12 +1,14 @@
 # Inverter Signal Board
 
-Status: Rev 0.1 (2026-12-25). Circuit checked by script only. No schematic or PCB is drawn, no engineer has reviewed it, and nothing is built. Do not order from it yet.
+Status: Rev 0.1 (2026-12-25). The circuit, schematic and PCB layout are done, and EasyEDA's checks show 0 errors and 0 open connections. **Do not order it yet:** no engineer has reviewed it ([review list](./Engineer_Review.md)), and nothing is built or bench tested.
 
 The control card plugs into this board. It carries gate drives, isolated measurements, trips, coil drivers and the sync link. No power current flows through it.
 
 **The circuit is [`signal_board_netlist.py`](./signal_board_netlist.py):** every part, value and connection, plus the checks. Change it first, then rerun it with `--write` to refresh [`signal_board_netlist.json`](./signal_board_netlist.json) and the [parts list](./Inverter_Signal_Board_BOM.csv).
 
 **One board, two variants:** Variant A (120 V) uses 472 parts. Variant B adds 123 for the second leg. The script checks both.
+
+**Schematic and PCB:** open [`Inverter_Signal_Board.eprj3`](../Schematic/Inverter_Signal_Board/Inverter_Signal_Board.eprj3) in EasyEDA Pro (18 pages). The schematic and the PCB were each compared with the netlist pin by pin.
 
 ## What is reused
 
@@ -68,9 +70,8 @@ There are 9: control, `HV_MID` (all high-voltage sensing), the sync pair, and on
 
 ## Open items
 
-1. An engineer must review the trips, isolation spacing and contactor logic before a PCB is ordered.
+1. An engineer must review the trips, isolation spacing and contactor logic before a PCB is ordered: [review list](./Engineer_Review.md).
 2. Double-pulse test: gate resistors, dead time and shorted-switch level. The worst hot switch could trip at 91 A, by estimate.
 3. A broken `HV_MID` sense wire is not detected in hardware. Firmware should compare the rails with the bus.
 4. Confirm the gate supply `MGJ2D241505SC` tolerates this stage's fast edges, and check its production status with Murata.
-5. 43 of the 106 lines in the parts list have no order code yet. Prices and stock are unchecked throughout.
-6. EasyEDA schematic and PCB: later, on the owner's PC.
+5. 43 of the 106 lines in the parts list have no order code yet. The parts drawn for them are [listed for approval](./Engineer_Review.md#5-parts-to-confirm). Prices and stock are unchecked throughout.

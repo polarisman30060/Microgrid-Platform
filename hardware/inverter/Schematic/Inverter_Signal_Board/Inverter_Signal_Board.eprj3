@@ -1,0 +1,249 @@
+{
+  "name": "Inverter_Signal_Board",
+  "owner_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "creator_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "created_at": "2026-12-24 16:55:05",
+  "updated_at": "2026-12-24 16:55:05",
+  "modifier_uuid": "5eefa1b064334308bf1ec93bd3e8ecfe",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "01887af0661b4ca0": {
+        "uuid": "01887af0661b4ca0",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d9b8dfe9b9f5450f": {
+        "uuid": "d9b8dfe9b9f5450f",
+        "name": "Schematic1",
+        "board": "01887af0661b4ca0",
+        "source": "",
+        "version": "1798243743281",
+        "updateTime": 1798243743281
+      }
+    },
+    "sheets": {
+      "75d5b3827b624921": {
+        "uuid": "75d5b3827b624921",
+        "title": "1 Control card headers + power",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798243005922",
+        "updateTime": 1798243005922
+      },
+      "462e0612b9314450": {
+        "uuid": "462e0612b9314450",
+        "title": "10 Rail voltages bus side",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798242986152",
+        "updateTime": 1798242986152
+      },
+      "2e49be44d1654d01": {
+        "uuid": "2e49be44d1654d01",
+        "title": "11 L1 voltages",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798243642962",
+        "updateTime": 1798243642962
+      },
+      "4cf711f06b6a47ee": {
+        "uuid": "4cf711f06b6a47ee",
+        "title": "12 L2 voltages",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798243743281",
+        "updateTime": 1798243743281
+      },
+      "fae8a069ef2f4865": {
+        "uuid": "fae8a069ef2f4865",
+        "title": "13 Currents",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 13,
+        "source": "",
+        "version": "1798243644102",
+        "updateTime": 1798243644102
+      },
+      "145202e921b4390f": {
+        "uuid": "145202e921b4390f",
+        "title": "14 Leakage + trip levels",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 14,
+        "source": "",
+        "version": "1798243645151",
+        "updateTime": 1798243645151
+      },
+      "15ffba386ddc45ef": {
+        "uuid": "15ffba386ddc45ef",
+        "title": "15 Trip comparators + NTCs",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 15,
+        "source": "",
+        "version": "1798242996043",
+        "updateTime": 1798242996043
+      },
+      "307347ac826c5f91": {
+        "uuid": "307347ac826c5f91",
+        "title": "16 Sync",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 16,
+        "source": "",
+        "version": "1798242997992",
+        "updateTime": 1798242997992
+      },
+      "cfee6d75ddd291a2": {
+        "uuid": "cfee6d75ddd291a2",
+        "title": "17 Safety chain + coil drivers",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 17,
+        "source": "",
+        "version": "1798242999997",
+        "updateTime": 1798242999997
+      },
+      "032c9d0f10be5cd9": {
+        "uuid": "032c9d0f10be5cd9",
+        "title": "18 Contact feedback + fan",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 18,
+        "source": "",
+        "version": "1798243002026",
+        "updateTime": 1798243002026
+      },
+      "11586a159f8d425f": {
+        "uuid": "11586a159f8d425f",
+        "title": "2 Gate drive Q1",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798242968207",
+        "updateTime": 1798242968207
+      },
+      "74bb34b5b9d7475c": {
+        "uuid": "74bb34b5b9d7475c",
+        "title": "3 Gate drive Q2",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798242970069",
+        "updateTime": 1798242970069
+      },
+      "a4bdd8c30e8f47f8": {
+        "uuid": "a4bdd8c30e8f47f8",
+        "title": "4 Gate drive Q3",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798242974171",
+        "updateTime": 1798242974171
+      },
+      "451f9bf4515c48b1": {
+        "uuid": "451f9bf4515c48b1",
+        "title": "5 Gate drive Q4",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798242976069",
+        "updateTime": 1798242976069
+      },
+      "3f247ed4135449a4": {
+        "uuid": "3f247ed4135449a4",
+        "title": "6 Gate drive Q5",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798242978072",
+        "updateTime": 1798242978072
+      },
+      "2dbde7f10a114408": {
+        "uuid": "2dbde7f10a114408",
+        "title": "7 Gate drive Q6",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798242980106",
+        "updateTime": 1798242980106
+      },
+      "0f810dcb92e547e4": {
+        "uuid": "0f810dcb92e547e4",
+        "title": "8 Trip logic",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798242982152",
+        "updateTime": 1798242982152
+      },
+      "91fd6fea6cfd4fd8": {
+        "uuid": "91fd6fea6cfd4fd8",
+        "title": "9 Rail voltages module side",
+        "schematic_uuid": "d9b8dfe9b9f5450f",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798243540458",
+        "updateTime": 1798243540458
+      }
+    },
+    "pcbs": {
+      "78961a7898d3456e": {
+        "uuid": "78961a7898d3456e",
+        "title": "PCB1",
+        "board": "01887af0661b4ca0",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798244961688",
+        "updateTime": 1798244961688
+      }
+    },
+    "panels": {
+      "1c0d299f510a4ba2": {
+        "uuid": "1c0d299f510a4ba2",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "5eefa1b064334308bf1ec93bd3e8ecfe"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "423ab064b9c09b70",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "default_sheet": "423ab064b9c09b70"
+}
