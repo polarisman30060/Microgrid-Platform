@@ -14,7 +14,7 @@ Smallest gap on any copper layer, measured on the finished layout from pads, tra
 | `GND_CTRL` and the sync pair (`GND_SYNC`), at `U_SPS` (`ADuM6020`) | 7.1 mm | The pads of EasyEDA's footprint set this gap. Accept, or use longer-creepage pads? |
 | `HV_MID` sensing and `GND_CTRL` | 8.0 mm | Confirm |
 | Neighbouring gate-drive grounds | 8.0 mm | Confirm |
-| Drain sense pin and its neighbour, at the DESAT diodes (`D6`, `D10`, `D14`, `D18`, `D22`, `D26`) | 2.4 mm | Same circuit, up to about 450 V apart. The diode's own pads limit it |
+| Drain sense pin and its neighbour, at the DESAT diodes (`D6`, `D10`, `D14`, `D18`, `D22`, `D26`) | 2.6 mm | Same circuit, up to about 450 V apart. The diode's own pads are 2.7 mm apart |
 | Rail inputs to each other, at `J_DC` | 1.3 mm | Same circuit, up to 223 V apart |
 | Resistors in the sense chains | 0.86 mm | Same circuit, up to 112 V apart |
 
@@ -46,7 +46,7 @@ Smallest gap on any copper layer, measured on the finished layout from pads, tra
 
 - The 100 pF and 220 pF filter parts and the comparators were placed by a script that shortens wiring. Check noise margin on the current and leakage trips.
 - Tracks were routed by script. Check the paths of the gate signals and the 5 V supply.
-- The 24 V coil supply changes layers through 5 parallel vias, and the 24 V logic supply through 2 at each point. Coils draw up to 3.8 A at pull-in. Confirm the vias and track widths (2.5 mm and 1.2 mm).
+- The 24 V coil supply changes layers through 5 parallel vias, and the 24 V logic supply through 2 at each point. Each coil transistor has 5 ground vias. Coils draw up to 3.8 A at pull-in. Confirm the vias and track widths (2.5 mm and 1.2 mm).
 - **`J_DC` wire entry:** the deeper side of the `KF142R-7.62-5P` faces the board edge, and its body overhangs by about 0.3 mm. Check against the maker's drawing that the wires enter from that side.
 
 ## 5. Parts to confirm
