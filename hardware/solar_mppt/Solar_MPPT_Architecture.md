@@ -66,7 +66,7 @@ A 200 × 140 × 45 mm aluminium box with no fan, no sun on it, and a thermal pad
 
 - Firmware reduces power from 85 °C case, reaching zero at 95 °C.
 - **The controller chip sets the limit:** at 65 °C air it reaches about 100 °C of its 105 °C, and only because firmware has cut the power. Leave at least 30 mm of open air between box and panel.
-- The heat model is the weakest estimate here. Test a box with a 17 W resistor first.
+- The heat model is the weakest estimate here. Test a box with a 19 W heater first: see the [build guide](./Solar_MPPT_Build_Guide.md).
 
 ## 4. Rapid shutdown and disconnecting
 

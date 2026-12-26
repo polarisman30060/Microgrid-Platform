@@ -6,7 +6,8 @@ Status: Rev 0.1 draft (2026-12-25). **Prototype design. Calculated and simulated
 | :--- | :--- |
 | [`Solar_MPPT_Architecture.md`](./Solar_MPPT_Architecture.md) | Variant A power card: ratings, circuit, protection, results. Outline of B and C |
 | [`Control_Card/README.md`](./Control_Card/README.md) | Small control card: chip, pins, connectors |
-| [`Solar_MPPT_BOM.md`](./Solar_MPPT_BOM.md) | Main parts, prices seen, cost per panel |
+| [`Solar_MPPT_Build_Guide.md`](./Solar_MPPT_Build_Guide.md) | How to build, test and install one module |
+| [`Solar_MPPT_BOM.md`](./Solar_MPPT_BOM.md) | Complete parts list per module, prices seen |
 | [`Proposals_for_Shared_Documents.md`](./Proposals_for_Shared_Documents.md) | Figures elsewhere that do not hold, CAN needs, what the gateway must provide |
 | `Netlists/` | [`solar_mppt_netlist.py`](./Netlists/solar_mppt_netlist.py): every part and connection of both boards, with checks. The two JSON files are for drawing the schematics |
 | `Simulations/` | Four scripts, each under a minute. `mppt_ratings.py` and `mppt_control.py` need only Python; `mppt_spice.py` and `mppt_shutdown.py` also need `ngspice` |

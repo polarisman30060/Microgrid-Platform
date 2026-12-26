@@ -489,7 +489,7 @@
    }
   },
   "CR4": {
-   "value": "LED green",
+   "value": "LED red",
    "block": "3 Controller",
    "pins": {
     "A": "LED_A",
