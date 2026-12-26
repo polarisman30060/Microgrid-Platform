@@ -2,7 +2,7 @@
 
 Status: Rev 0.1 prototype design (2026-12-25). **Calculated and simulated only. Nothing is built or measured.** A power-electronics engineer must review it before anyone builds it.
 
-Checks: [`dab_verify.py`](./Simulations/dab_verify.py) (operating range) and [`dab_spice.py`](./Simulations/dab_spice.py) (circuit, soft-start and faults). Parts: [`Battery_Converter_BOM.md`](./Battery_Converter_BOM.md). Changes needed in shared documents: [`Proposed_Shared_Changes.md`](./Proposed_Shared_Changes.md).
+Checks: [`dab_verify.py`](./Simulations/dab_verify.py) (operating range) and [`dab_spice.py`](./Simulations/dab_spice.py) (circuit, soft-start and faults). Parts: [`Battery_Converter_BOM.md`](./Battery_Converter_BOM.md). Building it: [`Battery_Converter_Build_Guide.md`](./Battery_Converter_Build_Guide.md). Winding data: [`Magnetics/`](./Magnetics/windings.json). Changes needed in shared documents: [`Proposed_Shared_Changes.md`](./Proposed_Shared_Changes.md).
 
 **Owner's decisions:** all four recommendations were accepted on 2026-12-25 (§11). Signal board: [`Signal_Board/`](./Signal_Board/README.md).
 
@@ -58,8 +58,8 @@ The BMS sets the real limits. Firmware uses the lowest of: this table, the BMS c
 | `Q1–Q8` | 8× `IXFN300N20X3`, 200 V, 3.5 mΩ, SOT-227 | ~50 A RMS each on the pack side, ~24 A on the bus side |
 | `T1` core | 1× TDK `U93/76/30` N87 pair | 58 mT at 58.4 V |
 | `T1` gap | 0.5 mm shim in **both** joints (1.0 mm total) | Magnetising inductance ~15.5 µH; tolerates DC (§7) |
-| `T1` windings | 4 T of 20 mm²; 8 T of 10 mm², each spread over ~75 mm | **Litz with 0.1 mm strands** |
-| `L_EXT` | ~1.2–1.4 µH: 3 T on an `E55/28/21` N87 pair | In the 96 V lead. Trim until the whole loop is 2.6 µH; 171 mT in the worst fault |
+| `T1` windings | 4 T of 2 × 10 mm²; 8 T of 10 mm², each spread over ~72 mm | **Litz with 0.1 mm strands** |
+| `L_EXT` | ~1.2–1.4 µH: 3 T on an `E55/28/21` N87 pair | In the 96 V lead. Shim ~1.9 mm per leg to start; trim until the whole loop is 2.6 µH; ~165 mT in the worst fault |
 | `C_PACK` | 4× 1000 µF 100 V + 4× 100 µF film | At 2.5 kW: film 33 A RMS total, electrolytics 9 A |
 | `C_OUT` | 4× 820 µF 200 V + 2× 100 µF film | At 2.5 kW: film 17 A RMS total, electrolytics 3 A |
 | Leg capacitors | 4× 2.2 µF screw-mount, one per bridge leg | Same as the Boost |

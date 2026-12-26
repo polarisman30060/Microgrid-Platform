@@ -1,0 +1,592 @@
+{
+ "status": "Prototype design, Rev 0.1 (2026-12-26). Calculated only: nothing wound, measured or reviewed by an engineer.",
+ "units": "mm unless a name says otherwise",
+ "made_by": "windings_check.py",
+ "parts": [
+  {
+   "ref": "T1",
+   "name": "Isolation transformer, 4:8 turns",
+   "qty": 1,
+   "core": {
+    "part_number": "TDK B67345B0001X087",
+    "type": "U 93/76/30, N87 ferrite",
+    "halves": 2,
+    "arrangement": "two U halves, legs facing; both windings on leg 1, leg 2 bare",
+    "half": {
+     "width": 93,
+     "width_tol": 1.8,
+     "height": 76,
+     "height_tol": 0.5,
+     "depth": 30,
+     "depth_tol": 0.6,
+     "leg_width": 28,
+     "leg_width_tol": 0.5,
+     "window_width_min": 34.6,
+     "window_width_nominal": 37,
+     "window_depth": 48,
+     "window_depth_tol": 0.9
+    },
+    "Ae_mm2": 840,
+    "source": "TDK data sheet B67345, October 2024"
+   },
+   "gap": {
+    "shim_per_joint_mm": 0.5,
+    "joints": 2,
+    "where": "under both legs, between the halves",
+    "total_mm": 1.0,
+    "shim_size": "28 x 30",
+    "material": "G10/FR4 or Nomex"
+   },
+   "bobbin": {
+    "kind": "made from G10/FR4",
+    "inside": [
+     29.0,
+     31.2
+    ],
+    "outside": [
+     35.0,
+     37.2
+    ],
+    "wall": 3.0,
+    "height": 94.0,
+    "flange": {
+     "size": [
+      72.0,
+      74.0
+     ],
+     "thickness": 1.6,
+     "centred_on": "leg 1"
+    },
+    "inside_flanges_height": 90.8,
+    "winding_zone": 74.8,
+    "lead_notches": "bottom flange (starts) and top flange (finishes): pack on the front face, bus on the back face, about 20 wide x 10 deep from the tube, clear of the core"
+   },
+   "margin_width_mm": 8.0,
+   "layers": [
+    {
+     "kind": "insulation",
+     "name": "Margin strips, both ends",
+     "material": "Nomex margin tape, built level with the pack winding",
+     "width_mm": 8.0,
+     "thickness_mm": 5.5,
+     "where": "against each flange, beside the pack winding"
+    },
+    {
+     "kind": "winding",
+     "name": "Pack winding",
+     "turns": 4,
+     "parallel_ropes": 2,
+     "rope": {
+      "make_up": "1250 strands of 0.1 mm (38 AWG) enamelled copper, litz-twisted, nylon or silk served",
+      "strands": 1250,
+      "strand_diameter_mm": 0.1,
+      "copper_mm2": 9.8,
+      "outside_diameter_mm": 5.5,
+      "outside_diameter_max_mm": 5.8,
+      "outside_diameter_basis": "estimate; measure the wire you receive"
+     },
+     "rope_pitch_mm": 7.4,
+     "width_used_mm": 72.1,
+     "thickness_mm": 5.5,
+     "layers": 1,
+     "start_lead_side": "front",
+     "finish_lead_side": "front",
+     "start_goes_to": "CT hole, then leg A (Q1/Q2)",
+     "finish_goes_to": "leg B (Q3/Q4)",
+     "direction": "anticlockwise seen from the top flange, bottom flange to top flange",
+     "note": "two ropes side by side, joined only at the lugs"
+    },
+    {
+     "kind": "insulation",
+     "name": "Holding tape",
+     "material": "Kapton 2 mil, 2 layers",
+     "width_mm": 90.8,
+     "thickness_mm": 0.1
+    },
+    {
+     "kind": "insulation",
+     "name": "Barrier paper",
+     "material": "Nomex 410, 1 turn, 15 mm overlap on the front or back face",
+     "width_mm": 90.8,
+     "thickness_mm": 0.5
+    },
+    {
+     "kind": "insulation",
+     "name": "Barrier tape",
+     "material": "Kapton 2 mil, 3 layers",
+     "width_mm": 90.8,
+     "thickness_mm": 0.15
+    },
+    {
+     "kind": "insulation",
+     "name": "Margin strips, both ends",
+     "material": "Nomex margin tape, built level with the bus winding",
+     "width_mm": 8.0,
+     "thickness_mm": 5.5,
+     "where": "against each flange, beside the bus winding"
+    },
+    {
+     "kind": "winding",
+     "name": "Bus winding",
+     "turns": 8,
+     "parallel_ropes": 1,
+     "rope": {
+      "make_up": "1250 strands of 0.1 mm (38 AWG) enamelled copper, litz-twisted, nylon or silk served",
+      "strands": 1250,
+      "strand_diameter_mm": 0.1,
+      "copper_mm2": 9.8,
+      "outside_diameter_mm": 5.5,
+      "outside_diameter_max_mm": 5.8,
+      "outside_diameter_basis": "estimate; measure the wire you receive"
+     },
+     "rope_pitch_mm": 8.3,
+     "width_used_mm": 71.9,
+     "thickness_mm": 5.5,
+     "layers": 1,
+     "start_lead_side": "back",
+     "finish_lead_side": "back",
+     "start_goes_to": "L_EXT, then leg C (Q5/Q6)",
+     "finish_goes_to": "leg D (Q7/Q8)",
+     "direction": "anticlockwise seen from the top flange, bottom flange to top flange"
+    },
+    {
+     "kind": "insulation",
+     "name": "Outer tape",
+     "material": "Kapton 2 mil, 2 layers",
+     "width_mm": 90.8,
+     "thickness_mm": 0.1
+    },
+    {
+     "kind": "insulation",
+     "name": "Outer paper",
+     "material": "Nomex 410, 1 turn",
+     "width_mm": 90.8,
+     "thickness_mm": 0.5
+    }
+   ],
+   "build_out_from_leg_mm": 15.8,
+   "dots": "The start of each winding is its dot. Both are wound in the same direction from the bottom flange.",
+   "clamp": {
+    "plates": "2 off G10/FR4, 120 x 110 x 6, above and below the core",
+    "rods": "4 off M6 stainless, 190 long, outside the core",
+    "rod_centres_from_core_centre": [
+     [
+      -55,
+      -44
+     ],
+     [
+      -55,
+      44
+     ],
+     [
+      42,
+      -44
+     ],
+     [
+      42,
+      44
+     ]
+    ],
+    "note": "x along the 93 mm width, leg 1 at x = -32.5. No metal through the window."
+   },
+   "cut_lengths": [
+    {
+     "winding": "Pack winding",
+     "ropes": 2,
+     "length_each_mm": 1500
+    },
+    {
+     "winding": "Bus winding",
+     "ropes": 1,
+     "length_each_mm": 2500
+    }
+   ],
+   "mean_turn_mm": {
+    "pack": 162,
+    "bus": 201
+   },
+   "targets": {
+    "magnetising_uH": {
+     "value": 15.7,
+     "measured_on": "pack winding, bus open",
+     "tolerance_percent": 10
+    },
+    "leakage_uH": {
+     "expected": 0.85,
+     "accept": [
+      0.6,
+      1.5
+     ],
+     "measured_on": "bus winding, pack ropes shorted at the lugs",
+     "basis": "estimate"
+    },
+    "whole_loop_uH": {
+     "value": 2.6,
+     "tolerance_percent": 3,
+     "measured_on": "bus side, with L_EXT and all bars, pack bridge end shorted"
+    }
+   },
+   "fit": [
+    {
+     "check": "T1: core leg inside bobbin, width (largest leg)",
+     "used_mm": 28.5,
+     "available_mm": 29.0,
+     "margin_mm": 0.5,
+     "ok": true
+    },
+    {
+     "check": "T1: core leg inside bobbin, depth (largest leg)",
+     "used_mm": 30.6,
+     "available_mm": 31.2,
+     "margin_mm": 0.6,
+     "ok": true
+    },
+    {
+     "check": "T1: bobbin height in window (shallowest core, with shims)",
+     "used_mm": 94.0,
+     "available_mm": 95.2,
+     "margin_mm": 1.2,
+     "ok": true
+    },
+    {
+     "check": "T1: pack winding across bobbin",
+     "used_mm": 72.1,
+     "available_mm": 74.8,
+     "margin_mm": 2.7,
+     "ok": true
+    },
+    {
+     "check": "T1: pack winding, thickest rope packed tight",
+     "used_mm": 58.0,
+     "available_mm": 74.8,
+     "margin_mm": 16.8,
+     "ok": true
+    },
+    {
+     "check": "T1: bus winding across bobbin",
+     "used_mm": 71.9,
+     "available_mm": 74.8,
+     "margin_mm": 2.9,
+     "ok": true
+    },
+    {
+     "check": "T1: bus winding, thickest rope packed tight",
+     "used_mm": 52.2,
+     "available_mm": 74.8,
+     "margin_mm": 22.6,
+     "ok": true
+    },
+    {
+     "check": "T1: windings out from the leg, against the other leg (thickest rope)",
+     "used_mm": 16.6,
+     "available_mm": 34.6,
+     "margin_mm": 18.0,
+     "ok": true
+    },
+    {
+     "check": "T1: windings stay inside the flange edge (thickest rope)",
+     "used_mm": 16.6,
+     "available_mm": 22.0,
+     "margin_mm": 5.4,
+     "ok": true
+    },
+    {
+     "check": "T1: flange against the other leg",
+     "used_mm": 22.0,
+     "available_mm": 34.6,
+     "margin_mm": 12.6,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "ref": "L_EXT",
+   "name": "Series inductor, 96 V side of T1",
+   "qty": 1,
+   "core": {
+    "part_number": "TDK B66335G0000X187",
+    "type": "E 55/28/21, N87 ferrite, ungapped",
+    "halves": 2,
+    "arrangement": "two E halves, legs facing",
+    "half": {
+     "width": 55,
+     "width_tol": "+1.2/-0.9",
+     "height": 27.8,
+     "height_tol": "-0.6",
+     "depth": 21,
+     "depth_tol": "-0.6",
+     "centre_leg_width": 17.2,
+     "centre_leg_tol": "-0.5",
+     "window_outer_width": 37.5,
+     "window_outer_tol": "+1.2",
+     "window_depth": 18.5,
+     "window_depth_tol": "+0.8"
+    },
+    "Ae_mm2": 354,
+    "source": "TDK data sheet B66335/B66252, October 2024"
+   },
+   "gap": {
+    "shim_per_joint_mm": 1.9,
+    "joints": 3,
+    "where": "same shim under all three legs",
+    "trim_range_mm": [
+     1.0,
+     3.5
+    ],
+    "material": "G10/FR4 or Nomex",
+    "basis": "starting point, calculated; trim by measurement"
+   },
+   "bobbin": {
+    "kind": "bought",
+    "part_number": "TDK B66252B0000M001",
+    "inside": [
+     17.7,
+     21.7
+    ],
+    "outside": [
+     20.3,
+     23.6
+    ],
+    "height": 35.4,
+    "winding_zone": 33.4,
+    "flange": {
+     "size": [
+      37,
+      44
+     ],
+     "thickness": 1.0
+    },
+    "note": "cut off the 14 pins"
+   },
+   "margin_width_mm": 0,
+   "layers": [
+    {
+     "kind": "winding",
+     "name": "Inductor winding",
+     "turns": 3,
+     "parallel_ropes": 1,
+     "rope": {
+      "make_up": "1250 strands of 0.1 mm (38 AWG) enamelled copper, litz-twisted, nylon or silk served",
+      "strands": 1250,
+      "strand_diameter_mm": 0.1,
+      "copper_mm2": 9.8,
+      "outside_diameter_mm": 5.5,
+      "outside_diameter_max_mm": 5.8,
+      "outside_diameter_basis": "estimate; measure the wire you receive"
+     },
+     "rope_pitch_mm": 8.0,
+     "width_used_mm": 29.5,
+     "thickness_mm": 5.5,
+     "layers": 1,
+     "start_lead_side": "front (open side of the former), one at each flange",
+     "finish_lead_side": "front (open side of the former), one at each flange",
+     "start_goes_to": "leg C (Q5/Q6)",
+     "finish_goes_to": "T1 bus winding start",
+     "direction": "anticlockwise seen from the top flange, bottom flange to top flange"
+    },
+    {
+     "kind": "insulation",
+     "name": "Outer tape",
+     "material": "Kapton 2 mil, 4 layers",
+     "width_mm": 33.4,
+     "thickness_mm": 0.2
+    }
+   ],
+   "dots": "No polarity: either end may go to leg C.",
+   "clamp": {
+    "plates": "2 off G10/FR4, 84 x 30 x 6",
+    "rods": "2 off M6 stainless, 95 long, outside the core",
+    "rod_centres_from_core_centre": [
+     [
+      -34,
+      0
+     ],
+     [
+      34,
+      0
+     ]
+    ]
+   },
+   "cut_lengths": [
+    {
+     "winding": "Inductor winding",
+     "ropes": 1,
+     "length_each_mm": 1100
+    }
+   ],
+   "mean_turn_mm": 105,
+   "targets": {
+    "inductance_uH": {
+     "expected": 1.35,
+     "range": [
+      0.9,
+      1.6
+     ],
+     "note": "set by trimming the whole loop to 2.6 uH +-3 %, not on its own"
+    }
+   },
+   "fit": [
+    {
+     "check": "L_EXT: core leg inside former, width",
+     "used_mm": 17.2,
+     "available_mm": 17.5,
+     "margin_mm": 0.3,
+     "ok": true
+    },
+    {
+     "check": "L_EXT: core leg inside former, depth",
+     "used_mm": 21.0,
+     "available_mm": 21.5,
+     "margin_mm": 0.5,
+     "ok": true
+    },
+    {
+     "check": "L_EXT: former length in window (no shims)",
+     "used_mm": 35.6,
+     "available_mm": 37.0,
+     "margin_mm": 1.4,
+     "ok": true
+    },
+    {
+     "check": "L_EXT: winding across former",
+     "used_mm": 29.5,
+     "available_mm": 33.4,
+     "margin_mm": 3.9,
+     "ok": true
+    },
+    {
+     "check": "L_EXT: winding, thickest rope packed tight",
+     "used_mm": 23.2,
+     "available_mm": 33.4,
+     "margin_mm": 10.2,
+     "ok": true
+    },
+    {
+     "check": "L_EXT: winding out from former tube (thickest rope and tape)",
+     "used_mm": 6.0,
+     "available_mm": 8.3,
+     "margin_mm": 2.3,
+     "ok": true
+    },
+    {
+     "check": "L_EXT: former flange against outer leg",
+     "used_mm": 37.2,
+     "available_mm": 37.5,
+     "margin_mm": 0.3,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "ref": "CT",
+   "name": "Tank current transformer, 1:200",
+   "qty": 1,
+   "core": {
+    "part_number": "TDK B64290L0048X087",
+    "type": "ring R 34.0 x 20.5 x 12.5, N87, epoxy coated",
+    "halves": 1,
+    "ring": {
+     "outside": 34.0,
+     "inside": 20.5,
+     "height": 12.5,
+     "coated_outside_max": 35.5,
+     "coated_inside_min": 19.2,
+     "coated_height_max": 13.6
+    },
+    "Ae_mm2": 82.6,
+    "source": "TDK data sheet R 34.0 x 20.5 x 12.5, May 2023",
+    "warning": "TDK is withdrawing this ring: last orders 2027-03-19"
+   },
+   "gap": null,
+   "bobbin": null,
+   "margin_width_mm": 0,
+   "layers": [
+    {
+     "kind": "winding",
+     "name": "Secondary",
+     "turns": 200,
+     "parallel_ropes": 1,
+     "rope": {
+      "make_up": "32 AWG heavy-build enamelled wire",
+      "strands": 1,
+      "strand_diameter_mm": 0.202,
+      "outside_diameter_mm": 0.24,
+      "outside_diameter_max_mm": 0.249
+     },
+     "layers": 1,
+     "thickness_mm": 0.249,
+     "width_used_mm": 49.8,
+     "width_note": "measured around the inside of the ring; leave the rest as a gap between start and finish",
+     "start_lead_side": "same face",
+     "finish_lead_side": "same face",
+     "start_goes_to": "J_CT pin 1",
+     "finish_goes_to": "J_CT pin 2"
+    },
+    {
+     "kind": "insulation",
+     "name": "Outer tape",
+     "material": "Kapton 2 mil, 4 layers",
+     "width_mm": 13.6,
+     "thickness_mm": 0.2
+    },
+    {
+     "kind": "winding",
+     "name": "Primary: the two T1 pack start ropes, passed through once",
+     "turns": 1,
+     "parallel_ropes": 2,
+     "rope": {
+      "make_up": "1250 strands of 0.1 mm (38 AWG) enamelled copper, litz-twisted, nylon or silk served",
+      "strands": 1250,
+      "strand_diameter_mm": 0.1,
+      "copper_mm2": 9.8,
+      "outside_diameter_mm": 5.5,
+      "outside_diameter_max_mm": 5.8,
+      "outside_diameter_basis": "estimate; measure the wire you receive"
+     },
+     "sleeve_outside_diameter_mm": 7.4,
+     "start_goes_to": "leg A (Q1/Q2)",
+     "finish_goes_to": "T1 pack start"
+    }
+   ],
+   "dots": "Trip works in both directions. Mark start and primary direction so firmware can set the sign.",
+   "cut_lengths": [
+    {
+     "winding": "Secondary",
+     "ropes": 1,
+     "length_each_mm": 11000
+    }
+   ],
+   "targets": {
+    "secondary_inductance_mH": {
+     "value": 112,
+     "tolerance_percent": 25
+    },
+    "secondary_resistance_ohm": {
+     "value": 4.8,
+     "tolerance_percent": 15
+    }
+   },
+   "fit": [
+    {
+     "check": "CT: 200 turns in one layer around the inside",
+     "used_mm": 49.8,
+     "available_mm": 59.5,
+     "margin_mm": 9.7,
+     "ok": true
+    },
+    {
+     "check": "CT: both sleeved pack ropes through the hole",
+     "used_mm": 14.8,
+     "available_mm": 18.3,
+     "margin_mm": 3.5,
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "litz_total": {
+  "needed_m": 6.6,
+  "buy_m": 10,
+  "note": "the spare covers a trial and one ruined winding"
+ }
+}
